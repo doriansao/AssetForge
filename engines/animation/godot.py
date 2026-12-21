@@ -1,0 +1,135 @@
+"""Install an AssetForge atlas as a Godot 4 SpriteFrames resource and AnimatedSprite2D scene."""
+
+import argparse
+import json
+import math
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+from PIL import Image
+
+
+def install(manifest, project, name, hit_radius=None):
+    if not re.fullmatch("[A-Za-z][A-Za-z0-9_]*", name):
+        raise ValueError("Invalid resource name")
+    if not (project / "project.godot").is_file():
+        raise ValueError("Expected a Godot project")
+    data = json.loads(manifest.read_text())
+    source = manifest.parent / data["image"]
+    if source.resolve().parent != manifest.parent.resolve():
+        raise ValueError("Expected local atlas")
+    with Image.open(source) as image:
+        w, h = image.size
+    fps = float(data["fps"])
+    frames = data["frames"]
+    if (
+        not frames
+        or len(frames) != data["frameCount"]
+        or not math.isfinite(fps)
+        or fps <= 0
+    ):
+        raise ValueError("Invalid timing or frame count")
+    px, py = map(int, data["pivot"])
+    root = f"res://assetforge/{name}"
+    folder = project / "assetforge" / name
+    lines = [
+        '[gd_resource type="SpriteFrames" format=3]',
+        "",
+        f'[ext_resource type="Texture2D" path="{root}/atlas.png" id="1"]',
+        "",
+    ]
+    sequence = []
+    for i, frame in enumerate(frames):
+        x, y, r, b = map(int, frame["rect"])
+        if (
+            min(x, y) < 0
+            or min(r, b) <= 0
+            or x + r > w
+            or y + b > h
+            or [r, b] != data["cell"]
+        ):
+            raise ValueError(f"Invalid frame {i}")
+        lines.extend(
+            [
+                f'[sub_resource type="AtlasTexture" id="f{i}"]',
+                'atlas = ExtResource("1")',
+                f"region = Rect2({x}, {y}, {r}, {b})",
+                "filter_clip = true",
+                "",
+            ]
+        )
+        sequence.append(f'{{"duration": 1.0, "texture": SubResource("f{i}")}}')
+    lines.extend(
+        [
+            "[resource]",
+            'animations = [{"frames": [' + ", ".join(sequence) + "],",
+            '"loop": '
+            + json.dumps(bool(data["loop"]))
+            + ', "name": &"default", "speed": '
+            + str(fps)
+            + "}]",
+        ]
+    )
+    scene = [
+        "[gd_scene format=3]",
+        f'[ext_resource type="SpriteFrames" path="{root}/frames.tres" id="1"]',
+        f'[node name="{name}" type="AnimatedSprite2D"]',
+        "texture_filter = 1",
+        'sprite_frames = ExtResource("1")',
+        "centered = false",
+        f"offset = Vector2({-px}, {-py})",
+    ]
+    if "angles" in data:
+        angles = list(map(float, data["angles"]))
+        if len(angles) != len(frames) or not all(map(math.isfinite, angles)):
+            raise ValueError("Invalid angles")
+        scene.extend(
+            [
+                f"frame = {min(range(len(angles)), key=lambda i: abs(angles[i]))}",
+                "metadata/angles = " + json.dumps(angles),
+            ]
+        )
+    elif len(frames) > 1:
+        scene.append('autoplay = "default"')
+    if hit_radius is not None:
+        radius = float(hit_radius)
+        if not math.isfinite(radius) or radius <= 0:
+            raise ValueError("Invalid radius")
+        scene.insert(
+            2, '[sub_resource type="CircleShape2D" id="hit"]\nradius = ' + str(radius)
+        )
+        scene.extend(
+            [
+                '[node name="Hitbox" type="Area2D" parent="."]',
+                '[node name="Shape" type="CollisionShape2D" parent="Hitbox"]',
+                'shape = SubResource("hit")',
+            ]
+        )
+    folder.mkdir(parents=True, exist_ok=False)
+    shutil.copyfile(source, folder / "atlas.png")
+    (folder / "frames.tres").write_text("\n".join(lines) + "\n")
+    (folder / "sprite.tscn").write_text("\n".join(scene) + "\n")
+    return folder
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("manifest", type=Path)
+    p.add_argument("project", type=Path)
+    p.add_argument("name")
+    p.add_argument("--hit-radius", type=float)
+    p.add_argument(
+        "--godot", help="Godot executable to run the headless asset importer"
+    )
+    a = p.parse_args()
+    print(install(a.manifest, a.project, a.name, a.hit_radius))
+    if a.godot:
+        subprocess.run(
+            [a.godot, "--headless", "--path", a.project, "--import"], check=True
+        )
+
+
+if __name__ == "__main__":
+    main()

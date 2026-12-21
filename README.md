@@ -4,6 +4,8 @@
 
 [Install](docs/animation/INSTALL.md) • [Design](docs/animation/STUDIO.md) • [Animate](docs/animation/MOTION.md) • [Export](docs/animation/EXPORT.md) • [Agent guide](AGENTS.md)
 
+For aircraft banking, Godot animation imports, the audio doctor, score editing and direct FFmpeg recording, see the [production workflow](docs/animation/PRODUCTION.md).
+
 ## Walk
 
 ![Knight, wizard, goblin, Ent and lion walking](docs/images/animation/party-walk.gif)

@@ -50,10 +50,16 @@ def load(name: str):
     cls = MusicGen if spec["kind"] == "music" else AudioGen
     print(f"loading {name} ({spec['params']}, {spec['vram']})...", flush=True)
     started = time.time()
+    # Release the previous weights before allocating a different model on GPU.
+    if _LOADED:
+        import gc
+        _LOADED.clear()
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
     model = cls.get_pretrained(spec["repo"])
     print(f"loaded in {time.time()-started:.1f}s", flush=True)
 
-    _LOADED.clear()          # drop the previous model before keeping this one
     _LOADED[name] = model
     return model
 

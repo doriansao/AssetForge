@@ -26,6 +26,66 @@ class Pipeline(unittest.TestCase):
         with patch.object(sys, "argv", [module.__name__] + list(map(str, args))):
             module.main()
 
+    def test_center_preserves_motion_and_exports_center_pivot(self):
+        source = self.root / "fly"
+        source.mkdir()
+        for i in range(2):
+            frame = Image.new("RGBA", (24, 24))
+            frame.paste("white", (4, 6 + i * 2, 20, 12 + i * 2))
+            frame.save(source / f"{i:03}.png")
+        out = self.root / "export"
+        self.run_cli(
+            sheets,
+            "pack",
+            source,
+            "--key",
+            "alpha",
+            "--align",
+            "center",
+            "--cell",
+            "24x24",
+            "--out",
+            out,
+        )
+        info = json.loads((out / "sheet.json").read_text())
+        self.assertEqual(info["pivot"], [12, 12])
+        self.assertEqual(
+            [f["bounds"] for f in info["frames"]], [[4, 8, 20, 14], [4, 10, 20, 16]]
+        )
+
+    def test_canvas_retains_translucency_and_asymmetric_offsets(self):
+        source = self.root / "glow"
+        source.mkdir()
+        frame = Image.new("RGBA", (32, 24))
+        frame.paste((20, 170, 255, 57), (5, 7, 12, 11))
+        self.assertIn([20, 170, 255], sheets.palette_for([frame], 2).tolist())
+        frame.save(source / "000.png")
+        out = self.root / "atlas"
+        self.run_cli(
+            sheets,
+            "pack",
+            source,
+            "--key",
+            "alpha",
+            "--align",
+            "canvas",
+            "--cell",
+            "32x24",
+            "--out",
+            out,
+        )
+        info = json.loads((out / "sheet.json").read_text())
+        self.assertEqual(info["pivot"], [16, 12])
+        with Image.open(out / "sheet.png") as result:
+            self.assertEqual(result.tobytes(), frame.tobytes())
+        for cell, padding, scale in [
+            ((31, 24), 4, 1),
+            ((32, 24), 6, 1),
+            ((32, 24), 4, 2),
+        ]:
+            with self.assertRaises(ValueError):
+                sheets.register([frame], cell, "canvas", padding, scale)
+
     def test_published_sheets(self):
         manifests = list(SAMPLES.rglob("sheet.json"))
         self.assertEqual(len(manifests), 31)

@@ -1,5 +1,7 @@
 # Audio engine
 
+See the [audio doctor and score editor](animation/PRODUCTION.md#diagnose-and-recover-audio) for environment recovery, beat markers and frame-synchronized Godot cues.
+
 Generates music and sound effects locally with Meta's AudioCraft, then
 post-processes them into assets a game can actually use. See
 [MODELS.md](MODELS.md) for model choice.

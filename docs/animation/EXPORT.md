@@ -27,6 +27,8 @@ Input is contiguous, zero-based numbered PNGs of identical dimensions. Put image
 | `--grid 2x2` | Split every source image before keying. Each tile must divide the source evenly. Reading order is left to right, then top to bottom. Default is one character. |
 | `--align feet` | Use the lowest visible pixel of each frame for vertical registration. Keeps a grounded walk steady. Horizontal motion stays relative to the clip's shared bounds. A low tail or weapon can fool this method. |
 | `--align fixed` | One shared rectangle across the clip. Use for jumping, lifting, falls, flying and secondary motion. Vertical travel is preserved relative to the lowest point in that clip. |
+| `--align center` | Center the shared motion rectangle in the cell and export the cell center as pivot. Use for rotating aircraft and projectiles. This preserves motion within the clip. |
+| `--align canvas` | Keep native coordinates and soft alpha after extraction, with a cell-center pivot. Set `--cell` to the exact source tile size. Scale must be 1 and source margins must satisfy `--padding`. Use `--key alpha --parts all` to retain faint particles. |
 | `--cell 96x88` | Width × height of one output frame. This is independent of inference resolution. |
 | `--padding 4` | Minimum transparent gutter inside each cell. Increase for filtering and mipmaps. |
 | `--scale 0.16` | Uniform ratio from source pixels to output pixels. Auto-fit is computed once per take and subject. A scale that would clip fails. |
@@ -43,7 +45,7 @@ The packer avoids resizing each frame independently. Independent **clips** still
 python engines/animation/sheets.py pack docs/images/animation/input --key magenta --parts largest --scale 0.16 --loop --palette docs/images/animation/walk/palette.json --out out/example/small
 ```
 
-The packer resamples premultiplied color, then thresholds alpha at 96/255 to produce a crisp binary silhouette. Use original high-resolution transparent render frames if the game needs translucent effects. Keep soft shadows, glow and particles in their own layer. For color variants, edit an approved copy of the palette deliberately or remap selected materials using a paint mask. Passing a different palette performs nearest-color reassignment, not an indexed color swap. Compare all silhouettes before shipping.
+Except in --align canvas mode, the packer resamples premultiplied color, then thresholds alpha at 96/255 to produce a crisp binary silhouette. Use --align canvas for translucent effects at native resolution. Keep soft shadows, glow and particles in their own layer. For color variants, edit an approved copy of the palette deliberately or remap selected materials using a paint mask. Passing a different palette performs nearest-color reassignment, not an indexed color swap. Compare all silhouettes before shipping.
 
 ## Read the output
 
