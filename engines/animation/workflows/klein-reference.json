@@ -1,0 +1,191 @@
+{
+  "net": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux-2-klein-4b.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
+      "device": "default"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "text": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "clip",
+        0
+      ],
+      "text": "pxlrt, 64x64 pixel art character. Replace the entire cow with a stocky cream wool ram with a chocolate face, one large spiral golden horn, smug raised eyebrow. Short wool bobtail and four separate dark hooves. Keep the reference pixel art style, dark outline, expressive eye design, cel shading, red collar and small gold bell. One animal only, strict side view facing RIGHT, one eye visible. Standing, full body centered with margin. Solid bright lime green background, no ground shadow or text."
+    }
+  },
+  "negative": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "text",
+        0
+      ]
+    }
+  },
+  "decode": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "sample",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "out": {
+    "class_type": "PreviewImage",
+    "inputs": {
+      "images": [
+        "decode",
+        0
+      ]
+    }
+  },
+  "canvas": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 512,
+      "batch_size": 1
+    }
+  },
+  "guide": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": [
+        "lora",
+        0
+      ],
+      "positive": [
+        "positive_ref",
+        0
+      ],
+      "negative": [
+        "negative_ref",
+        0
+      ],
+      "cfg": 1.0
+    }
+  },
+  "noise": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 73906
+    }
+  },
+  "euler": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "sigmas": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 4,
+      "width": 512,
+      "height": 512
+    }
+  },
+  "sample": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise",
+        0
+      ],
+      "guider": [
+        "guide",
+        0
+      ],
+      "sampler": [
+        "euler",
+        0
+      ],
+      "sigmas": [
+        "sigmas",
+        0
+      ],
+      "latent_image": [
+        "canvas",
+        0
+      ]
+    }
+  },
+  "lora": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "net",
+        0
+      ],
+      "lora_name": "minas_pixel_klein4b.safetensors",
+      "strength_model": 0.0625
+    }
+  },
+  "source": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "bell.png"
+    }
+  },
+  "reference": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "source",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "positive_ref": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "text",
+        0
+      ],
+      "latent": [
+        "reference",
+        0
+      ]
+    }
+  },
+  "negative_ref": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "negative",
+        0
+      ],
+      "latent": [
+        "reference",
+        0
+      ]
+    }
+  }
+}

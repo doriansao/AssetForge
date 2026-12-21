@@ -1,3 +1,5 @@
+> **Legacy reference.** For new image and sprite animation work, use the [current setup](animation/INSTALL.md) and [Klein + Wan workflow](animation/STUDIO.md). The original instructions below are retained for compatibility.
+
 # Findings
 
 Everything here was measured on this stack: a 16GB RTX 4060 Ti, Flux Schnell at

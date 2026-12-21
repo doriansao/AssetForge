@@ -1,3 +1,5 @@
+> **Legacy reference.** For new image and sprite animation work, use the [current setup](animation/INSTALL.md) and [Klein + Wan workflow](animation/STUDIO.md). The original instructions below are retained for compatibility.
+
 # Recipes
 
 End-to-end workflows. Each assumes the ComfyUI server is running for image work

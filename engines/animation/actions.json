@@ -1,0 +1,74 @@
+{
+  "walk": {
+    "start": "bell-start",
+    "end": "bell-start",
+    "size": "512x416",
+    "frames": 37,
+    "seed": 610,
+    "prompt": "Seamless looping pixel art WALK CYCLE of this single cow walking steadily towards the right. Full side profile tracking shot keeps the body centered. Continuous purposeful walking from the first frame, four separate legs move in a natural staggered four beat gait. Near and far legs alternate clearly. Each hoof lifts, bends forward and lands, then slides steadily backwards along the same invisible horizontal ground line while bearing weight. Two smooth even strides, gentle head nod, calm face. Crisp 16 bit arcade sprite animation. Entire animal visible with constant size and markings. Uniform flat chroma green background throughout, orthographic locked side view."
+  },
+  "alert": {
+    "start": "base",
+    "end": "brace",
+    "size": "768x672",
+    "frames": 17,
+    "seed": 977,
+    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. A sudden sound directly overhead startles all animals. They look UP, eyes snap open wide, bodies jump in fright, then crouch down preparing to resist being snatched away. Eyebrows shoot up and ears twitch. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+  },
+  "snatch": {
+    "start": "brace",
+    "end": "panic",
+    "size": "768x672",
+    "frames": 17,
+    "seed": 642,
+    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. A sudden tremendous yank from above rips each terrified animal off its feet. The animals crouch down and tense for a split second, then surge upward, their eyes bulge, jaws fly wide open screaming and legs shoot out in shock. Secondary movement in the ears and tails. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+  },
+  "struggle": {
+    "start": "panic",
+    "end": "panic",
+    "size": "768x672",
+    "frames": 25,
+    "seed": 501,
+    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. Wild frantic full body struggle suspended in mid-air. Each animal desperately kicks ALL its legs at high speed like running in midair. Each tucks its knees tightly into its tummy then flings limbs straight out again twice. Heads shake, mouths gasp, eyeballs roll, tails whip. Duck flaps its wings furiously. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+  },
+  "crash": {
+    "start": "panic",
+    "end": "splat",
+    "size": "768x672",
+    "frames": 17,
+    "seed": 716,
+    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. They hang in midair, then plummet straight down and hit the invisible floor, limbs splay out, collapsing in a comic belly flop with a secondary little bounce, tongues out, eyes dazed. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+  },
+  "recover": {
+    "start": "splat",
+    "end": "base",
+    "size": "768x672",
+    "frames": 21,
+    "seed": 802,
+    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. Exhausted after a pratfall, each animal blinks, shakes its head, pushes itself back up on wobbling legs, overshoots a little then settles standing with a sigh. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+  },
+  "dash": {
+    "start": "dash",
+    "end": "dash",
+    "size": "768x672",
+    "frames": 25,
+    "seed": 811,
+    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. All run at breakneck speed to the right in place. Two full bounding gallop strides, feet gather under the belly then reach far apart in a wild sprint, ears and tails stream behind, big terrified expressions, wide open mouths. Duck legs pumping rapidly back and forth. Each runs in place centered inside its own cell. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+  },
+  "snooze": {
+    "start": "base",
+    "end": "nap",
+    "size": "768x672",
+    "frames": 21,
+    "seed": 713,
+    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. Comical sleepiness. The eyelids grow heavy, they yawn deeply with wide open mouths before the eyes close and heads slowly sink downward in a big sleepy nod. All remain standing on their feet. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+  },
+  "hop": {
+    "start": "hop",
+    "end": "hop",
+    "size": "416x416",
+    "frames": 21,
+    "seed": 2214,
+    "prompt": "A terrified pixel art Holstein cow springs straight up in a huge exaggerated startled jump. Dips into a crouch, vaults up, reaches peak with four hooves tucked into belly, eyes popping and jaw wide open, then falls back down on her feet. Spooked cartoon cow jumping like a cat. Side view facing right, fixed camera, solid flat bright lime green, full body in view, crisp pixel outline."
+  }
+}

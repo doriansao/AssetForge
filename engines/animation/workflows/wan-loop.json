@@ -1,0 +1,209 @@
+{
+  "start": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "start.png"
+    }
+  },
+  "text": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "default"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    }
+  },
+  "pos": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "text",
+        0
+      ],
+      "text": "Seamless looping pixel art WALK CYCLE of this single cow walking steadily towards the right. Full side profile tracking shot keeps the body centered. Continuous purposeful walking from the first frame, four separate legs move in a natural staggered four beat gait. Near and far legs alternate clearly. Each hoof lifts, bends forward and lands, then slides steadily backwards along the same invisible horizontal ground line while bearing weight. Two smooth even strides, gentle head nod, calm face. Crisp 16 bit arcade sprite animation. Entire animal visible with constant size and markings. Uniform flat chroma green background throughout, orthographic locked side view."
+    }
+  },
+  "neg": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "text",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "video": {
+    "class_type": "WanFirstLastFrameToVideo",
+    "inputs": {
+      "positive": [
+        "pos",
+        0
+      ],
+      "negative": [
+        "neg",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ],
+      "start_image": [
+        "start",
+        0
+      ],
+      "width": 512,
+      "height": 416,
+      "length": 37,
+      "batch_size": 1,
+      "end_image": [
+        "start",
+        0
+      ]
+    }
+  },
+  "decode": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "low",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "out": {
+    "class_type": "PreviewImage",
+    "inputs": {
+      "images": [
+        "decode",
+        0
+      ]
+    }
+  },
+  "highbase": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "highfast": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "highbase",
+        0
+      ],
+      "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "highmodel": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "highfast",
+        0
+      ],
+      "shift": 5.0
+    }
+  },
+  "high": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "model": [
+        "highmodel",
+        0
+      ],
+      "add_noise": "enable",
+      "noise_seed": 610,
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "video",
+        0
+      ],
+      "negative": [
+        "video",
+        1
+      ],
+      "latent_image": [
+        "video",
+        2
+      ],
+      "start_at_step": 0,
+      "end_at_step": 2,
+      "return_with_leftover_noise": "enable"
+    }
+  },
+  "lowbase": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "lowfast": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "lowbase",
+        0
+      ],
+      "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "lowmodel": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "lowfast",
+        0
+      ],
+      "shift": 5.0
+    }
+  },
+  "low": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "model": [
+        "lowmodel",
+        0
+      ],
+      "add_noise": "disable",
+      "noise_seed": 610,
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "video",
+        0
+      ],
+      "negative": [
+        "video",
+        1
+      ],
+      "latent_image": [
+        "high",
+        0
+      ],
+      "start_at_step": 2,
+      "end_at_step": 4,
+      "return_with_leftover_noise": "disable"
+    }
+  }
+}

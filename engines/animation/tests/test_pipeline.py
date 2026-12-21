@@ -1,0 +1,224 @@
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image, ImageChops, ImageDraw
+
+ENGINE = Path(__file__).resolve().parents[1]
+SAMPLES = ENGINE.parents[1] / "docs/images/animation"
+sys.path.insert(0, str(ENGINE))
+import forge
+import models
+import sheets
+
+
+class Pipeline(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def run_cli(self, module, *args):
+        with patch.object(sys, "argv", [module.__name__] + list(map(str, args))):
+            module.main()
+
+    def test_real_walk(self):
+        out = self.root / "walk"
+        self.run_cli(
+            sheets, "pack", SAMPLES / "input", "--loop", "--colors", 24, "--out", out
+        )
+        with Image.open(out / "sheet.png") as s:
+            self.assertEqual(s.size, (768, 264))
+            self.assertEqual(s.mode, "RGBA")
+            self.assertLessEqual(len(s.getcolors()), 25)
+            info = json.loads((out / "sheet.json").read_text())
+            self.assertEqual(info["frameCount"], 18)
+            self.assertTrue(info["loop"])
+            for f in info["frames"]:
+                x, y, w, h = f["rect"]
+                box = s.crop((x, y, x + w, y + h)).getbbox()
+                self.assertEqual(box[3], 84)
+                self.assertGreater(min(box[0], box[1], w - box[2]), 0)
+            with Image.open(out / "preview-4x.gif") as gif:
+                self.assertEqual(gif.n_frames, 18)
+        other = self.root / "other"
+        self.run_cli(
+            sheets,
+            "pack",
+            SAMPLES / "input",
+            "--palette",
+            out / "palette.json",
+            "--out",
+            other,
+        )
+        with Image.open(out / "sheet.png") as a, Image.open(other / "sheet.png") as b:
+            self.assertIsNone(ImageChops.difference(a, b).getbbox(alpha_only=False))
+
+    def test_grid_and_fixed_motion(self):
+        source = self.root / "frames"
+        source.mkdir()
+        for i in range(3):
+            image = Image.new("RGB", (32, 32), "magenta")
+            ImageDraw.Draw(image).rectangle(
+                (10, 12 - i * 2, 21, 27 - i * 2), fill="lime"
+            )
+            image.save(self.root / "a.png")
+            self.run_cli(
+                sheets,
+                "grid",
+                *([self.root / "a.png"] * 4),
+                "--out",
+                source / f"{i}.png",
+            )
+        out = self.root / "atlas"
+        self.run_cli(
+            sheets,
+            "pack",
+            source,
+            "--grid",
+            "2x2",
+            "--key",
+            "magenta",
+            "--align",
+            "fixed",
+            "--stop",
+            2,
+            "--out",
+            out,
+        )
+        for j in range(4):
+            d = json.loads((out / f"subject-{j}/sheet.json").read_text())
+            self.assertFalse(d["loop"])
+            self.assertEqual(d["frameCount"], 2)
+            self.assertLess(d["frames"][1]["bounds"][3], d["frames"][0]["bounds"][3])
+        with self.assertRaises(ValueError):
+            self.run_cli(
+                sheets, "pack", source, "--out", self.root / "invalid", "--key", "alpha"
+            )
+
+    def test_matte_and_reject_empty(self):
+        src = Image.new("RGBA", (32, 32))
+        ImageDraw.Draw(src).rectangle((6, 6, 25, 25), fill="blue")
+        src.putpixel((1, 1), (255, 0, 0, 255))
+        im, n, removed = sheets.isolate(src, "alpha", 25, "largest")
+        self.assertEqual((im.getbbox(), n, removed), ((6, 6, 26, 26), 1, 1))
+        with self.assertRaises(ValueError):
+            sheets.isolate(Image.new("RGB", (16, 16), "lime"), "green", 25, "auto")
+
+    def test_reference_graph_and_recipes(self):
+        with patch.object(
+            forge.requests, "post", side_effect=AssertionError("offline")
+        ):
+            self.run_cli(
+                forge,
+                "concept",
+                "--reference",
+                SAMPLES / "bell.png",
+                "--prompt",
+                "ram",
+                "--dry-run",
+                "--out",
+                self.root / "concept",
+            )
+            g = json.loads((self.root / "concept/workflow.json").read_text())
+            for side, initial in [("negative", "negative"), ("positive", "text")]:
+                ref = g["guide"]["inputs"][side][0]
+                self.assertEqual(g[ref]["inputs"]["conditioning"], [initial, 0])
+            for key, r in forge.RECIPES.items():
+                end = (
+                    []
+                    if r["start"] == r["end"]
+                    else ["--end", SAMPLES / (r["end"] + ".png")]
+                )
+                self.run_cli(
+                    forge,
+                    "animate",
+                    SAMPLES / (r["start"] + ".png"),
+                    *end,
+                    "--recipe",
+                    key,
+                    "--dry-run",
+                    "--out",
+                    self.root / key,
+                )
+                g = json.loads((self.root / key / "workflow.json").read_text())
+                self.assertEqual(g["video"]["inputs"]["length"], r["frames"])
+                self.assertEqual(
+                    g["video"]["inputs"]["end_image"][0], "end" if end else "start"
+                )
+                self.assertEqual(
+                    g["high"]["inputs"]["noise_seed"], g["low"]["inputs"]["noise_seed"]
+                )
+                self.assertEqual(g["low"]["inputs"]["latent_image"], ["high", 0])
+
+    def test_model_coverage(self):
+        files = {
+            Path(i["path"]).name
+            for i in json.loads((ENGINE / "models.json").read_text())
+        }
+        self.assertEqual(
+            files,
+            {
+                value
+                for f in (ENGINE / "workflows").glob("*.json")
+                for n in json.loads(f.read_text()).values()
+                for value in n["inputs"].values()
+                if isinstance(value, str) and value.endswith(".safetensors")
+            },
+        )
+
+    def test_download_resume(self):
+        content = b"abcdef"
+        item = {
+            "path": "test.safetensors",
+            "bytes": len(content),
+            "url": "https://example.invalid",
+            "sha256": hashlib.sha256(content).hexdigest(),
+        }
+        target = self.root / item["path"]
+        part = target.with_suffix(".safetensors.part")
+        part.write_bytes(content[:2])
+        with patch.object(models.requests, "get") as get:
+            response = get.return_value.__enter__.return_value
+            response.status_code = 206
+            response.headers = {"Content-Range": "bytes 2-5/6"}
+            response.iter_content.return_value = [content[2:]]
+            models.install(self.root, item, "download")
+            self.assertEqual(get.call_args.kwargs["headers"], {"Range": "bytes=2-"})
+        self.assertFalse(part.exists())
+        self.assertEqual(target.read_bytes(), content)
+
+    def test_prep_and_contact(self):
+        plate = self.root / "pose.png"
+        self.run_cli(sheets, "prepare", SAMPLES / "bell.png", "--out", plate)
+        with Image.open(plate) as im:
+            self.assertEqual(im.size, (1024, 832))
+            self.assertEqual(im.getpixel((0, 0)), (0, 255, 0))
+        self.run_cli(
+            sheets, "contact", SAMPLES / "input", "--out", self.root / "contact.png"
+        )
+        with self.assertRaises(FileExistsError):
+            self.run_cli(sheets, "prepare", SAMPLES / "bell.png", "--out", plate)
+
+    def test_existing_weights_preserved(self):
+        content = b"example"
+        entry = {
+            "path": "weight",
+            "bytes": len(content),
+            "sha256": hashlib.sha256(content).hexdigest(),
+        }
+        file = self.root / "weight"
+        file.write_bytes(content)
+        self.assertEqual(models.install(self.root, entry, "download"), 0)
+        file.write_bytes(b"changed")
+        with self.assertRaises(ValueError):
+            models.install(self.root, entry, "download")
+        self.assertEqual(file.read_bytes(), b"changed")
+
+
+if __name__ == "__main__":
+    unittest.main()
