@@ -63,7 +63,7 @@ The automatic sampler follows the imported `default` animation. It clears on unm
 
 ### Custom Godot drawing
 
-For a fixed-timestep replay, preload the installed script. Keep one instance per weapon and free it on exit. Set its `blade` dictionary to the imported child's `blade` data. Each string frame key holds `[tip_x, tip_y, base_x, base_y]`. Call `sample_blade(frame_index, cell_to_world, seconds)` each tick, including unmarked frames. The transform maps cell pixels directly to world positions. In `_draw()`, call `draw_trail(self, global_transform.affine_inverse(), seconds)` before drawing the sprite. Pass a fourth opacity argument for a controlled fade. For deterministic hit effects use the static `draw_impact(self, local_point, seconds_since_hit, color, radius, heavy)` after drawing the sprite.
+For a fixed-timestep replay, preload the installed script. Keep one instance per weapon and free it on exit. Set its `blade` dictionary to the imported child's `blade` data. Each string frame key holds `[tip_x, tip_y, base_x, base_y]`. Call `sample_blade(frame_index, cell_to_world, seconds)` each tick, including unmarked frames. The transform maps cell pixels directly to world positions. Mirroring one axis starts a fresh trail. Translation and rotation preserve the sweep. Call `reset_trail()` for a teleport or an abrupt two-axis flip, which has the same orientation as a rotation. In `_draw()`, call `draw_trail(self, global_transform.affine_inverse(), seconds)` before drawing the sprite. Pass a fourth opacity argument for a controlled fade. For deterministic hit effects use the static `draw_impact(self, local_point, seconds_since_hit, color, radius, heavy)` after drawing the sprite.
 
 ## Check the result
 

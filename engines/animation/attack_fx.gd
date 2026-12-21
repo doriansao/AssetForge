@@ -12,7 +12,8 @@ var _clock := 0.0
 var _history: Array[Dictionary] = []
 var _hits: Array[Dictionary] = []
 var _last_frame := -1
-var _last_flip := Vector2.ONE
+var _last_flip_v := false
+var _last_orientation := 1.0
 
 func _ready() -> void:
     var sprite := get_parent() as AnimatedSprite2D
@@ -60,12 +61,11 @@ func _process(delta: float) -> void:
             if not _history.is_empty():
                 reset_trail()
         else:
-            var transform_cell := cell_transform(sprite)
-            var flip := Vector2(signf(transform_cell.determinant()), -1 if sprite.flip_v else 1)
-            if flip != _last_flip:
+            # Flipping both axes preserves the determinant.
+            if sprite.flip_v != _last_flip_v:
                 reset_trail()
-            _last_flip = flip
-            sample_blade(sprite.frame, transform_cell, _clock)
+            _last_flip_v = sprite.flip_v
+            sample_blade(sprite.frame, cell_transform(sprite), _clock)
     if redraw:
         queue_redraw()
 
@@ -75,8 +75,10 @@ func sample_blade(index: int, cell_to_world: Transform2D, now: float) -> void:
         if not _history.is_empty():
             reset_trail()
         return
-    if index < _last_frame or (not _history.is_empty() and now < _history[-1].time):
+    var orientation := signf(cell_to_world.determinant())
+    if orientation != _last_orientation or index < _last_frame or (not _history.is_empty() and now < _history[-1].time):
         reset_trail()
+    _last_orientation = orientation
     # A skipped unmarked pose separates two swings.
     for skipped in range(_last_frame + 1, index):
         if _last_frame >= 0 and not blade.has(str(skipped)):
