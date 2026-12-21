@@ -162,7 +162,7 @@ def _record(a, out, log):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("project", type=Path)
-    p.add_argument("--godot", default="godot")
+    p.add_argument("--godot", default=os.environ.get("ASSETFORGE_GODOT") or "godot")
     p.add_argument("--size", required=True, help="native viewport WIDTHxHEIGHT")
     p.add_argument("--scale", type=int, default=1)
     p.add_argument("--fps", type=int, default=60)

@@ -6,6 +6,7 @@ import math
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -154,6 +155,42 @@ def install(manifest, project, name, hit_radius=None, track=None, attack_fx=None
     return folder
 
 
+def import_project(exe, project, timeout=None):
+    """Retry only the observed Windows editor crash after a completed import."""
+    cmd = [exe, "--headless", "--path", project, "--import"]
+    for attempt in range(2):
+        result = subprocess.run(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            check=False,
+        )
+        # Godot emits ANSI styles around individual progress labels even in pipes.
+        log = re.sub(r"\x1b\[[0-9;]*m", "", result.stdout)
+        if "ERROR:" in log:
+            raise RuntimeError(log)
+        if result.returncode == 0:
+            return
+        if (
+            attempt == 0
+            and result.returncode == 0xC0000005
+            and "[ DONE ] reimport" in log
+            and "[ DONE ] loading_editor_layout" in log
+        ):
+            print(log, file=sys.stderr)
+            print(
+                "Godot exited with 0xC0000005 after import. Retrying once.",
+                file=sys.stderr,
+            )
+            continue
+        print(log, file=sys.stderr)
+        result.check_returncode()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("manifest", type=Path)
@@ -172,9 +209,7 @@ def main():
     a = p.parse_args()
     print(install(a.manifest, a.project, a.name, a.hit_radius, a.track, a.attack_fx))
     if a.godot:
-        subprocess.run(
-            [a.godot, "--headless", "--path", a.project, "--import"], check=True
-        )
+        import_project(a.godot, a.project)
 
 
 if __name__ == "__main__":

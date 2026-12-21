@@ -6,6 +6,16 @@
 
 For aircraft banking, Godot animation imports, the audio doctor, score editing and direct FFmpeg recording, see the [production workflow](docs/animation/PRODUCTION.md).
 
+## First run for humans and agents
+
+From the repository root, with Python 3.12, run `python tools/quickstart.py --install`. This creates an isolated client, runs the animation tests and packs the included knight walk. No model downloads. Use `uv run --python 3.12 tools/quickstart.py --install` if you have uv instead of a 3.12 launcher.
+
+For video, follow the [portable setup and full replay check](docs/animation/INSTALL.md#video-check). The [arcade production recipe](docs/animation/PRODUCTION.md#arcade-reference-settings) covers the four soundtrack presets, graphics settings and recording. Git includes examples and workflows. Python environments, executables, model weights and completed gameplay projects are separate.
+
+For [AI generation](docs/animation/INSTALL.md#automated-ai-setup), start with `python tools/setup_ai.py --group concept` to inspect the machine. Use `motion` for Wan or `all` for both workflows.
+
+Try [four playable Godot examples](demos/arcade/README.md) with `python tools/quickstart.py --install --arcade` and Godot 4 on PATH. They include a shooter, a platformer, a beat 'em up and a match-three game. [Fresh installation checks](.github/workflows/ci.yml) run on pushes and pull requests.
+
 ## Walk
 
 ![Knight, wizard, goblin, Ent and lion walking](docs/images/animation/party-walk.gif)
@@ -60,10 +70,10 @@ All 30 sheets use 96 by 88 pixel cells at 16 fps with a bottom-center pivot at (
 
 ## Try the exporter on a CPU
 
-Start in the repository root with Python 3.11 or newer in a fresh virtual environment. The included knight frames are already trimmed to one complete stride. This example needs no GPU or model downloads.
+For manual setup, start in the repository root with Python 3.12 in a fresh virtual environment. The included knight frames are already trimmed to one complete stride. This example needs no GPU or model downloads.
 
 ```sh
-python -m pip install -r engines/animation/requirements.txt
+python -m pip install -r engines/animation/requirements.txt -c engines/animation/constraints-312.txt
 python engines/animation/sheets.py pack docs/images/animation/input --key magenta --parts largest --loop --colors 24 --out out/first-walk
 ```
 

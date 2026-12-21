@@ -1,0 +1,33 @@
+{
+  "stride": 0,
+  "events": [
+    {
+      "kind": "impact",
+      "frame": 8,
+      "end": 8,
+      "x": 253,
+      "y": 75
+    },
+    {
+      "kind": "active",
+      "frame": 8,
+      "end": 9,
+      "x": 253,
+      "y": 75
+    },
+    {
+      "kind": "recovery",
+      "frame": 10,
+      "end": 16,
+      "x": 253,
+      "y": 75
+    },
+    {
+      "kind": "sound",
+      "frame": 8,
+      "end": 8,
+      "x": 253,
+      "y": 75
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-# Runtimes and weights. Roughly 40GB; fetched by download_models.py and the
-# setup steps in README.md rather than committed.
+# Legacy runtimes. The current animation client and optional 54.30 GB model
+# set use the installation guide and .cache/ below or an existing server.
 engines/image/ComfyUI/
 engines/image/python_embeded/
 engines/image/update/

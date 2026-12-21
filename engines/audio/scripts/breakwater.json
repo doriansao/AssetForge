@@ -1,0 +1,82 @@
+{
+  "duration": 30,
+  "bpm": 160,
+  "fps": 60,
+  "width": 540,
+  "events": "events.json",
+  "master": 1.07,
+  "clips": [
+    {
+      "file": "audio/theme.wav",
+      "beat": 0,
+      "length": 21,
+      "gain": 0.72,
+      "fade_in": 0.01,
+      "fade_out": 2.9
+    },
+    {
+      "file": "audio/theme.wav",
+      "beat": 56,
+      "length": 9,
+      "gain": 0.83,
+      "fade_in": 0.008,
+      "fade_out": 0.28
+    }
+  ],
+  "sounds": {
+    "blast": {
+      "file": "audio/blast.wav",
+      "gain": 0.51,
+      "length": 1.42,
+      "pitch": 1,
+      "vary": 0.085,
+      "fade_out": 0.1
+    },
+    "shot": {
+      "file": "audio/shot.wav",
+      "gain": 0.185,
+      "length": 0.154,
+      "pitch": 0.71,
+      "vary": 0.085,
+      "fade_out": 0.026
+    },
+    "jet": {
+      "file": "audio/jet.wav",
+      "gain": 0.22,
+      "length": 2.96,
+      "pitch": 1,
+      "vary": 0.085,
+      "fade_out": 0.1
+    },
+    "cannon": {
+      "file": "audio/cannon.wav",
+      "gain": 0.48,
+      "length": 1.16,
+      "pitch": 1.07,
+      "vary": 0.085,
+      "fade_out": 0.1
+    },
+    "alert": {
+      "file": "audio/alert.wav",
+      "gain": 0.18,
+      "length": 2.42,
+      "pitch": 1,
+      "vary": 0,
+      "fade_out": 0.1
+    },
+    "pickup": {
+      "file": "audio/pickup.wav",
+      "gain": 0.46,
+      "length": 1.2,
+      "pitch": 1.08,
+      "vary": 0.085,
+      "fade_out": 0.1
+    },
+    "hit": {
+      "file": "audio/cannon.wav",
+      "pitch": 0.78,
+      "length": 0.96,
+      "gain": 0.83
+    }
+  }
+}

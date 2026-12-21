@@ -1,6 +1,6 @@
 # Audio engine
 
-See the [audio doctor and score editor](animation/PRODUCTION.md#diagnose-and-recover-audio) for environment recovery, beat markers and frame-synchronized Godot cues.
+For the four arcade videos use [CPU soundtrack generation and cue files](animation/PRODUCTION.md#recreate-the-arcade-soundtracks) and the [score editor](animation/PRODUCTION.md#edit-a-score). For neural audio use the [AudioCraft doctor](animation/PRODUCTION.md#diagnose-and-recover-optional-audiocraft-models) and the instructions below.
 
 Generates music and sound effects locally with Meta's AudioCraft, then
 post-processes them into assets a game can actually use. See

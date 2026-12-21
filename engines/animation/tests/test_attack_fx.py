@@ -89,15 +89,24 @@ class AttackEffects(unittest.TestCase):
                 attack_fx=mode,
             )
         shutil.copyfile(ENGINE / "tests" / "attack_probe.gd", self.project / "probe.gd")
-        for args in [["--import"], ["--script", "probe.gd", "--quit-after", "10"]]:
-            process = subprocess.run(
-                [GODOT, "--headless", "--path", self.project, *args],
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                timeout=60,
-                check=False,
-            )
-            self.assertEqual(process.returncode, 0, process.stdout)
-            self.assertNotIn("ERROR:", process.stdout)
+        godot.import_project(GODOT, self.project, timeout=60)
+        process = subprocess.run(
+            [
+                GODOT,
+                "--headless",
+                "--path",
+                self.project,
+                "--script",
+                "probe.gd",
+                "--quit-after",
+                "10",
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+        self.assertEqual(process.returncode, 0, process.stdout)
+        self.assertNotIn("ERROR:", process.stdout)
         self.assertIn("Attack checks passed", process.stdout)

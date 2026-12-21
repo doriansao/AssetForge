@@ -1,0 +1,3 @@
+# CPU score synthesis + timeline. AudioCraft has its own incompatible environment.
+-r requirements.txt
+soundfile>=0.13,<0.15

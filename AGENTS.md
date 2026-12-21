@@ -1,6 +1,10 @@
 # AssetForge agent operating guide
 
-Work from the repository root. The default for 2D art and animation is `engines/animation`. Use this path for new projects. Keep the original `engines/image` tools available for explicit legacy requests. Audio and TRELLIS have their own environments.
+Work from the repository root. The default for 2D art and animation is `engines/animation`. Use this path for new projects. Keep the original `engines/image` tools available for explicit legacy requests. AudioCraft and TRELLIS have their own environments.
+
+On a fresh checkout read [the first-run guide](docs/animation/INSTALL.md). Run `python tools/quickstart.py --install` with Python 3.12, or `uv run --python 3.12 tools/quickstart.py --install`. On an existing setup omit `--install` to check without updating packages. Use the client interpreter for later commands. For video require the [video check](docs/animation/INSTALL.md#video-check) and [arcade production recipe](docs/animation/PRODUCTION.md#arcade-reference-settings). A skipped Godot test does not verify capture. Report which paths ran and which tools or weights were reused.
+
+For AI, inspect with `python tools/setup_ai.py --group concept` (or `motion` or `all`). Follow [AI setup](docs/animation/INSTALL.md#automated-ai-setup) to reuse the correct model directory before adding `--install` or `--download`. For playable integration examples use [Arcade](demos/arcade/README.md) and `python tools/quickstart.py --install --arcade` with Godot 4.
 
 The fantasy examples use a magenta key so the goblin stays green. Pass `--key magenta --background magenta` to prepare and `--key magenta` to pack. The lion walk uses a green plate. Pack that take with `--key green`.
 

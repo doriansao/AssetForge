@@ -1,0 +1,31 @@
+name: Fresh installation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PIP_NO_CACHE_DIR: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Inspect AI setup without downloading weights
+        run: python tools/setup_ai.py --group all
+      - name: Fresh CPU client and sprite export
+        if: runner.os == 'Linux'
+        run: python tools/quickstart.py --install
+      - name: Verify portable tool downloads
+        if: runner.os == 'Windows'
+        run: python tools/video_tools.py
+      - name: Fresh media client, sprite export, audio tests and four Godot games
+        if: runner.os == 'Windows'
+        run: python tools/quickstart.py --install --portable --arcade

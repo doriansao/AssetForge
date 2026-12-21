@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -23,6 +24,42 @@ class Production(unittest.TestCase):
         self.im.paste((250, 250, 250, 255), (13, 4, 19, 27))
         self.im.save(self.root / "source.png")
         (self.root / "project.godot").touch()
+
+    def test_editor_import_failure_handling(self):
+        complete = (
+            "\x1b[92m[ DONE ]\x1b[39m \x1b[1mreimport\x1b[22m\n"
+            "\x1b[92m[ DONE ]\x1b[39m \x1b[1mloading_editor_layout\x1b[22m"
+        )
+        crash = subprocess.CompletedProcess([], 0xC0000005, complete)
+        ok = subprocess.CompletedProcess([], 0, "")
+        with (
+            patch.object(sys, "stderr"),
+            patch.object(subprocess, "run", side_effect=[crash, ok]) as run,
+        ):
+            godot.import_project("godot", self.root)
+            self.assertEqual(run.call_count, 2)
+        for results, error in [
+            ([crash, crash], subprocess.CalledProcessError),
+            (
+                [subprocess.CompletedProcess([], 0xC0000005, "")],
+                subprocess.CalledProcessError,
+            ),
+            (
+                [subprocess.CompletedProcess([], 1, complete)],
+                subprocess.CalledProcessError,
+            ),
+            (
+                [subprocess.CompletedProcess([], 0, "SCRIPT ERROR: failed")],
+                RuntimeError,
+            ),
+        ]:
+            with (
+                patch.object(sys, "stderr"),
+                patch.object(subprocess, "run", side_effect=results) as run,
+                self.assertRaises(error),
+            ):
+                godot.import_project("godot", self.root)
+            self.assertEqual(run.call_count, len(results))
 
     def test_bank_and_import(self):
         with patch.object(
