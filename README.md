@@ -8,13 +8,13 @@
 
 ![Knight, wizard, goblin, Ent and lion walking](docs/images/animation/party-walk.gif)
 
-The knight marches under a bobbing plume, the wizard keeps his orb steady, the goblin takes quick steps and the Ent shifts its weight between roots. The lion starts mid-stride. Darker legs on the far side make its four paw contacts easier to follow.
+The knight marches under a bobbing plume, the wizard keeps his orb steady, the goblin takes quick steps and the Ent shifts its weight between roots. The lion uses one continuous stride taken from a whole-character Wan render.
 
 ## Idle
 
 ![Five characters at rest](docs/images/animation/party-idle.gif)
 
-Play this loop while the character waits for input. The knight shifts forward, the wizard studies his orb and the goblin blinks. Watch the Ent's crown dip and the lion's tail swish.
+Play this loop while the character waits for input. The four heroes stay upright and alert. The breeze moves the knight's plume and the Ent's leaves while the lion swishes its tail. Start the loops at different frames to avoid synchronized movement.
 
 ## Attack
 

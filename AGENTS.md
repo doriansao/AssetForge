@@ -2,7 +2,7 @@
 
 Work from the repository root. The default for 2D art and animation is `engines/animation`. Use this path for new projects. Keep the original `engines/image` tools available for explicit legacy requests. Audio and TRELLIS have their own environments.
 
-The fantasy examples use a magenta key so the goblin stays green. Pass `--key magenta --background magenta` to prepare and `--key magenta` to pack. Keep the default green key for green-screen projects.
+The fantasy examples use a magenta key so the goblin stays green. Pass `--key magenta --background magenta` to prepare and `--key magenta` to pack. The lion walk uses a green plate. Pack that take with `--key green`.
 
 1. **Choose the job.** Read [installation](docs/animation/INSTALL.md) and [the character workflow](docs/animation/STUDIO.md). If a master PNG exists, go directly to preparation. For existing numbered PNGs go directly to [export](docs/animation/EXPORT.md). A CPU-only trial should never download weights.
 2. **Check the machine.** Identify the actual Python, ComfyUI install, GPU, model paths and listening port. Reuse an existing compatible service. Never stop an unrelated server. Keep local APIs on loopback and check `COMFY_URL` before sending private art. Use `models.py plan` for the required group only. Preserve mismatched files and avoid duplicate model roots.

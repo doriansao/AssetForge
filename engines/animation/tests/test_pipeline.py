@@ -50,7 +50,7 @@ class Pipeline(unittest.TestCase):
         for bad in ("\xc2\xb7", "\xc3\x97", "\xe2\u20ac", "\ufffd"):
             self.assertNotIn(bad, readme)
         clips = {
-            "walk": 16,
+            "walk": 18,
             "idle": 24,
             "attack": 25,
             "damage": 17,
@@ -89,6 +89,24 @@ class Pipeline(unittest.TestCase):
                             )
                     else:
                         self.assertEqual(info["frameCount"], count)
+
+    def test_upright_party_idle(self):
+        # A synchronized bow previously shifted the upper silhouettes 8-11 px.
+        for name in ("knight", "wizard", "goblin", "ent"):
+            folder = SAMPLES / "idle" / name
+            frames = json.loads((folder / "sheet.json").read_text())["frames"]
+            centers = []
+            with Image.open(folder / "sheet.png") as sheet:
+                alpha = sheet.getchannel("A")
+                for frame in frames:
+                    x, y, w, h = frame["rect"]
+                    upper = alpha.crop((x, y, x + w, y + h // 2))
+                    counts = upper.resize((w, 1), Image.Resampling.BOX)
+                    weights = list(counts.tobytes())
+                    centers.append(
+                        sum(i * v for i, v in enumerate(weights)) / sum(weights)
+                    )
+            self.assertLess(max(centers) - min(centers), 2, name)
 
     def test_lion_stride(self):
         folder = SAMPLES / "walk/lion"

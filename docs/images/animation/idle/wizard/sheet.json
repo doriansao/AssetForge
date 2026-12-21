@@ -24,9 +24,9 @@
         88
       ],
       "bounds": [
-        15,
+        18,
         4,
-        74,
+        77,
         84
       ],
       "components": 1,
@@ -41,13 +41,13 @@
         88
       ],
       "bounds": [
-        15,
+        18,
         4,
-        74,
+        78,
         84
       ],
       "components": 1,
-      "discardedPixels": 1
+      "discardedPixels": 0
     },
     {
       "source": 2,
@@ -58,9 +58,9 @@
         88
       ],
       "bounds": [
-        16,
+        17,
         4,
-        74,
+        78,
         84
       ],
       "components": 1,
@@ -75,9 +75,9 @@
         88
       ],
       "bounds": [
-        16,
+        17,
         4,
-        75,
+        78,
         84
       ],
       "components": 1,
@@ -92,9 +92,9 @@
         88
       ],
       "bounds": [
-        15,
+        18,
         4,
-        76,
+        77,
         84
       ],
       "components": 1,
@@ -109,13 +109,13 @@
         88
       ],
       "bounds": [
-        16,
+        17,
         4,
-        76,
+        78,
         84
       ],
       "components": 1,
-      "discardedPixels": 5
+      "discardedPixels": 0
     },
     {
       "source": 6,
@@ -126,13 +126,13 @@
         88
       ],
       "bounds": [
-        17,
-        5,
+        18,
+        4,
         78,
         84
       ],
       "components": 1,
-      "discardedPixels": 1
+      "discardedPixels": 0
     },
     {
       "source": 7,
@@ -144,12 +144,12 @@
       ],
       "bounds": [
         18,
-        5,
-        79,
+        4,
+        77,
         84
       ],
       "components": 1,
-      "discardedPixels": 0
+      "discardedPixels": 2
     },
     {
       "source": 8,
@@ -160,9 +160,9 @@
         88
       ],
       "bounds": [
-        20,
-        6,
-        79,
+        18,
+        4,
+        77,
         84
       ],
       "components": 1,
@@ -177,13 +177,13 @@
         88
       ],
       "bounds": [
-        20,
-        6,
-        80,
+        18,
+        4,
+        77,
         84
       ],
       "components": 1,
-      "discardedPixels": 1
+      "discardedPixels": 2
     },
     {
       "source": 10,
@@ -194,9 +194,9 @@
         88
       ],
       "bounds": [
-        20,
-        6,
-        80,
+        19,
+        4,
+        77,
         84
       ],
       "components": 1,
@@ -211,9 +211,9 @@
         88
       ],
       "bounds": [
-        19,
-        5,
-        80,
+        18,
+        4,
+        78,
         84
       ],
       "components": 1,
@@ -228,9 +228,9 @@
         88
       ],
       "bounds": [
-        19,
-        5,
-        79,
+        18,
+        4,
+        78,
         84
       ],
       "components": 1,
@@ -245,13 +245,13 @@
         88
       ],
       "bounds": [
-        17,
-        5,
-        78,
+        18,
+        4,
+        77,
         84
       ],
       "components": 1,
-      "discardedPixels": 1
+      "discardedPixels": 0
     },
     {
       "source": 14,
@@ -262,7 +262,7 @@
         88
       ],
       "bounds": [
-        17,
+        18,
         4,
         77,
         84
@@ -279,9 +279,9 @@
         88
       ],
       "bounds": [
-        16,
+        17,
         4,
-        76,
+        78,
         84
       ],
       "components": 1,
@@ -296,13 +296,13 @@
         88
       ],
       "bounds": [
-        15,
+        17,
         4,
-        75,
+        78,
         84
       ],
       "components": 1,
-      "discardedPixels": 5
+      "discardedPixels": 0
     },
     {
       "source": 17,
@@ -313,9 +313,9 @@
         88
       ],
       "bounds": [
-        16,
+        17,
         4,
-        75,
+        77,
         84
       ],
       "components": 1,
@@ -330,9 +330,9 @@
         88
       ],
       "bounds": [
-        16,
+        17,
         4,
-        75,
+        78,
         84
       ],
       "components": 1,
@@ -347,9 +347,9 @@
         88
       ],
       "bounds": [
-        16,
+        18,
         4,
-        74,
+        78,
         84
       ],
       "components": 1,
@@ -364,13 +364,13 @@
         88
       ],
       "bounds": [
-        15,
+        18,
         4,
-        74,
+        77,
         84
       ],
       "components": 1,
-      "discardedPixels": 0
+      "discardedPixels": 2
     },
     {
       "source": 21,
@@ -381,13 +381,13 @@
         88
       ],
       "bounds": [
-        15,
+        18,
         4,
-        74,
+        77,
         84
       ],
       "components": 1,
-      "discardedPixels": 0
+      "discardedPixels": 1
     },
     {
       "source": 22,
@@ -398,9 +398,9 @@
         88
       ],
       "bounds": [
-        15,
+        18,
         4,
-        74,
+        77,
         84
       ],
       "components": 1,
@@ -415,15 +415,15 @@
         88
       ],
       "bounds": [
-        15,
+        18,
         4,
-        74,
+        77,
         84
       ],
       "components": 1,
-      "discardedPixels": 0
+      "discardedPixels": 1
     }
   ],
-  "meanStep": 6.473040956439394,
-  "wrapDifference": 2.3590494791666665
+  "meanStep": 1.3413465497364956,
+  "wrapDifference": 4.625828598484849
 }

@@ -99,6 +99,6 @@ $pose = $poses.'goblin-combat'
 & $py engines/animation/sheets.py prepare out/goblin/master/000.png --fill $pose.fill --size 512x416 --key magenta --background magenta --out out/goblin/start.png
 ```
 
-For other combat poses and the lion stride, apply the same procedure with the matching reference and fill. The Ent and lion combat entries use the original masters directly. Check that the weapon clears the face and has room to swing.
+For other combat poses, apply the same procedure with the matching reference and fill. The Ent and lion combat entries use the original masters directly. Check that the weapon clears the face and has room to swing.
 
 For fallen poses, key magenta, crop to alpha and scale proportionally inside a box of the recorded width and 240 pixels high. Center the result horizontally. Set its bottom edge at the recorded floor in pixels from the top of the cell. Combine the first four characters in reading order on magenta using 384 by 336 cells. Keep the lion on its own 512 by 416 canvas. Compare with [the fallen party](../images/animation/party-down.png) and [the resting lion](../images/animation/lion-down.png) before rendering.

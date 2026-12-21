@@ -80,12 +80,12 @@
     "prompt": "One right-facing old wizard in blue in strict side view. Raise the glowing gold orb overhead, open the mouth and cast a spell, then lower the hand as the long beard settles. Feet stay on the ground. Crisp 16-bit pixel art, constant scale and identity, locked camera. Uniform solid magenta background."
   },
   "prowl": {
-    "start": "lion-step",
-    "end": "lion-step",
+    "start": "lion-green",
+    "end": "lion-green",
     "size": "512x416",
-    "seed": 610,
-    "frames": 33,
-    "prompt": "Seamless looping pixel art WALK CYCLE of this single golden lion walking steadily towards the right. Full side profile tracking shot keeps the body centered. Continuous purposeful walking from the first frame, four separate legs move in a natural staggered four beat gait. Near and far legs alternate clearly. Each paw lifts, bends forward and lands, then slides steadily backwards along the same invisible horizontal ground line while bearing weight. Two smooth even strides, gentle head nod, calm face. Crisp 16 bit arcade sprite animation. Entire animal visible with constant size and markings. Uniform flat chroma magenta background throughout, orthographic locked side view."
+    "seed": 607,
+    "frames": 37,
+    "prompt": "Seamless looping pixel art WALK CYCLE of this single golden lion walking steadily towards the right. Full side profile tracking shot keeps the body centered. Continuous purposeful walking from the first frame, four separate legs move in a natural staggered four beat gait. Near and far legs alternate clearly. Each paw lifts, bends forward and lands, then slides steadily backwards along the same invisible horizontal ground line while bearing weight. Two smooth even strides, gentle head nod, calm face. Crisp 16 bit arcade sprite animation. Entire animal visible with constant size and markings. Uniform flat chroma green background throughout, orthographic locked side view."
   },
   "attack": {
     "start": "party",
@@ -130,10 +130,10 @@
   "rest": {
     "start": "party",
     "end": "party",
-    "seed": 9155,
+    "seed": 9632,
     "frames": 25,
     "size": "768x672",
-    "prompt": "Four separate expressive pixel art characters in fixed quadrants. Looping video game idle animations. All four bend their knees gently, dip their shoulders, breathe deeply and straighten up again. Top left knight's long red plume and cape flutter in a breeze. Top right wizard looks down at his floating golden orb and beard billows in wind. Bottom left goblin grins, blinks and wiggles his ears. Bottom right tree monster sways his upper body and shakes his leafy crown. Feet stay planted, characters never leave their quadrants. Fixed camera. Solid bright magenta background."
+    "prompt": "Seamless looping idle sprite animation. Four different heroes standing perfectly upright and alert in a fixed two by two grid looking straight ahead to the right, chins level, backs straight, feet stationary. A steady breeze blows to the left. Top left knight stands guard, wind rippling red plume and cape. Top right elderly wizard stands tall with beard fluttering and his golden orb pulsing softly. Bottom left goblin blinks and twitches his long ears. Bottom right tree spirit breathes with fluttering autumn leaves. Only secondary motion. Static camera, same size and positions, crisp pixel art, solid bright magenta background."
   },
   "hurt": {
     "start": "party",

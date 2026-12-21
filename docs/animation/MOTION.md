@@ -66,16 +66,17 @@ python engines/animation/forge.py animate docs/images/animation/wizard-start.png
 python engines/animation/sheets.py pack out/wizard/walk --key magenta --parts largest --start 13 --stop 31 --loop --out out/wizard/stride
 ```
 
-## A four-beat lion walk
+## Lion walk
 
-The standing lion is useful for idle and damage. For locomotion use [the stride pose](../images/animation/lion-step.png). This separate reference stages the far legs in darker colors. Starting with the paws overlapping made it difficult to see the weight transfer in the earlier walk.
+Use the [standing lion](../images/animation/lion-green.png) at both ends of a 37-frame Wan take. Keep the camera fixed and the animal centered. Review the full take before selecting a stride.
 
 ```sh
-python engines/animation/forge.py animate docs/images/animation/lion-step.png --recipe prowl --out out/lion/walk
-python engines/animation/sheets.py pack out/lion/walk --key magenta --parts largest --start 0 --stop 16 --loop --out out/lion/stride
+python engines/animation/sheets.py prepare docs/images/animation/lion.png --size 512x416 --key magenta --background green --fill 0.76 --out out/lion/standing.png
+python engines/animation/forge.py animate out/lion/standing.png --recipe prowl --out out/lion/walk
+python engines/animation/sheets.py pack out/lion/walk --key green --parts largest --start 14 --stop 32 --loop --out out/lion/stride
 ```
 
-The 33-frame render contains two strides. The published cut uses the first 16 frames. Step through the rear contacts, then inspect the front paws and play the loop at 16 fps. Always recheck the cut after changing the seed or reference.
+The published loop plays source frames 14 through 31 at 16 fps. Check both sets of paws at the crossings, then watch the transition back to the first frame. Choose fresh contacts for a different take.
 
 ## Combat poses
 
@@ -105,6 +106,8 @@ Substitute each row's starting plate, recipe and output paths. Use all 25 frames
 | Damage | hurt | flinch | Heroes 1–17 and lion 1–17, play once |
 | Death | fall with party-down.png | collapse with lion-down.png | Hold frame 24 |
 | Victory | cheer | roar | Stop before frame 24 and loop |
+
+For upright idle poses, direct small movements in the costume and face. Keep the gaze level and the feet planted. The gallery starts the knight, wizard, goblin and Ent at frames 0, 6, 13 and 18 respectively. The sheets preserve the original order.
 
 The first four characters share a 768 by 672 plate. The lion needs a separate 512 by 416 plate for body length and tail clearance. Keep the two render outputs separate. Use `--grid 2x2` only for the heroes. Their folders are subject-0 knight, subject-1 wizard, subject-2 goblin and subject-3 Ent.
 
@@ -136,8 +139,8 @@ python engines/animation/sheets.py pack out/lion/fall --key magenta --parts larg
 | invoke | wizard-combat → same | 9072 | 25 | keep all, play once |
 | smash | ent-combat → same | 9074 | 25 | keep all, play once |
 | maul | lion-combat → same | 9075 | 25 | keep all, play once |
-| prowl | lion-step → same | 610 | 33 | 0–15, loop |
-| rest | party → same | 9155 | 25 | Split 2x2, 0–23, loop |
+| prowl | lion-green → same | 607 | 37 | 14–31, loop |
+| rest | party → same | 9632 | 25 | Split 2x2, 0–23, loop |
 | hurt | party → same | 9164 | 25 | Split 2x2, 1–17, play once |
 | fall | party → party-down | 9102 | 25 | Split 2x2, keep all, play once |
 | breathe | lion-start → same | 9103 | 25 | 0–23, loop |

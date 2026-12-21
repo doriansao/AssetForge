@@ -60,10 +60,9 @@
     "width": 378,
     "floor": 348
   },
-  "lion-step": {
+  "lion-green": {
     "reference": "lion",
-    "prompt": "pxlrt, edit this lion into a full side profile WALKING pose facing RIGHT. Change the legs into mid stride, long and lean feline body, one near foreleg reaches forward in front, the far front leg angled backward. Hind legs striding apart. Four separated legs, each with one paw. The two distant legs are shaded dark burnt sienna, both near legs golden yellow. Keep the same lion face mane and tail design, pixel scale and colors. Full body, all paws, tail visible inside canvas with clear margins. Solid flat hot magenta #ff00ff background, no ground or shadow.",
-    "seed": 8952,
-    "fill": 0.77
+    "fill": 0.76,
+    "background": "green"
   }
 }
