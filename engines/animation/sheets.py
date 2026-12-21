@@ -20,7 +20,13 @@ def size(text):
 
 def isolate(image, key, threshold, parts):
     rgba = np.array(image.convert("RGBA"))
-    if key != "alpha":
+    if key == "sample":
+        # Compare to the plate itself. A hue test also cuts out purple or pink art.
+        rgb = rgba[:, :, :3].astype(np.int16)
+        border = np.concatenate((rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]))
+        matte = np.median(border, axis=0)
+        rgba[np.abs(rgb - matte).max(axis=2) <= threshold, 3] = 0
+    elif key != "alpha":
         rgb = rgba[:, :, :3].astype(np.int16)
         r, g, b = rgb.transpose(2, 0, 1)
         spill = g - np.maximum(r, b) if key == "green" else np.minimum(r, b) - g
@@ -312,7 +318,9 @@ def main():
         p.add_argument("--out", required=True, type=Path)
         if func == contact:
             continue
-        p.add_argument("--key", choices=["green", "magenta", "alpha"], default="green")
+        p.add_argument(
+            "--key", choices=["green", "magenta", "sample", "alpha"], default="green"
+        )
         p.add_argument("--threshold", type=int, default=25)
         p.add_argument("--parts", choices=["auto", "largest", "all"], default="auto")
         if func == prepare:

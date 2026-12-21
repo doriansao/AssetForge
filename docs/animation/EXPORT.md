@@ -19,6 +19,7 @@ Input is contiguous, zero-based numbered PNGs of identical dimensions. Put image
 | --- | --- |
 | `--key green` | Default. Reject a pixel when G − max(R,B) ≥ threshold. Clamp residual excess green to five levels. |
 | `--key magenta` | Reject when min(R,B) − G ≥ threshold. Use for green subjects. Avoid pink or purple details near the key. |
+| `--key sample` | Sample the median RGB of the outer edge of each tile. Remove pixels within the threshold in every channel, including enclosed holes. Use for a flat plate with clear margins when the sprite shares the key hue. No color spill correction is applied. |
 | `--key alpha` | Preserve existing alpha during extraction. Use for painted cutouts, transparent sequences and external renderers. |
 | `--threshold 25` | Lower to remove more key. Higher preserves more edge pixels. Inspect hair, claws, holes and bright colors. |
 | `--parts auto` | Keep components larger than 0.1% of the foreground mask. This may discard a detached spark or tiny boot. |

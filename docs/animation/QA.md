@@ -11,6 +11,26 @@
 5. **Atlas** — Check first and last rects, transparent gutter, pivot, blank tail cells, variants and playback direction. Verify the maximum pose fits each direction. Test in a real scene at intended scale. For reactions review the cut to the next action.
 6. **Archive** — Retain approved master, both endpoint plates, submitted workflow, model revisions, server version, selected interval, palette, fps, game pivot and rationale. Link final previews in the handoff. A seed alone cannot recreate the pipeline.
 
+## Contact editor and automated review
+
+Run from the repository root with the animation environment. The editor uses Python's optional Tk support. Headless review needs no GUI or model weights.
+
+```sh
+python engines/animation/motion.py out/boxer/atlas/sheet.json --edit --out out/boxer/events.json
+python engines/animation/motion.py out/boxer/atlas/sheet.json --track out/boxer/events.json --out out/boxer/review.json
+python engines/animation/godot.py out/boxer/atlas/sheet.json game Boxer --track out/boxer/events.json
+```
+
+Scrub to a packed frame, click the point on the sprite, choose an event, set the inclusive end and add it. Select an entry to replace or delete it. Run QA to update the moving floor grid and check the foot correction preview. Save to a fresh file. To revise a track pass both `--edit` and `--track` with a new output path.
+
+An example track is `{"stride":0,"events":[{"kind":"impact","frame":8,"end":8,"x":75,"y":32}]}`. Coordinates are integer cell pixels from the top left. Frame indices start at zero after cutting. Events can overlap. Use `active`, `impact`, `recovery`, `landing`, `sound` or `socket` for attachment points such as a hand. Mark one socket per changing pose, mirror it with the sprite and check equipment continuity during locomotion. The Godot importer stores the dictionary on AnimatedSprite2D as `get_meta("motion")`. The game consumes it and handles damage and sound.
+
+For each planted interval mark `foot_left` or `foot_right` at the boot and set forward travel per cycle in **unscaled cell pixels**. Split a wraparound stance at frame zero. The tracker follows the nearest horizontal run of opaque pixels near the bottom edge. `locks` measures predicted drift from the first contact after adding linear travel. `offsetX` centers the corrections and interpolates through gaps. Apply it before scaling and mirroring. Check merged feet, tails and shadows manually.
+
+Without a track, review still checks empty frames, near-frozen sequences, abrupt motion, hue distribution and possible missing limbs from area loss and local silhouette gaps. These are review flags. Foreshortening, folding capes and intentional holds can trigger them. Check the corresponding raw frames before accepting or discarding a take.
+
+For equipment that must stay visible through a clip, add `--require-socket` to the headless check. It flags every frame without a socket marker. Verify the actual equipment artwork and draw order separately in the game.
+
 ## Diagnose a failure
 
 | Symptom | First useful check |

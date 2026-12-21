@@ -5,6 +5,7 @@ import json
 import os
 import socket
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -35,6 +36,20 @@ def capture(a):
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():
         raise FileExistsError(out)
+    # Keep failed encodes out of the delivery directory. Link only after
+    # validation, without replacing a file created by a concurrent capture.
+    with tempfile.TemporaryDirectory(dir=out.parent) as staging:
+        movie = Path(staging) / out.name
+        _record(a, movie, out.with_suffix(".godot.log"))
+        out.hardlink_to(movie)
+    elapsed = time.perf_counter() - start
+    print(
+        json.dumps({"seconds": elapsed, "frames": a.frames, "fps": a.frames / elapsed})
+    )
+
+
+def _record(a, out, log):
+    start = time.perf_counter()
     w, h = map(int, a.size.split("x"))
     if (
         min(w, h, a.frames, a.scale, a.fps) <= 0
@@ -87,7 +102,6 @@ def capture(a):
         server.bind(("127.0.0.1", 0))
         server.listen(1)
         server.settimeout(1)
-        log = out.with_suffix(".godot.log")
         cmd = [
             a.godot,
             "--log-file",
@@ -105,6 +119,8 @@ def capture(a):
             "assetforge-capture",
             str(server.getsockname()[1]),
             str(a.frames),
+            str(w),
+            str(h),
         ]
         with subprocess.Popen(
             cmd, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
@@ -141,10 +157,6 @@ def capture(a):
     if log.exists() and "ERROR:" in log.read_text(errors="replace"):
         raise RuntimeError(f"Godot reported errors. See {log}")
     check_video(out, a.frames, a.fps, w * a.scale, h * a.scale, a.audio)
-    elapsed = time.perf_counter() - start
-    print(
-        json.dumps({"seconds": elapsed, "frames": a.frames, "fps": a.frames / elapsed})
-    )
 
 
 if __name__ == "__main__":

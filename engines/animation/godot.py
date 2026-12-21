@@ -10,8 +10,13 @@ from pathlib import Path
 
 from PIL import Image
 
+if __package__:
+    from .motion import read_track
+else:
+    from motion import read_track
 
-def install(manifest, project, name, hit_radius=None):
+
+def install(manifest, project, name, hit_radius=None, track=None):
     if not re.fullmatch("[A-Za-z][A-Za-z0-9_]*", name):
         raise ValueError("Invalid resource name")
     if not (project / "project.godot").is_file():
@@ -93,6 +98,9 @@ def install(manifest, project, name, hit_radius=None):
         )
     elif len(frames) > 1:
         scene.append('autoplay = "default"')
+    if track is not None:
+        events = read_track(track, data)
+        scene.append("metadata/motion = " + json.dumps(events, allow_nan=False))
     if hit_radius is not None:
         radius = float(hit_radius)
         if not math.isfinite(radius) or radius <= 0:
@@ -120,11 +128,12 @@ def main():
     p.add_argument("project", type=Path)
     p.add_argument("name")
     p.add_argument("--hit-radius", type=float)
+    p.add_argument("--track", type=Path, help="Contact editor event JSON")
     p.add_argument(
         "--godot", help="Godot executable to run the headless asset importer"
     )
     a = p.parse_args()
-    print(install(a.manifest, a.project, a.name, a.hit_radius))
+    print(install(a.manifest, a.project, a.name, a.hit_radius, a.track))
     if a.godot:
         subprocess.run(
             [a.godot, "--headless", "--path", a.project, "--import"], check=True

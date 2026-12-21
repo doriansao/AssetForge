@@ -3,10 +3,12 @@ extends SceneTree
 
 var socket := StreamPeerTCP.new()
 var remaining: int
+var expected: Vector2i
 
 func _initialize():
     var args := OS.get_cmdline_user_args()
     remaining = int(args[2])
+    expected = Vector2i(int(args[3]), int(args[4]))
     if socket.connect_to_host("127.0.0.1", int(args[1])) != OK:
         quit(1)
         return
@@ -27,6 +29,11 @@ func send_frame():
         quit(2)
         return
     var image := root.get_texture().get_image()
+    if image.get_size() != expected:
+        push_error("Expected viewport %s, received %s" % [expected, image.get_size()])
+        RenderingServer.frame_post_draw.disconnect(send_frame)
+        quit(5)
+        return
     image.convert(Image.FORMAT_RGB8)
     if socket.put_data(image.get_data()) != OK:
         quit(3)

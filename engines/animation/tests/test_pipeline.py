@@ -11,6 +11,7 @@ from PIL import Image, ImageChops, ImageDraw
 ENGINE = Path(__file__).resolve().parents[1]
 SAMPLES = ENGINE.parents[1] / "docs/images/animation"
 sys.path.insert(0, str(ENGINE))
+import capture
 import forge
 import models
 import sheets
@@ -25,6 +26,21 @@ class Pipeline(unittest.TestCase):
     def run_cli(self, module, *args):
         with patch.object(sys, "argv", [module.__name__] + list(map(str, args))):
             module.main()
+
+    def test_failed_capture_never_publishes_partial_movie(self):
+        from types import SimpleNamespace
+
+        args = SimpleNamespace(out=self.root / "clip.mp4", frames=10)
+
+        def failed(a, path, log):
+            path.write_bytes(b"partial")
+            log.write_text("ERROR: failed")
+            raise RuntimeError("failed")
+
+        with patch.object(capture, "_record", failed), self.assertRaises(RuntimeError):
+            capture.capture(args)
+        self.assertFalse(args.out.exists())
+        self.assertTrue(args.out.with_suffix(".godot.log").is_file())
 
     def test_center_preserves_motion_and_exports_center_pivot(self):
         source = self.root / "fly"
@@ -85,6 +101,16 @@ class Pipeline(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 sheets.register([frame], cell, "canvas", padding, scale)
+
+    def test_sample_key_preserves_purple_and_clears_internal_plate(self):
+        plate = Image.new("RGB", (20, 20), (255, 12, 241))
+        plate.paste((144, 36, 226), (3, 3, 17, 17))
+        plate.paste((251, 17, 244), (8, 8, 12, 12))
+        frame, count, _ = sheets.isolate(plate, "sample", 25, "largest")
+        self.assertEqual(count, 1)
+        self.assertEqual(frame.getbbox(), (3, 3, 17, 17))
+        self.assertEqual(frame.getpixel((4, 4)), (144, 36, 226, 255))
+        self.assertEqual(frame.getpixel((9, 9))[3], 0)
 
     def test_published_sheets(self):
         manifests = list(SAMPLES.rglob("sheet.json"))

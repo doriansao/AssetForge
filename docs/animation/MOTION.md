@@ -16,6 +16,48 @@ python engines/animation/sheets.py pack out/knight/take --key magenta --parts la
 
 Seed 714, 512×416, 33 frames. The same image enters both conditioning ports. Find two equivalent boot contacts and compare arm swing, cape and plume. The published walk keeps **10–25 inclusive**, one stride. Inspect your take before applying this cut. The CPU fixture `docs/images/animation/input` is this selection renumbered 0–15. Do not trim it again. The published sheet JSON records the original indices.
 
+## Gameplay motion
+
+Use Wan 2.2 image-to-video to generate consecutive sprites for walks, runs, punches and kicks. Independently generated poses often change proportions and skip the weight transfer between feet. Begin with one side view and a fixed camera. Leave room for the full reach of a glove or boot. Keep trails, sparks and shadows in the game.
+
+For a walk, ask for two strides in place with heel strike, weight transfer, passing knees and toe push-off. Choose the range from a foot contact up to, but excluding, the next equivalent contact of **that same foot**. Check the opposite foot halfway through. Try `--align feet` on grounded walks. Use `--align fixed` when both feet leave the ground during a run. Watch the belt line for sideways drift. In the engine, advance one cycle per stride length travelled in world coordinates. Scrub against a floor grid and tune the length until the planted boot stays put. Play the sequence backwards for a backstep if the character keeps facing the opponent.
+
+For a beat 'em up, generate each attack from guard to guard as its own one-shot. Try this pilot with a prepared, right-facing boxer on magenta.
+
+```sh
+python engines/animation/forge.py animate out/boxer/start.png --size 512x416 --frames 25 --seed 742 --prompt "Side view. From guard the boxer twists, punches straight to the right at shoulder height, then retracts to guard. Feet planted, fixed camera, full body, solid magenta background." --out out/boxer/punch/take01
+python engines/animation/sheets.py contact out/boxer/punch/take01 --out out/boxer/punch/check01.png
+python engines/animation/sheets.py pack out/boxer/punch/take01 --start 0 --stop 13 --key magenta --parts largest --align feet --cell 288x256 --padding 6 --columns 5 --fps 36 --out out/boxer/punch/sheet01
+```
+
+Review the contact sheet before using the example cut. A boxer pilot hit full reach on source frame 6 and began a second jab on frame 13, so the first punch used frames 0–12. Inspect the return to guard and the transition into the next attack. If the motion misses its target, try a prepared extension pose with `--end` and generate the recovery separately. Anchor the sheet to the stance in the first frame. Centering on the widest silhouette can shift the support foot.
+
+Use the JSON source indices to map the chosen contact to the packed frame. Set independent wind-up and recovery durations. Trigger hit detection on active frames, then apply damage, reaction, flash and sound together on confirmed contact. Preview at game speed and in slow motion against an opponent in both directions.
+
+## Guide a whole action with key poses
+
+Use `guided.py` for a wind-up, impact and recovery that must pass through specific artwork. Prepare separate opaque PNGs with identical framing, dimensions divisible by 16, one key color and enough reach. Save the following as `out/boxer/keys.json` beside the plates.
+
+```json
+{
+  "seed": 1090,
+  "poses": [
+    {"image": "guard.png"},
+    {"image": "strike.png", "steps": 8, "prompt": "The boxer lunges and punches right. Fixed side view, solid magenta."},
+    {"image": "guard.png", "steps": 8, "prompt": "Retract the glove and settle into guard. Fixed side view, solid magenta."}
+  ]
+}
+```
+
+```sh
+python engines/animation/guided.py out/boxer/keys.json --dry-run --out out/boxer/plan
+python engines/animation/guided.py out/boxer/keys.json --out out/boxer/take
+python engines/animation/sheets.py contact out/boxer/take/frames --out out/boxer/poses.png
+python engines/animation/sheets.py pack out/boxer/take/frames --out out/boxer/atlas --key magenta --parts largest --align feet --fps 40
+```
+
+Each `steps` value counts **frame intervals** and must be a positive multiple of four. Each segment uses the next seed and keeps its raw Wan renders, graph and job ID. The assembled sequence uses the original plates exactly once at each boundary. The example has 17 frames and key indices 0, 8 and 16 in `timeline.json`. Check the adjacent generated frames for snaps. An exact endpoint cannot guarantee a clean approach to it. Review the [contact track](QA.md#contact-editor-and-automated-review) before integration.
+
 ## Direct a transition between poses
 
 ![The knight moving into guard](../images/animation/knight-guard.gif)
