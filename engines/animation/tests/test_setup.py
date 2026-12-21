@@ -81,7 +81,12 @@ class Setup(unittest.TestCase):
                 "--install", "--models", str(self.root), "--download", "--start"
             )
         self.run_cmd.assert_any_call(
-            ai.PY, ai.ENGINE / "models.py", "download", self.root, "--group", "concept"
+            ai.PY,
+            ai.ENGINE / "models.py",
+            "download",
+            self.root.resolve(),
+            "--group",
+            "concept",
         )
         self.run_cmd.assert_called_with("server")
 
