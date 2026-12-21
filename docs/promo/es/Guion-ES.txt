@@ -1,0 +1,13 @@
+¿Quieres crear tus propios videojuegos, pero no sabes programar ni por dónde empezar? ¡Pues hoy te tengo la solución!
+
+Con herramientas de inteligencia artificial como Claude Code, GitHub Copilot o Codex, ya no necesitas escribir código para hacer tu juego. Solo tienes que ir a GitHub y clonar mi repositorio: AssetForge. Te dejo el link del repositorio en la descripción del video. Y tranquilo, si nunca has usado GitHub... solo pídele a tu inteligencia artificial que lo clone e instale las dependencias por ti. ¡Todo está listo y documentado ahí mismo!
+
+¿Y qué hace AssetForge exactamente? Reúne herramientas como ComfyUI y flujos de trabajo automatizados para que generes tus propios gráficos directamente en tu computadora. Por defecto, utiliza Flux dos Klein para crear los personajes y escenarios, y Wan dos punto dos para darles vida con animaciones. Además, también te ayuda a generar la música y los efectos de sonido.
+
+¡AssetForge es totalmente gratis y no requiere ningún tipo de suscripción! Para generar tus recursos localmente, solo usa la potencia de tu computadora. Eso sí, ten en cuenta un par de requisitos antes de empezar. Necesitarás una computadora decente y una buena tarjeta gráfica —como referencia, yo lo pruebo en una RTX cuatro mil sesenta Ti de dieciséis gigas—. Además, los modelos por defecto que se descargan ocupan unos cincuenta y cuatro gigabytes de espacio en tu disco duro.
+
+Una vez listo, lo único que necesitas es tu idea. Descríbele a tu IA qué personajes, animaciones y sonidos quieres, intégralo en un motor como Godot o Unity... ¡y empieza a construir! Así de simple. Conforme te vayas familiarizando, verás que puedes lograr resultados cada vez mejores.
+
+Para que te des una idea de lo que es posible, aquí te muestro unos ejemplos de juegos que yo mismo creé.
+
+Ahora ya tienes las herramientas necesarias. Ya no necesitas saber programar ni diseñar imágenes desde cero... lo único que realmente importa son tus buenas ideas y tu creatividad. ¡Anímate a aplicarlas y crea tu propio videojuego!
