@@ -18,6 +18,43 @@ def size(text):
     return w, h
 
 
+def _despill_sample(rgba, rgb, matte):
+    """Unmix green/magenta plate color only along the surviving silhouette."""
+    mr, mg, mb = matte
+    r, g, b = rgb.transpose(2, 0, 1)
+    if min(mr, mb) - mg >= 64:
+        strength = min(mr, mb) - mg
+        chroma = np.minimum(r, b) - g
+    elif mg - max(mr, mb) >= 64:
+        strength = mg - max(mr, mb)
+        chroma = g - np.maximum(r, b)
+    else:
+        return
+
+    # The same boundary rule applies to enclosed holes. Preserve the local
+    # foreground's own chroma instead of neutralizing purple or green fills.
+    mask = (rgba[:, :, 3] > 0).astype(np.uint8)
+    # A generated 512px plate can have several pixels of color bleed.
+    radius = max(2, min(8, min(mask.shape) // 100))
+    kernel = np.ones((2 * radius + 1,) * 2, np.uint8)
+    core = cv2.erode(mask, kernel)
+    if not core.any():
+        # A thin glyph has no interior to estimate a foreground color from.
+        return
+    # A single noisy core pixel must not protect a whole patch of fringe.
+    ink = cv2.dilate(np.where(core, cv2.medianBlur(chroma, 3), 0), kernel)
+    ink = np.maximum(ink, 0)
+    edge = (mask != core) & (ink < strength) & (chroma > ink + 4)
+    if not edge.any():
+        return
+    # observed = coverage * foreground + (1 - coverage) * plate
+    coverage = ((strength - chroma[edge]) / (strength - ink[edge])).clip(0, 1)
+    a = coverage[:, None]
+    color = (rgb[edge] - (1 - a) * matte) / np.maximum(a, 1 / 255)
+    rgba[edge, :3] = np.rint(color).clip(0, 255).astype(np.uint8)
+    rgba[edge, 3] = np.rint(rgba[edge, 3] * coverage).astype(np.uint8)
+
+
 def isolate(image, key, threshold, parts):
     rgba = np.array(image.convert("RGBA"))
     if key == "sample":
@@ -26,6 +63,7 @@ def isolate(image, key, threshold, parts):
         border = np.concatenate((rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]))
         matte = np.median(border, axis=0)
         rgba[np.abs(rgb - matte).max(axis=2) <= threshold, 3] = 0
+        _despill_sample(rgba, rgb, matte)
     elif key != "alpha":
         rgb = rgba[:, :, :3].astype(np.int16)
         r, g, b = rgb.transpose(2, 0, 1)

@@ -11,6 +11,12 @@
 5. **Atlas** — Check first and last rects, transparent gutter, pivot, blank tail cells, variants and playback direction. Verify the maximum pose fits each direction. Test in a real scene at intended scale. For reactions review the cut to the next action.
 6. **Archive** — Retain approved master, both endpoint plates, submitted workflow, model revisions, server version, selected interval, palette, fps, game pivot and rationale. Link final previews in the handoff. A seed alone cannot recreate the pipeline.
 
+### Checking color spill
+
+Inspect a packed frame on white and black at game scale and at 4×. Look along outer contours and inside holes, especially around dark weapons, fingers and cloth. If an older export has colored specks, rerun `prepare` and `pack` from the original plate. A flattened sprite can already have the background color baked into its opaque pixels.
+
+Both commands use the same `--key sample` cleanup on green and magenta backgrounds. The edge band spans 2–8 source pixels depending on tile size. The cleaner estimates the original color from nearby interior pixels. A very thin subject may have no usable interior. For those cases or for details close to the plate hue, choose a contrasting plate or supply clean alpha. Compare intentional purple or green areas against the master before accepting a batch.
+
 ## Contact editor and automated review
 
 For [weapon trails](ATTACK_FX.md), mark `blade_base` at the guard and `blade_tip` at the point. Check the arrow against the blade in each frame. Run QA to find unpaired, duplicate, coincident or isolated endpoints. A gap separates swings. Scrub across every gap to catch accidentally omitted poses.

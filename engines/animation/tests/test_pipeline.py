@@ -112,6 +112,59 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(frame.getpixel((4, 4)), (144, 36, 226, 255))
         self.assertEqual(frame.getpixel((9, 9))[3], 0)
 
+    def test_sample_despills_mixed_edges_and_holes_without_erasing_ink(self):
+        for matte, fringe in [
+            ((250, 30, 230), (135, 25, 125)),
+            ((30, 250, 30), (25, 135, 25)),
+        ]:
+            plate = Image.new("RGB", (24, 24), matte)
+            plate.paste((20, 20, 20), (3, 3, 21, 21))
+            plate.paste(matte, (10, 10, 14, 14))
+            for pt in [(3, 8), (4, 8), (9, 12)]:
+                plate.putpixel(pt, fringe)
+            keyed, _, _ = sheets.isolate(plate, "sample", 85, "largest")
+            for pt in [(3, 8), (4, 8), (9, 12)]:
+                r, g, b, alpha = keyed.getpixel(pt)
+                self.assertLessEqual(max(r, g, b) - min(r, g, b), 6)
+                self.assertTrue(110 <= alpha <= 145)
+            self.assertEqual(keyed.getpixel((8, 8)), (20, 20, 20, 255))
+            self.assertEqual(keyed.getpixel((11, 11)), (0, 0, 0, 0))
+
+    def test_sample_preserves_solid_purple_to_the_edge_and_neutral_plates(self):
+        for matte in [(255, 0, 255), (255, 255, 255)]:
+            plate = Image.new("RGB", (24, 24), matte)
+            plate.paste((144, 36, 226), (3, 3, 21, 21))
+            keyed, _, _ = sheets.isolate(plate, "sample", 25, "largest")
+            self.assertEqual(keyed.getpixel((3, 3)), (144, 36, 226, 255))
+            self.assertEqual(keyed.getpixel((12, 12)), (144, 36, 226, 255))
+
+    def test_sample_preserves_thin_glyph_without_a_color_reference(self):
+        plate = Image.new("RGB", (16, 16), "magenta")
+        plate.paste((140, 32, 190), (7, 2, 9, 14))
+        keyed, _, _ = sheets.isolate(plate, "sample", 25, "largest")
+        self.assertEqual(keyed.getpixel((7, 5)), (140, 32, 190, 255))
+
+    def test_sample_pack_does_not_bake_fringe_into_resized_sprite(self):
+        source = self.root / "source"
+        source.mkdir()
+        plate = Image.new("RGB", (512, 512), (250, 30, 230))
+        plate.paste((135, 25, 125), (56, 56, 456, 456))
+        plate.paste((20, 20, 20), (60, 60, 452, 452))
+        plate.save(source / "000.png")
+        out = self.root / "packed"
+        self.run_cli(
+            sheets, "pack", source, "--key", "sample", "--threshold", 85,
+            "--cell", "144x144", "--out", out,
+        )
+        with Image.open(out / "sheet.png") as sprite:
+            self.assertIsNotNone(sprite.getbbox())
+            for bg in ("white", "black"):
+                preview = Image.new("RGB", sprite.size, bg)
+                preview.paste(sprite, mask=sprite)
+                r, g, b = preview.split()
+                for channel in (r, b):
+                    self.assertLessEqual(ImageChops.difference(channel, g).getextrema()[1], 6)
+
     def test_published_sheets(self):
         manifests = list(SAMPLES.rglob("sheet.json"))
         self.assertEqual(len(manifests), 31)
