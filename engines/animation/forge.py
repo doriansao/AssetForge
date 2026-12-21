@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 SERVER = os.getenv("COMFY_URL", "http://127.0.0.1:8188").rstrip("/")
 
 
+CAST = json.loads((ROOT / "cast.json").read_text(encoding="utf8"))
 RECIPES = json.loads((ROOT / "actions.json").read_text(encoding="utf8"))
 
 
@@ -180,7 +181,8 @@ def main():
             c.add_argument("--lora", default="minas_pixel_klein4b.safetensors")
             c.add_argument("--strength", type=float, default=0.0625)
             c.add_argument("--count", type=int, default=1)
-            c.add_argument("--seed", type=int, default=72646)
+            c.add_argument("--character", choices=CAST)
+            c.add_argument("--seed", type=int)
             c.add_argument("--size", type=size, default="512x512")
         else:
             c.add_argument("start", type=Path)
@@ -194,6 +196,16 @@ def main():
     c = commands.add_parser("fetch")
     c.add_argument("out", type=Path)
     a = p.parse_args()
+    if a.command == "concept":
+        preset = CAST[a.character or "knight"]
+        if a.seed is None:
+            a.seed = preset["seed"]
+        if a.character:
+            if a.character != "knight" and not a.reference:
+                p.error("Use --reference with the knight master for this cast preset")
+            if a.prompt:
+                p.error("Choose --character or a custom --prompt")
+            a.prompt = preset["prompt"]
     if a.command == "animate":
         recipe = RECIPES[a.recipe]
         for name in ("frames", "seed"):

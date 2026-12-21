@@ -1,91 +1,97 @@
-# Direct a Wan 2.2 take
+# Animate the fantasy party with Wan 2.2
 
 [Setup](INSTALL.md) · [Design](STUDIO.md) · [Export](EXPORT.md) · [QA](QA.md)
 
-## Reproduce the walk
+## Reproduce the knight walk
 
-The included `bell-start.png` is the approved, already staged production plate. It lets you test motion independently of the concept generator. For a new design substitute the prepared PNG from [the design guide](STUDIO.md).
+The included `knight-start.png` is ready for motion. To stage your own version, use `python engines/animation/sheets.py prepare docs/images/animation/knight.png --key magenta --background magenta --out out/knight/start.png`. Use a fresh output path for each run.
 
 ```sh
 python engines/animation/forge.py doctor --group motion
-python engines/animation/forge.py animate docs/images/animation/bell-start.png --recipe walk --dry-run --out out/bell/plan
-python engines/animation/forge.py animate docs/images/animation/bell-start.png --recipe walk --out out/bell/take
-python engines/animation/sheets.py contact out/bell/take --out out/bell/contact.png
-python engines/animation/sheets.py pack out/bell/take --start 12 --stop 30 --loop --colors 24 --out out/bell/walk
+python engines/animation/forge.py animate docs/images/animation/knight-start.png --recipe walk --dry-run --out out/knight/plan
+python engines/animation/forge.py animate docs/images/animation/knight-start.png --recipe walk --out out/knight/take
+python engines/animation/sheets.py contact out/knight/take --out out/knight/contact.png
+python engines/animation/sheets.py pack out/knight/take --key magenta --parts largest --start 3 --stop 26 --loop --colors 24 --out out/knight/walk
 ```
 
-The reference take uses seed 610, 512×416 and 37 decoded frames. The same reference enters the start and end conditioning ports. An endpoint constraint alone does not guarantee a walk cycle. The example keeps source frames **12–29 inclusive**, one full stride in order. The default export uses 16 fps for preview. Decide playback from ground speed and contact timing in the game.
+Seed 610, 512×416, 37 frames. The same image enters both conditioning ports. Find two equivalent boot contacts and compare arm swing, cape and plume. The published walk keeps **3–25 inclusive**, one stride. Inspect your take before applying this cut. The CPU fixture `docs/images/animation/input` is this selection renumbered 0–22. Do not trim it again. The published sheet JSON records the original indices.
 
-The included CPU fixture `docs/images/animation/input` contains that selected 18-frame range **renumbered to 0–17**. Do not trim the fixture again. The example sheet metadata records the original take indices.
+## Direct a transition between poses
 
-### Direct another character
+The knight leans forward into a guard. Use both endpoints for this one-shot clip.
 
-To follow the fox example, first run `python engines/animation/sheets.py prepare out/fox/designs/1200/000.png --out out/fox/start.png`, substituting the approved seed. The default walk prompt describes a cow. Replace the full text for other species. Keep the camera fixed and describe the parts in motion rather than moving the camera through a landscape.
-
-```sh
-python engines/animation/forge.py animate out/fox/start.png --frames 37 --seed 611 --prompt "One right-facing red fox courier walks in place, constant scale, orthographic side view. Two relaxed strides, four paws alternate contact and swing, planted paws slide backward on a flat baseline. One tail sways, blue satchel bobs, head steady. No camera motion or zoom. Entire body stays centered. Solid lime green background." --out out/fox/walk-611
-```
-
-Do not feed the 512×512 concept directly to a 512×416 motion take. Use `prepare`, or explicitly pick a matching video aspect. Video dimensions must be multiples of 16. Use lengths `4n+1` such as 17, 21, 25 or 37. The CLI enforces these constraints.
-
-## Direct a transition
-
-Use an approved start and a different end. One-shot acting preserves both ends. The demo plates have four characters in fixed reading order, with no gutters or labels.
-
-| Start | End |
+| Standing | Guard |
 | --- | --- |
-| ![Four braced poses](../images/animation/brace.png) | ![Four frightened poses](../images/animation/panic.png) |
+| ![Idle knight](../images/animation/knight-start.png) | ![Guard pose](../images/animation/guard.png) |
 
 ```sh
-python engines/animation/forge.py animate docs/images/animation/brace.png --end docs/images/animation/panic.png --recipe snatch --out out/herd/snatch
-python engines/animation/sheets.py contact out/herd/snatch --out out/herd/snatch-check.png
-python engines/animation/sheets.py pack out/herd/snatch --grid 2x2 --align fixed --parts largest --fps 24 --out out/herd/strips
+python engines/animation/forge.py animate docs/images/animation/knight-start.png --end docs/images/animation/guard.png --recipe brace --out out/knight/brace
+python engines/animation/sheets.py pack out/knight/brace --key magenta --parts largest --fps 16 --out out/knight/guard-sheet
 ```
 
-Expect 17 images and four output folders in row-major order. The grid shares one inference, but the characters can bleed into another cell. Preview each slot and prefer a dedicated take for important or complex movements. Use `--parts largest` only for a connected character.
+Preview the final frame beside the first frame of `recover`. For a locked foot pivot, check the lowest boot against your guide. Preserve the ground plane even when a cape flares. The default packer always keys green unless you specify `--key magenta`.
 
-For a new cast, prepare individual 384×336 plates with matching backgrounds. Pass the four start plates to the grid command, then repeat in the **same order** for the end poses.
+## Four characters in one take
+
+[The staged party](../images/animation/party.png) places the knight, wizard, goblin and Ent in reading order. The characters were designed individually. Only the performance uses a grid. These commands rebuild the board from the selected masters.
 
 ```sh
-python engines/animation/sheets.py grid a.png b.png c.png d.png --out out/cast/start.png
+python engines/animation/sheets.py prepare docs/images/animation/knight.png --size 384x336 --fill 0.77 --key magenta --background magenta --out out/team/knight.png
+python engines/animation/sheets.py prepare docs/images/animation/wizard.png --size 384x336 --fill 0.77 --key magenta --background magenta --out out/team/wizard.png
+python engines/animation/sheets.py prepare docs/images/animation/goblin.png --size 384x336 --fill 0.67 --key magenta --background magenta --out out/team/goblin.png
+python engines/animation/sheets.py prepare docs/images/animation/ent.png --size 384x336 --fill 0.81 --key magenta --background magenta --out out/team/ent.png
+python engines/animation/sheets.py grid out/team/knight.png out/team/wizard.png out/team/goblin.png out/team/ent.png --out out/team/party.png
 ```
 
-For a custom one-character clip specify both poses, the actual dimensions and a complete prompt. Recipe defaults apply unless overridden.
+For a victory cheer run the following. The last frame returns to the reference, so the example skips it.
 
 ```sh
-python engines/animation/forge.py animate out/fox/start.png --end out/fox/brace.png --frames 17 --size 512x416 --seed 731 --prompt "Single right-facing fox notices danger. Ears perk up, shoulders sink, paws brace, tail stiffens. One short sharp movement, no camera motion. Hold the final pose. Keep the outfit and anatomy. Flat green screen." --out out/fox/alert
+python engines/animation/forge.py animate docs/images/animation/party.png --recipe cheer --out out/team/cheer
+python engines/animation/sheets.py contact out/team/cheer --out out/team/cheer-check.png
+python engines/animation/sheets.py pack out/team/cheer --key magenta --grid 2x2 --parts largest --stop 24 --loop --out out/team/victory
+```
+
+The result has four independent folders `subject-0` through `subject-3`. Inspect the hands and orb. Use `--parts largest` only for a connected character. Detached spells and other effects may need `--parts all` or their own layer. If using a second board for new endpoint poses, use exactly the same slots, facing, scale and framing.
+
+### Walk gallery selections
+
+The group take had a visible jump in the wizard's orb at the selected group seam. The gallery uses solo knight and wizard renders together with the goblin and Ent from the group march. It synchronizes the different loop lengths for presentation. The actual sheets keep every selected frame in order.
+
+```sh
+python engines/animation/forge.py animate docs/images/animation/party.png --recipe march --out out/team/march
+python engines/animation/sheets.py pack out/team/march --grid 2x2 --key magenta --parts largest --start 8 --stop 23 --loop --out out/team/walks
+python engines/animation/forge.py animate docs/images/animation/wizard-start.png --recipe wizard --out out/wizard/walk
+python engines/animation/sheets.py pack out/wizard/walk --key magenta --parts largest --start 13 --stop 31 --loop --out out/wizard/stride
 ```
 
 ## Action library
 
-[actions.json](../../engines/animation/actions.json) contains the actual prompts, seeds, endpoints, sizes and lengths. Each endpoint name refers to `docs/images/animation/<name>.png`. Supply the start as a positional path. Supply `--end` only when the end name differs. `--recipe` selects settings, never silently selects your source files. Without `--recipe` the default is walk.
+[actions.json](../../engines/animation/actions.json) contains prompts, seeds, endpoints, sizes and lengths. Endpoint names correspond to `docs/images/animation/<name>.png`. The positional argument supplies the start. Supply `--end` only when the second pose differs. The default recipe is `walk`. Only march and cheer use 768×672 grids. All other presets use one character at 512×416.
 
-| Recipe | Start → end | Seed | Generated | Suggested cut and registration |
+| Recipe | Start → end | Seed | Frames | Suggested registration |
 | --- | --- | ---: | ---: | --- |
-| walk | bell-start → same | 610 | 37 | Review stride, feet, loop |
-| snooze | base → nap | 713 | 21 | Keep all, reverse to wake |
-| alert | base → brace | 977 | 17 | Keep all, feet |
-| snatch | brace → panic | 642 | 17 | Keep all, fixed |
-| struggle | panic → same | 501 | 25 | 0–23, fixed, loop |
-| crash | panic → splat | 716 | 17 | Keep all, fixed, mark ground contact |
-| recover | splat → base | 802 | 21 | Keep all, feet |
-| dash | dash → same | 811 | 25 | Review 0–23, feet, loop |
-| hop | hop → same | 2214 | 21 | Keep the arc, fixed, one shot |
+| walk | knight-start → same | 610 | 37 | Feet, 3–25, loop |
+| wizard | wizard-start → same | 811 | 37 | Feet, 13–30, loop |
+| march | party → same | 610 | 37 | Feet, review each stride separately |
+| cheer | party → same | 501 | 25 | Feet, 0–23, victory |
+| brace | knight-start → guard | 642 | 17 | Feet, keep all |
+| recover | guard → knight-start | 802 | 21 | Feet, keep all |
+| idle | knight-start → same | 713 | 25 | Feet, exclude duplicate endpoint |
+| dash | knight-start → same | 811 | 25 | Feet, review stride |
+| hop | knight-start → same | 2214 | 21 | Fixed, preserve vertical arc |
+| cast | wizard-start → same | 977 | 25 | Feet, inspect orb continuity |
 
-Walk is one character at 512×416. Hop is one at 416×416. All other defaults are 768×672, two columns by two rows. Replace herd-specific prompts and dimensions for your own cast. `--prompt` replaces, rather than appends to, recipe text. A useful performance sequence is alert → snatch → repeated struggle → crash → recover. Keep world-space lifting and gravity in the game if your take was directed in place.
+## Direct a custom action
+
+Use opaque plates with the same aspect ratio as the video. Pick multiples of 16 for dimensions and lengths of `4n+1` such as 17, 21, 25 or 37. `--prompt` replaces all recipe text. Specify anatomy, movement, camera and background. Match the key used in your plates.
 
 ```sh
-python engines/animation/forge.py animate docs/images/animation/panic.png --recipe struggle --out out/herd/air
-python engines/animation/sheets.py pack out/herd/air --grid 2x2 --align fixed --stop 24 --fps 24 --loop --out out/herd/air-loop
+python engines/animation/forge.py animate docs/images/animation/wizard-start.png --frames 25 --seed 980 --prompt "One blue wizard in right profile, tipping his hat in a deep theatrical bow, keeping his glowing orb steady. Return to the original stance. Stationary boots, locked camera, full body centered with margins, solid magenta background." --out out/wizard/bow
 ```
-
-### Historical walk selections
-
-The gallery uses Bell M6, ram S3, pig P6 and duck D2. Their individual walk takes used seed 610. The cuts are [12,30), [14,32), [12,31) and [13,31) respectively. Only the Bell walk input and trimmed take are bundled for the individual walk regression. The ram, pig and duck walk GIF panels use previously approved renders. All four action poses are included for the grid recipes.
 
 ## Rebuild the motion graph
 
-Start from [wan-loop.json](../../engines/animation/workflows/wan-loop.json) or [wan-action.json](../../engines/animation/workflows/wan-action.json). Both are API graphs, with links encoded as `[node_id, slot]`. The two-pose template contains the snatch direction and expects uploaded start and end plates. See also the [official Wan 2.2 examples](https://docs.comfy.org/tutorials/video/wan/wan2_2).
+Start from [wan-loop.json](../../engines/animation/workflows/wan-loop.json) or [wan-action.json](../../engines/animation/workflows/wan-action.json). Both are API graphs, with links encoded as `[node_id, slot]`. The two-pose template contains the guard direction and expects uploaded start and end plates. See also the [official Wan 2.2 examples](https://docs.comfy.org/tutorials/video/wan/wan2_2).
 
 1. Add `LoadImage` for the first image. Connect it to both image ports for a loop or add a second loader for the last pose.
 2. Use `CLIPLoader` with UMT5 XXL FP8, type `wan`, then a positive and negative `CLIPTextEncode`. The default negative text is empty. Load `wan_2.1_vae` with `VAELoader`.
@@ -101,4 +107,4 @@ Start from [wan-loop.json](../../engines/animation/workflows/wan-loop.json) or [
 1. GET `/system_stats` and `/object_info`. Check the actual node classes and filename choices. For a new input POST multipart `image`, `type=input` and `subfolder=assetforge` to `/upload/image`. Use the server-returned subfolder and name, including any suffix, in LoadImage. Hash-based names avoid filename collisions.
 2. POST `{"prompt": <graph>}` to `/prompt`. Use the graph object itself in `workflow.json`, not a double-encoded string or a frontend canvas export. Record `prompt_id` with the exact graph.
 3. Poll `/history/<prompt_id>`. Empty history means pending. Read execution errors from the status messages. On success read `outputs.out.images` in order. GET `/view` with each image's filename, subfolder and type. Verify expected count and dimensions before packing.
-4. Temporary previews live on the server. Save them before restart. On a client timeout, keep the server running and call `python engines/animation/forge.py fetch out/bell/take` with the same URL. This rewrites the numbered files from that job. It does not submit new work. A cleared history or discarded temporary output requires a new take.
+4. Temporary previews live on the server. Save them before restart. On a client timeout, keep the server running and call `python engines/animation/forge.py fetch out/knight/take` with the same URL. This rewrites the numbered files from that job. It does not submit new work. A cleared history or discarded temporary output requires a new take.

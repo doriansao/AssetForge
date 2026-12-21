@@ -26,17 +26,47 @@ class Pipeline(unittest.TestCase):
         with patch.object(sys, "argv", [module.__name__] + list(map(str, args))):
             module.main()
 
+    def test_published_sheets(self):
+        manifests = list(SAMPLES.rglob("sheet.json"))
+        self.assertEqual(len(manifests), 9)
+        for path in manifests:
+            with self.subTest(sheet=path.relative_to(SAMPLES)):
+                info = json.loads(path.read_text())
+                self.assertEqual(info["frameCount"], len(info["frames"]))
+                with Image.open(path.parent / info["image"]) as sheet:
+                    alpha = sheet.getchannel("A")
+                    for frame in info["frames"]:
+                        x, y, w, h = frame["rect"]
+                        self.assertEqual([w, h], info["cell"])
+                        self.assertTrue(
+                            0 <= x <= sheet.width - w and 0 <= y <= sheet.height - h
+                        )
+                        bounds = alpha.crop((x, y, x + w, y + h)).getbbox()
+                        self.assertIsNotNone(bounds)
+                        self.assertEqual(list(bounds), frame["bounds"])
+
     def test_real_walk(self):
         out = self.root / "walk"
         self.run_cli(
-            sheets, "pack", SAMPLES / "input", "--loop", "--colors", 24, "--out", out
+            sheets,
+            "pack",
+            SAMPLES / "input",
+            "--key",
+            "magenta",
+            "--parts",
+            "largest",
+            "--loop",
+            "--colors",
+            24,
+            "--out",
+            out,
         )
         with Image.open(out / "sheet.png") as s:
             self.assertEqual(s.size, (768, 264))
             self.assertEqual(s.mode, "RGBA")
             self.assertLessEqual(len(s.getcolors()), 25)
             info = json.loads((out / "sheet.json").read_text())
-            self.assertEqual(info["frameCount"], 18)
+            self.assertEqual(info["frameCount"], 23)
             self.assertTrue(info["loop"])
             for f in info["frames"]:
                 x, y, w, h = f["rect"]
@@ -44,12 +74,16 @@ class Pipeline(unittest.TestCase):
                 self.assertEqual(box[3], 84)
                 self.assertGreater(min(box[0], box[1], w - box[2]), 0)
             with Image.open(out / "preview-4x.gif") as gif:
-                self.assertEqual(gif.n_frames, 18)
+                self.assertEqual(gif.n_frames, 23)
         other = self.root / "other"
         self.run_cli(
             sheets,
             "pack",
             SAMPLES / "input",
+            "--key",
+            "magenta",
+            "--parts",
+            "largest",
             "--palette",
             out / "palette.json",
             "--out",
@@ -117,9 +151,9 @@ class Pipeline(unittest.TestCase):
                 forge,
                 "concept",
                 "--reference",
-                SAMPLES / "bell.png",
+                SAMPLES / "knight.png",
                 "--prompt",
-                "ram",
+                "wizard",
                 "--dry-run",
                 "--out",
                 self.root / "concept",
@@ -154,6 +188,27 @@ class Pipeline(unittest.TestCase):
                     g["high"]["inputs"]["noise_seed"], g["low"]["inputs"]["noise_seed"]
                 )
                 self.assertEqual(g["low"]["inputs"]["latent_image"], ["high", 0])
+
+    def test_cast(self):
+        for name, preset in forge.CAST.items():
+            reference = (
+                [] if name == "knight" else ["--reference", SAMPLES / "knight.png"]
+            )
+            self.run_cli(
+                forge,
+                "concept",
+                "--character",
+                name,
+                *reference,
+                "--dry-run",
+                "--out",
+                self.root / name,
+            )
+            g = json.loads((self.root / name / "workflow.json").read_text())
+            self.assertEqual(g["noise"]["inputs"]["noise_seed"], preset["seed"])
+            self.assertEqual(g["text"]["inputs"]["text"], preset["prompt"])
+            self.assertEqual("reference" in g, bool(reference))
+            self.assertTrue((SAMPLES / (name + ".png")).is_file())
 
     def test_model_coverage(self):
         files = {
@@ -194,15 +249,35 @@ class Pipeline(unittest.TestCase):
 
     def test_prep_and_contact(self):
         plate = self.root / "pose.png"
-        self.run_cli(sheets, "prepare", SAMPLES / "bell.png", "--out", plate)
+        self.run_cli(
+            sheets,
+            "prepare",
+            SAMPLES / "knight.png",
+            "--key",
+            "magenta",
+            "--background",
+            "magenta",
+            "--out",
+            plate,
+        )
         with Image.open(plate) as im:
             self.assertEqual(im.size, (1024, 832))
-            self.assertEqual(im.getpixel((0, 0)), (0, 255, 0))
+            self.assertEqual(im.getpixel((0, 0)), (255, 0, 255))
         self.run_cli(
             sheets, "contact", SAMPLES / "input", "--out", self.root / "contact.png"
         )
         with self.assertRaises(FileExistsError):
-            self.run_cli(sheets, "prepare", SAMPLES / "bell.png", "--out", plate)
+            self.run_cli(
+                sheets,
+                "prepare",
+                SAMPLES / "knight.png",
+                "--key",
+                "magenta",
+                "--background",
+                "magenta",
+                "--out",
+                plate,
+            )
 
     def test_existing_weights_preserved(self):
         content = b"example"

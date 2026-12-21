@@ -27,7 +27,7 @@
         "clip",
         0
       ],
-      "text": "pxlrt, 64x64 pixel art character. Replace the entire cow with a stocky cream wool ram with a chocolate face, one large spiral golden horn, smug raised eyebrow. Short wool bobtail and four separate dark hooves. Keep the reference pixel art style, dark outline, expressive eye design, cel shading, red collar and small gold bell. One animal only, strict side view facing RIGHT, one eye visible. Standing, full body centered with margin. Solid bright lime green background, no ground shadow or text."
+      "text": "pxlrt, 64x64 pixel art character, replace the entire knight with a tiny elderly wizard wearing a huge crooked cobalt blue pointed hat with a golden star and gold trim, bushy white beard and white eyebrows, big nose, royal blue tunic, brown belt, short boots, one hand holding a small glowing gold orb. Match the reference sprite proportions, pixel scale, thick outline and color shading. One expressive chibi fantasy RPG character, strict side profile facing RIGHT for a side scrolling video game. Relaxed standing pose, two feet clearly separated, full body centered with empty margin. Crisp clusters, bold dark outlines and flat cel shading, detailed 16 bit arcade style. Solid flat hot magenta #ff00ff background, no shadows, no lettering, no ground, no frame."
     }
   },
   "negative": {
@@ -90,7 +90,7 @@
   "noise": {
     "class_type": "RandomNoise",
     "inputs": {
-      "noise_seed": 73906
+      "noise_seed": 8552
     }
   },
   "euler": {
@@ -146,7 +146,7 @@
   "source": {
     "class_type": "LoadImage",
     "inputs": {
-      "image": "bell.png"
+      "image": "knight.png"
     }
   },
   "reference": {

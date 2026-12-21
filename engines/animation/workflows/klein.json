@@ -27,7 +27,7 @@
         "clip",
         0
       ],
-      "text": "pxlrt, 64x64 pixel art character, one black and white spotted Holstein cow mascot in strict side view facing right. Sleepy stocky calf with heavy eyelid, low drooping ears, oversized rosy snout and a curled tail. Bright red collar with a gold cowbell. One visible expressive eye, pink nose pointing right, tail on left. Standing on four short legs. Full body centered with margin. 16-bit arcade style, clean dark outlines, crisp flat color clusters. Solid bright lime green background, no shadow, no text."
+      "text": "pxlrt, 64x64 pixel art character, a stout little knight wearing polished silver plate armor with cobalt blue shadows, a closed round greathelm with a dark T-shaped visor and glowing golden eyes, a sweeping red plume and short scarlet cape, gold trim, steel gauntlets and chunky boots. One expressive chibi fantasy RPG character, strict side profile facing RIGHT for a side scrolling video game. Relaxed standing pose, two feet clearly separated, full body centered with empty margin. Crisp clusters, bold dark outlines and flat cel shading, detailed 16 bit arcade style. Solid flat hot magenta #ff00ff background, no shadows, no lettering, no ground, no frame."
     }
   },
   "negative": {
@@ -90,7 +90,7 @@
   "noise": {
     "class_type": "RandomNoise",
     "inputs": {
-      "noise_seed": 72646
+      "noise_seed": 8542
     }
   },
   "euler": {

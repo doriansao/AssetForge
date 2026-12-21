@@ -2,7 +2,7 @@
   "start": {
     "class_type": "LoadImage",
     "inputs": {
-      "image": "start.png"
+      "image": "knight-start.png"
     }
   },
   "text": {
@@ -26,7 +26,7 @@
         "text",
         0
       ],
-      "text": "Seamless looping pixel art WALK CYCLE of this single cow walking steadily towards the right. Full side profile tracking shot keeps the body centered. Continuous purposeful walking from the first frame, four separate legs move in a natural staggered four beat gait. Near and far legs alternate clearly. Each hoof lifts, bends forward and lands, then slides steadily backwards along the same invisible horizontal ground line while bearing weight. Two smooth even strides, gentle head nod, calm face. Crisp 16 bit arcade sprite animation. Entire animal visible with constant size and markings. Uniform flat chroma green background throughout, orthographic locked side view."
+      "text": "Seamless video game walk cycle of this one little silver knight with red cape and helmet plume. Walking briskly to the right in place with two complete strides. Side view, locked camera, entire body visible, constant size and centered. Left leg and right leg alternate clearly, planted boot slides backward on a horizontal ground line, arms swing opposite legs, a slight weight shift in shoulders. Cape swishes behind and plume bounces. Keep exact armor colors, pixel art style, sharp dark outline. Uniform flat bright magenta background, no ground or shadow."
     }
   },
   "neg": {

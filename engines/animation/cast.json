@@ -1,0 +1,22 @@
+{
+  "knight": {
+    "seed": 8542,
+    "prompt": "pxlrt, 64x64 pixel art character, a stout little knight wearing polished silver plate armor with cobalt blue shadows, a closed round greathelm with a dark T-shaped visor and glowing golden eyes, a sweeping red plume and short scarlet cape, gold trim, steel gauntlets and chunky boots. One expressive chibi fantasy RPG character, strict side profile facing RIGHT for a side scrolling video game. Relaxed standing pose, two feet clearly separated, full body centered with empty margin. Crisp clusters, bold dark outlines and flat cel shading, detailed 16 bit arcade style. Solid flat hot magenta #ff00ff background, no shadows, no lettering, no ground, no frame.",
+    "fill": 0.77
+  },
+  "wizard": {
+    "seed": 8552,
+    "prompt": "pxlrt, 64x64 pixel art character, replace the entire knight with a tiny elderly wizard wearing a huge crooked cobalt blue pointed hat with a golden star and gold trim, bushy white beard and white eyebrows, big nose, royal blue tunic, brown belt, short boots, one hand holding a small glowing gold orb. Match the reference sprite proportions, pixel scale, thick outline and color shading. One expressive chibi fantasy RPG character, strict side profile facing RIGHT for a side scrolling video game. Relaxed standing pose, two feet clearly separated, full body centered with empty margin. Crisp clusters, bold dark outlines and flat cel shading, detailed 16 bit arcade style. Solid flat hot magenta #ff00ff background, no shadows, no lettering, no ground, no frame.",
+    "fill": 0.77
+  },
+  "goblin": {
+    "seed": 8561,
+    "prompt": "pxlrt, 64x64 pixel art character, replace the entire knight with a cheeky green goblin rogue with huge pointed ears, mischievous yellow eye, two little fangs, orange red scarf, dark leather vest, brown belt with gold buckle, small boots and fingerless gloves. Match the reference sprite proportions, pixel scale, thick outline and color shading. One expressive chibi fantasy RPG character, strict side profile facing RIGHT for a side scrolling video game. Relaxed standing pose, two feet clearly separated, full body centered with empty margin. Crisp clusters, bold dark outlines and flat cel shading, detailed 16 bit arcade style. Solid flat hot magenta #ff00ff background, no shadows, no lettering, no ground, no frame.",
+    "fill": 0.67
+  },
+  "ent": {
+    "seed": 8571,
+    "prompt": "pxlrt, 64x64 pixel art character, replace the entire knight with a sturdy ancient tree guardian with a trunk body, friendly stern glowing amber eyes, expressive bark eyebrows, branch antlers sprouting little clusters of golden autumn leaves, chunky wooden fists and two thick root feet. Match the reference sprite proportions, pixel scale, thick outline and color shading. One expressive chibi fantasy RPG character, strict side profile facing RIGHT for a side scrolling video game. Relaxed standing pose, two feet clearly separated, full body centered with empty margin. Crisp clusters, bold dark outlines and flat cel shading, detailed 16 bit arcade style. Solid flat hot magenta #ff00ff background, no shadows, no lettering, no ground, no frame.",
+    "fill": 0.81
+  }
+}

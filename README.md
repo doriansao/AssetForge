@@ -2,9 +2,9 @@
 
 Create a character, direct its performance, and export transparent 2D sprite sheets. AssetForge runs locally and produces PNG + JSON for any game engine. You can test the packer with the included frames on a CPU.
 
-![Bell the cow, a ram, a pig and a duck walking in side profile](docs/images/animation/lineup.gif)
+![A knight, wizard, goblin and Ent march in side profile](docs/images/animation/lineup.gif)
 
-**[Install](docs/animation/INSTALL.md) · [Make your first sprite](docs/animation/STUDIO.md) · [Direct a performance](docs/animation/MOTION.md) · [Pack and integrate](docs/animation/EXPORT.md) · [Agent instructions](AGENTS.md)**
+**[Install](docs/animation/INSTALL.md) Â· [Make your first sprite](docs/animation/STUDIO.md) Â· [Direct a performance](docs/animation/MOTION.md) Â· [Pack and integrate](docs/animation/EXPORT.md) Â· [Agent instructions](AGENTS.md)**
 
 ## How it works
 
@@ -23,29 +23,38 @@ From the repository root with Python 3.11+ in a fresh environment, run the follo
 
 ```sh
 python -m pip install -r engines/animation/requirements.txt
-python engines/animation/sheets.py pack docs/images/animation/input --loop --colors 24 --out out/first-walk
+python engines/animation/sheets.py pack docs/images/animation/input --key magenta --parts largest --loop --colors 24 --out out/first-walk
 ```
 
-Open `out/first-walk/preview-4x.gif` and inspect the feet. The input is already trimmed to one stride. [Get the PNG](docs/images/animation/walk/sheet.png) · [Read the frame metadata](docs/images/animation/walk/sheet.json) · [View at 1×](docs/images/animation/walk/preview-1x.gif)
+Open `out/first-walk/preview-4x.gif` and inspect the feet. The input is already trimmed to one stride. [Get the PNG](docs/images/animation/walk/sheet.png) Â· [Read the frame metadata](docs/images/animation/walk/sheet.json) Â· [View at 1Ã—](docs/images/animation/walk/preview-1x.gif)
 
-![An 18-frame transparent walk atlas, arranged in eight columns](docs/images/animation/walk/sheet.png)
+![A 23-frame transparent walk atlas, arranged in eight columns](docs/images/animation/walk/sheet.png)
 
-## One cast, different performances
+## Meet the party
 
-These characters were developed for Cowduction. Bell was the style reference for the rest of the cast. Each character was designed separately before the four were staged together. [See the exact seeds, start poses, motion prompts and take selections](docs/animation/MOTION.md).
+The **knight** sets the art direction. The wizard, goblin and Ent were generated individually using the knight as a visual reference. Their magenta backgrounds preserve the goblinâ€™s green skin. [Explore the prompts and seeds](engines/animation/cast.json) or [follow the full walkthrough](docs/animation/MOTION.md).
 
-**A sudden lift** · One 17-frame take between two poses. The preview repeats for comparison. Play it once in a game.
+**Victory** Â· A single Wan take animates four heroes on a 2Ã—2 grid. Split them back into independent sheets for your game.
 
-![Four characters bracing and reacting to a sudden upward pull](docs/images/animation/reactions.gif)
+![The knight cheers, the wizard lifts a glowing orb, the goblin laughs and the Ent raises its branch fists](docs/images/animation/victory.gif)
 
-**Airborne struggle** · A 24-frame loop with independent acting. The game can move the sprite through the world while the character kicks and flaps.
+## Download the transparent sheets
 
-![Four airborne characters reacting in distinct ways](docs/images/animation/acting.gif)
+| Character | Walk | Victory |
+| --- | --- | --- |
+| Knight | [23 frames](docs/images/animation/walk/sheet.png) · [JSON](docs/images/animation/walk/sheet.json) | [24 frames](docs/images/animation/victory/knight/sheet.png) · [JSON](docs/images/animation/victory/knight/sheet.json) |
+| Wizard | [18 frames](docs/images/animation/walk/wizard/sheet.png) · [JSON](docs/images/animation/walk/wizard/sheet.json) | [24 frames](docs/images/animation/victory/wizard/sheet.png) · [JSON](docs/images/animation/victory/wizard/sheet.json) |
+| Goblin | [15 frames](docs/images/animation/walk/goblin/sheet.png) · [JSON](docs/images/animation/walk/goblin/sheet.json) | [24 frames](docs/images/animation/victory/goblin/sheet.png) · [JSON](docs/images/animation/victory/goblin/sheet.json) |
+| Ent | [15 frames](docs/images/animation/walk/ent/sheet.png) · [JSON](docs/images/animation/walk/ent/sheet.json) | [24 frames](docs/images/animation/victory/ent/sheet.png) · [JSON](docs/images/animation/victory/ent/sheet.json) |
+
+**Guard stance** Â· Different start and end poses direct a 17-frame move from idle to defense. [Starting pose](docs/images/animation/knight-start.png) Â· [Ending pose](docs/images/animation/guard.png) Â· [17 frames](docs/images/animation/guard/sheet.png) · [JSON](docs/images/animation/guard/sheet.json)
+
+![Knight transitioning into a guard stance](docs/images/animation/guard.gif)
 
 | Design and reference | Motion and delivery |
 | --- | --- |
-| [Klein image workflow](engines/animation/workflows/klein.json) | [Loop graph](engines/animation/workflows/wan-loop.json) · [Two-pose graph](engines/animation/workflows/wan-action.json) |
-| [Pinned model downloads](engines/animation/models.json) | [Nine action recipes](engines/animation/actions.json) |
+| [Klein image workflow](engines/animation/workflows/klein.json) | [Loop graph](engines/animation/workflows/wan-loop.json) Â· [Two-pose graph](engines/animation/workflows/wan-action.json) |
+| [Pinned model downloads](engines/animation/models.json) | [Ten action recipes](engines/animation/actions.json) |
 | [Change model, LoRA or style](docs/animation/STUDIO.md#change-the-style) | [Troubleshoot and verify](docs/animation/QA.md) |
 
 ## Other tools

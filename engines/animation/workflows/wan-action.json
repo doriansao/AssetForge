@@ -2,7 +2,7 @@
   "start": {
     "class_type": "LoadImage",
     "inputs": {
-      "image": "start.png"
+      "image": "knight-start.png"
     }
   },
   "text": {
@@ -26,7 +26,7 @@
         "text",
         0
       ],
-      "text": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. A sudden tremendous yank from above rips each terrified animal off its feet. The animals crouch down and tense for a split second, then surge upward, their eyes bulge, jaws fly wide open screaming and legs shoot out in shock. Secondary movement in the ears and tails. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+      "text": "Side profile animation of one little silver knight. The knight suddenly crouches down and leans forward into a battle stance with both fists clenched, cape flaring back. Hold the pose, visor facing right. Boots stay planted, two legs, same proportions, head and plume fully visible. Strong cartoon anticipation, crisp pixel art, fixed camera, pure magenta backdrop."
     }
   },
   "neg": {
@@ -58,8 +58,8 @@
         "start",
         0
       ],
-      "width": 768,
-      "height": 672,
+      "width": 512,
+      "height": 416,
       "length": 17,
       "batch_size": 1,
       "end_image": [
@@ -209,7 +209,7 @@
   "end": {
     "class_type": "LoadImage",
     "inputs": {
-      "image": "end.png"
+      "image": "guard.png"
     }
   }
 }

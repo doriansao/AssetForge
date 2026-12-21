@@ -30,7 +30,7 @@ $py = ".cache/sprites/Scripts/python.exe"
 & $py -m pip install -U pip
 & $py -m pip install -r engines/animation/requirements.txt
 & $py -m unittest discover -s engines/animation/tests -v
-& $py engines/animation/sheets.py pack docs/images/animation/input --loop --colors 24 --out out/first-walk
+& $py engines/animation/sheets.py pack docs/images/animation/input --key magenta --parts largest --loop --colors 24 --out out/first-walk
 ```
 
 Linux shell equivalent, with the client activated for the rest of the examples.
@@ -41,10 +41,10 @@ python3.12 -m venv .cache/sprites
 python -m pip install -U pip
 python -m pip install -r engines/animation/requirements.txt
 python -m unittest discover -s engines/animation/tests -v
-python engines/animation/sheets.py pack docs/images/animation/input --loop --colors 24 --out out/first-walk
+python engines/animation/sheets.py pack docs/images/animation/input --key magenta --parts largest --loop --colors 24 --out out/first-walk
 ```
 
-Expect `sheet.png` at 768×264, `sheet.json` with 18 frames, `palette.json` and two GIFs. Never reuse the same output folder. On Windows replace `python` in the other guides with `& $py` if the virtual environment is not active. Stop here for offline packing. No FFmpeg, engine project, Blender, external service or model account is needed for this path.
+Expect `sheet.png` at 768×264, `sheet.json` with 23 frames, `palette.json` and two GIFs. Never reuse the same output folder. On Windows replace `python` in the other guides with `& $py` if the virtual environment is not active. Stop here for offline packing. No FFmpeg, engine project, Blender, external service or model account is needed for this path.
 
 ## 3. Reuse or install the ComfyUI server
 

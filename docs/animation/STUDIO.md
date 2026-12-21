@@ -1,45 +1,52 @@
-# Design the master and key poses
+# Design a fantasy party
 
 [Setup](INSTALL.md) · [Motion](MOTION.md) · [Export](EXPORT.md) · [QA](QA.md)
 
-The examples assume the AssetForge root and a client environment with `python` on PATH. In PowerShell you can use `& $py` as described in setup. Use a fresh output directory for each take.
+Run from the AssetForge root with the client environment active. In PowerShell replace `python` with `& $py` as described in setup. Use a fresh folder for each take.
 
 ## First render
 
 ```sh
 python engines/animation/forge.py doctor --group concept
-python engines/animation/forge.py concept --out out/bell/design
+python engines/animation/forge.py concept --out out/knight/design
 ```
 
-The default recreates the **M6** brief and seed 72646. The output is `000.png` plus the submitted `workflow.json` and `job.json`. Review it before spending GPU time on motion. The sample in the repo was rendered using this command. A different device or ComfyUI build can change the pixels.
+The default is a silver knight with a scarlet plume, seed 8542. Review `000.png` before moving on. The folder includes `workflow.json` and `job.json`. Each render can vary across machines. The following are the actual selected masters.
 
-| Bell master | Reference-guided ram |
-| --- | --- |
-| ![Bell on a key plate](../images/animation/bell.png) | ![Matching ram on a key plate](../images/animation/ram.png) |
+| Knight | Wizard | Goblin | Ent |
+| --- | --- | --- | --- |
+| ![Knight](../images/animation/knight.png) | ![Wizard](../images/animation/wizard.png) | ![Goblin](../images/animation/goblin.png) | ![Ent](../images/animation/ent.png) |
 
-The green is intentional. The model may return yellow-green, edge noise or off-color shadows. The separate preparation pass normalizes the background.
+The saturated pink is intentional. Magenta keying keeps the goblin's green skin and the Ent's amber leaves. The source can have slightly varying background shades. Use the preparation step below to normalize it. The general-purpose sheet tool defaults to green, so pass both magenta flags for this party.
 
-## New character or art style
+## Build the cast
 
-Start with a silhouette brief. Identify front/back, visible limbs, face direction, palette, distinctive accessory, camera and ground. Name the few features that must survive at gameplay size. For one design with six seeds, this produces subdirectories `1200` through `1205`. To compare specific art directions, change one description per run while keeping the seed fixed.
+Approve one silhouette first, then use it as a visual reference for the others. [cast.json](../../engines/animation/cast.json) contains the exact design prompts, seeds and suggested fill for each party member. These commands use the included knight so they can run independently.
 
 ```sh
-python engines/animation/forge.py concept --count 6 --seed 1200 --prompt "pxlrt, 64x64 pixel art character. One stocky red fox courier in strict side profile facing right. Huge ears, cream muzzle, blue satchel, one white-tipped tail extending left. Standing on four distinct paws. Bold ink outline, flat amber and rust clusters. Full body centered with margin, flat bright lime green background, no shadow, no writing." --out out/fox/designs
+python engines/animation/forge.py concept --character wizard --reference docs/images/animation/knight.png --out out/wizard/design
+python engines/animation/forge.py concept --character goblin --reference docs/images/animation/knight.png --out out/goblin/design
+python engines/animation/forge.py concept --character ent --reference docs/images/animation/knight.png --out out/ent/design
 ```
 
-`--prompt` replaces the entire default prompt. Include the LoRA trigger. Keep each concept on a separate canvas. One prompt asking for unrelated characters in a lineup often changes the camera angle, anatomy and visual weight. Generate one hero, then use it as a style reference for the cast.
+The presets select wizard 8552, goblin 8561 and Ent 8571. To try alternate seeds add `--seed 8800 --count 3`. This creates subdirectories 8800, 8801 and 8802. Compare the candidates with the master at actual size and enlarged. Watch the number of hands, the helmet opening, the wizard's orb, ear shape and branches. Re-roll a flawed pose before animation.
+
+## Design your own hero
+
+Use `--prompt` instead of `--character` for a custom subject. Include the LoRA trigger, facing, anatomy, proportions, accessory, camera, key and margin. Keep the initial design on a single canvas.
 
 ```sh
-python engines/animation/forge.py concept --reference docs/images/animation/bell.png --seed 73906 --prompt "pxlrt, 64x64 pixel art character. Replace the entire cow with a stocky cream wool ram with a chocolate face, one large spiral golden horn, smug raised eyebrow. Short wool bobtail and four separate dark hooves. Keep the reference pixel art style, dark outline, expressive eye design, cel shading, red collar and small gold bell. One animal only, strict side view facing RIGHT, one eye visible. Standing, full body centered with margin. Solid bright lime green background, no ground shadow or text." --out out/ram/design
+python engines/animation/forge.py concept --count 6 --seed 1200 --prompt "pxlrt, 64x64 pixel art character. One fantasy ranger in strict side profile facing right. Teal hood, bronze shoulder armor, dark boots, one russet scarf trailing behind. Relaxed pose, two distinct boots. Bold outline, flat cel shading. Full body centered with margin. Pure magenta background, no shadow, no lettering." --out out/ranger/designs
 ```
 
-For a second **pose of the same character**, describe the acting change and keep the identity locks. For an endpoint, pay attention to foot height, headroom, facing, and whether the last frame can transition to the next action.
+For a second **pose of the same character**, specify what changes and lock the design. This prompt produced the knight's guard source. The staged result is included as [guard.png](../images/animation/guard.png).
 
 ```sh
-python engines/animation/forge.py concept --reference docs/images/animation/bell.png --seed 4401 --count 3 --prompt "pxlrt, redraw this exact Holstein cow bracing for a sudden upward pull. Lower the torso, bend all four legs, ears back, nervous wide eye, clenched teeth. Preserve black patch layout, red collar, gold bell, four hooves, tail and strict right-facing profile. One whole cow centered with margin, uniform bright green screen, no ground shadow." --out out/bell/brace
+python engines/animation/forge.py concept --reference docs/images/animation/knight.png --seed 8670 --prompt "pxlrt, redraw the exact same little silver blue knight with gold visor and red plume, in a NEW ACTION POSE. He crouches down low, BOTH KNEES deeply bent, feet wide apart, leaning forward ready to leap, fists clenched in front of his chest, red cape flying back horizontally to the left. Strict side view facing RIGHT. Preserve helmet, plume, colors, short proportions, crisp pixel clusters. Whole body isolated, solid flat pure magenta background, no shadow, no words." --out out/knight/guard-design
+python engines/animation/sheets.py prepare out/knight/guard-design/000.png --key magenta --background magenta --fill 0.8 --out out/knight/guard.png
 ```
 
-For buildings and props replace anatomy constraints with structural ones. For example, lock door position, roof pitch, light sources and stone base. To animate a lamp, give Wan two otherwise identical plates and request localized illumination. For weapon mounts or other rigid mechanics export separate layers and pivots so the engine can aim them. A generated video does not supply joint transforms, camera depth, collision geometry or reliable attachment coordinates.
+For a prop, lock structural features such as door position, roof pitch and hinges. To animate a light, supply two otherwise identical plates and ask for localized illumination. Keep rotating mounts and attached equipment on separate layers if the game needs to aim them precisely.
 
 ## Change the style
 
@@ -56,7 +63,7 @@ python engines/animation/forge.py concept --lora my-klein4b-style.safetensors --
 ## Prepare a clean motion plate
 
 ```sh
-python engines/animation/sheets.py prepare out/bell/design/000.png --out out/bell/start.png
+python engines/animation/sheets.py prepare out/knight/design/000.png --key magenta --background magenta --out out/knight/start.png
 python engines/animation/sheets.py prepare out/bird/design/000.png --key magenta --background magenta --out out/bird/start.png
 python engines/animation/sheets.py prepare my-cutout.png --key alpha --fill 0.68 --size 1024x832 --out out/custom/start.png
 ```
@@ -71,7 +78,7 @@ The [template](../../engines/animation/workflows/klein.json) is **API prompt JSO
 
 1. Load the Klein 4B diffusion model with `UNETLoader`, Qwen 3 4B in `CLIPLoader` with type `flux2`, and `flux2-vae` in `VAELoader`.
 2. Apply `LoraLoaderModelOnly` to the model. Encode the complete prompt using `CLIPTextEncode`. Feed that conditioning to `ConditioningZeroOut` for the negative branch.
-3. For reference editing, `LoadImage → VAEEncode` with the same VAE. Send the latent to two **distinct** `ReferenceLatent` nodes. One wraps the positive and the other wraps the zeroed negative. Connect both to `CFGGuider` with CFG 1 and the adapted model. The CLI inserts these nodes for `--reference`. Compare the [complete ram graph](../../engines/animation/workflows/klein-reference.json) with the plain master.
+3. For reference editing, `LoadImage → VAEEncode` with the same VAE. Send the latent to two **distinct** `ReferenceLatent` nodes. One wraps the positive and the other wraps the zeroed negative. Connect both to `CFGGuider` with CFG 1 and the adapted model. The CLI inserts these nodes for `--reference`. Compare the [wizard graph](../../engines/animation/workflows/klein-reference.json) with the knight master.
 4. Give `EmptyFlux2LatentImage` and `Flux2Scheduler` identical width and height (multiples of 16). Use batch 1, four steps, `RandomNoise` with the chosen seed and `KSamplerSelect` Euler.
 5. Feed noise, guider, sampler, sigmas and empty latent to `SamplerCustomAdvanced`. Decode output 0 with `VAEDecode` and use `PreviewImage` named `out`. Keep the node IDs expected by `forge.py` when modifying a template.
 

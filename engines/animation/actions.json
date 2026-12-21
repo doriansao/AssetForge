@@ -1,74 +1,82 @@
 {
   "walk": {
-    "start": "bell-start",
-    "end": "bell-start",
+    "start": "knight-start",
+    "end": "knight-start",
     "size": "512x416",
     "frames": 37,
     "seed": 610,
-    "prompt": "Seamless looping pixel art WALK CYCLE of this single cow walking steadily towards the right. Full side profile tracking shot keeps the body centered. Continuous purposeful walking from the first frame, four separate legs move in a natural staggered four beat gait. Near and far legs alternate clearly. Each hoof lifts, bends forward and lands, then slides steadily backwards along the same invisible horizontal ground line while bearing weight. Two smooth even strides, gentle head nod, calm face. Crisp 16 bit arcade sprite animation. Entire animal visible with constant size and markings. Uniform flat chroma green background throughout, orthographic locked side view."
+    "prompt": "Seamless video game walk cycle of this one little silver knight with red cape and helmet plume. Walking briskly to the right in place with two complete strides. Side view, locked camera, entire body visible, constant size and centered. Left leg and right leg alternate clearly, planted boot slides backward on a horizontal ground line, arms swing opposite legs, a slight weight shift in shoulders. Cape swishes behind and plume bounces. Keep exact armor colors, pixel art style, sharp dark outline. Uniform flat bright magenta background, no ground or shadow."
   },
-  "alert": {
-    "start": "base",
-    "end": "brace",
+  "march": {
+    "start": "party",
+    "end": "party",
     "size": "768x672",
-    "frames": 17,
-    "seed": 977,
-    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. A sudden sound directly overhead startles all animals. They look UP, eyes snap open wide, bodies jump in fright, then crouch down preparing to resist being snatched away. Eyebrows shoot up and ears twitch. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+    "frames": 37,
+    "seed": 610,
+    "prompt": "Seamless 16 bit RPG sprite animation of four independent characters in a fixed two by two layout. All four march briskly to the right in place, through two complete walking strides from the first frame. Feet lift, swing forward and plant on the same horizontal ground. Opposite arms counter swing. The cape and plume bounce, wizard beard sways, goblin takes quick light steps, tree takes heavy stomping steps with swaying branches. Top left the silver knight in red, top right the old wizard in blue, bottom left the green goblin rogue, bottom right the tree guardian. Each remains centered in their own separate quadrant, constant size. All four face right in side profile. Exact same outfits, identities and colors. Locked camera, no zoom. Vivid uniform flat magenta background throughout. Crisp pixel art."
   },
-  "snatch": {
-    "start": "brace",
-    "end": "panic",
-    "size": "768x672",
-    "frames": 17,
-    "seed": 642,
-    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. A sudden tremendous yank from above rips each terrified animal off its feet. The animals crouch down and tense for a split second, then surge upward, their eyes bulge, jaws fly wide open screaming and legs shoot out in shock. Secondary movement in the ears and tails. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
-  },
-  "struggle": {
-    "start": "panic",
-    "end": "panic",
+  "cheer": {
+    "start": "party",
+    "end": "party",
     "size": "768x672",
     "frames": 25,
     "seed": 501,
-    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. Wild frantic full body struggle suspended in mid-air. Each animal desperately kicks ALL its legs at high speed like running in midair. Each tucks its knees tightly into its tummy then flings limbs straight out again twice. Heads shake, mouths gasp, eyeballs roll, tails whip. Duck flaps its wings furiously. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+    "prompt": "Exuberant victory cheer cycle, four independent pixel art sprites in fixed two by two layout. Each character throws both arms triumphantly up over their head, bobs with excitement and cheers, then lowers their arms back to the original stance. Knight pumps fists, wizard raises the golden orb, goblin laughs, tree raises wooden fists. Feet remain planted. Exaggerated expressive poses, strong changes in silhouette. Top left the silver knight in red, top right the old wizard in blue, bottom left the green goblin rogue, bottom right the tree guardian. Each remains centered in their own separate quadrant, constant size. All four face right in side profile. Exact same outfits, identities and colors. Locked camera, no zoom. Vivid uniform flat magenta background throughout. Crisp pixel art."
   },
-  "crash": {
-    "start": "panic",
-    "end": "splat",
-    "size": "768x672",
+  "brace": {
+    "start": "knight-start",
+    "end": "guard",
+    "size": "512x416",
     "frames": 17,
-    "seed": 716,
-    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. They hang in midair, then plummet straight down and hit the invisible floor, limbs splay out, collapsing in a comic belly flop with a secondary little bounce, tongues out, eyes dazed. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+    "seed": 642,
+    "prompt": "Side profile animation of one little silver knight. The knight suddenly crouches down and leans forward into a battle stance with both fists clenched, cape flaring back. Hold the pose, visor facing right. Boots stay planted, two legs, same proportions, head and plume fully visible. Strong cartoon anticipation, crisp pixel art, fixed camera, pure magenta backdrop."
   },
-  "recover": {
-    "start": "splat",
-    "end": "base",
-    "size": "768x672",
-    "frames": 21,
-    "seed": 802,
-    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. Exhausted after a pratfall, each animal blinks, shakes its head, pushes itself back up on wobbling legs, overshoots a little then settles standing with a sigh. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+  "wizard": {
+    "start": "wizard-start",
+    "end": "wizard-start",
+    "size": "512x416",
+    "frames": 37,
+    "seed": 811,
+    "prompt": "Seamless looping 16-bit pixel art WALK CYCLE of this single small wizard walking steadily toward the right, in place. Full side profile tracking shot keeps the body centered. Two even strides, arms swing opposite the feet. Near and far legs alternate clearly. Each boot lifts, bends forward and lands, then slides backwards on a horizontal ground line. Hat bobs, beard sways. Always hold the same golden orb steady. Constant scale, same blue coat, locked camera, flat pure magenta background."
+  },
+  "idle": {
+    "start": "knight-start",
+    "end": "knight-start",
+    "size": "512x416",
+    "frames": 25,
+    "seed": 713,
+    "prompt": "One right-facing silver knight in strict side view. Breathe quietly while standing in place. The helmet tilts slightly, red cape moves in a soft breeze and the plume sways. Keep both boots planted. Crisp 16-bit pixel art, constant scale and identity, locked camera. Uniform solid magenta background."
   },
   "dash": {
-    "start": "dash",
-    "end": "dash",
-    "size": "768x672",
+    "start": "knight-start",
+    "end": "knight-start",
+    "size": "512x416",
     "frames": 25,
     "seed": 811,
-    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. All run at breakneck speed to the right in place. Two full bounding gallop strides, feet gather under the belly then reach far apart in a wild sprint, ears and tails stream behind, big terrified expressions, wide open mouths. Duck legs pumping rapidly back and forth. Each runs in place centered inside its own cell. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
-  },
-  "snooze": {
-    "start": "base",
-    "end": "nap",
-    "size": "768x672",
-    "frames": 21,
-    "seed": 713,
-    "prompt": "Exaggerated arcade cartoon sprite animation, four independent animated game characters in a fixed two by two layout. Comical sleepiness. The eyelids grow heavy, they yawn deeply with wide open mouths before the eyes close and heads slowly sink downward in a big sleepy nod. All remain standing on their feet. Top left cow, top right ram, bottom left pig, bottom right duck. Each stays in its own quadrant at constant scale, side profile facing right. Fixed camera, no zoom. Bright flat uniform green background throughout. Very expressive squash and stretch, crisp pixel art edges, consistent markings."
+    "prompt": "One right-facing silver knight in strict side view. Run to the right in place with quick bounding strides. Arms pump, two boots alternate, red cape streams behind. Crisp 16-bit pixel art, constant scale and identity, locked camera. Uniform solid magenta background."
   },
   "hop": {
-    "start": "hop",
-    "end": "hop",
-    "size": "416x416",
+    "start": "knight-start",
+    "end": "knight-start",
+    "size": "512x416",
     "frames": 21,
     "seed": 2214,
-    "prompt": "A terrified pixel art Holstein cow springs straight up in a huge exaggerated startled jump. Dips into a crouch, vaults up, reaches peak with four hooves tucked into belly, eyes popping and jaw wide open, then falls back down on her feet. Spooked cartoon cow jumping like a cat. Side view facing right, fixed camera, solid flat bright lime green, full body in view, crisp pixel outline."
+    "prompt": "One right-facing silver knight in strict side view. Bend both knees, spring straight upward, tuck the boots under the body, and land with a small bounce. Keep the entire plume in frame. Crisp 16-bit pixel art, constant scale and identity, locked camera. Uniform solid magenta background."
+  },
+  "recover": {
+    "start": "guard",
+    "end": "knight-start",
+    "size": "512x416",
+    "frames": 21,
+    "seed": 802,
+    "prompt": "One right-facing silver knight in strict side view. Rise from the defensive crouch to the relaxed standing position. The cape and plume settle. Keep the boots planted. Crisp 16-bit pixel art, constant scale and identity, locked camera. Uniform solid magenta background."
+  },
+  "cast": {
+    "start": "wizard-start",
+    "end": "wizard-start",
+    "size": "512x416",
+    "frames": 25,
+    "seed": 977,
+    "prompt": "One right-facing old wizard in blue in strict side view. Raise the glowing gold orb overhead, open the mouth and cast a spell, then lower the hand as the long beard settles. Feet stay on the ground. Crisp 16-bit pixel art, constant scale and identity, locked camera. Uniform solid magenta background."
   }
 }

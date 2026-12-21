@@ -8,7 +8,7 @@ All commands in this guide run on the CPU. Use `python engines/animation/sheets.
 
 ```sh
 python engines/animation/sheets.py contact docs/images/animation/input --out out/example/contact.png
-python engines/animation/sheets.py pack docs/images/animation/input --cell 96x88 --columns 8 --padding 4 --fps 16 --loop --colors 24 --out out/example/walk
+python engines/animation/sheets.py pack docs/images/animation/input --key magenta --parts largest --cell 96x88 --columns 8 --padding 4 --fps 16 --loop --colors 24 --out out/example/walk
 ```
 
 Input is contiguous, zero-based numbered PNGs of identical dimensions. Put images in a fresh folder and name them `000.png`, `001.png` and so on. No labels on the artwork, gutters or mixed takes. Non-numeric names are ignored. Use `contact` to inspect timing before trimming. `--start` is inclusive and `--stop` is exclusive. Only the selected frames are exported.
@@ -21,7 +21,7 @@ Input is contiguous, zero-based numbered PNGs of identical dimensions. Put image
 | `--key magenta` | Reject when min(R,B) − G ≥ threshold. Use for green subjects. Avoid pink or purple details near the key. |
 | `--key alpha` | Preserve existing alpha during extraction. Use for painted cutouts, transparent sequences and external renderers. |
 | `--threshold 25` | Lower to remove more key. Higher preserves more edge pixels. Inspect hair, claws, holes and bright colors. |
-| `--parts auto` | Keep components larger than 0.1% of the foreground mask. This may discard a detached spark or tiny foot. |
+| `--parts auto` | Keep components larger than 0.1% of the foreground mask. This may discard a detached spark or tiny boot. |
 | `--parts largest` | Retain only the largest connected region. Inspect the result before using it on weapons or separate appendages. |
 | `--parts all` | Keep all nonempty regions. Use for disjoint sprites or effects after cleaning the source. |
 | `--grid 2x2` | Split every source image before keying. Each tile must divide the source evenly. Reading order is left to right, then top to bottom. Default is one character. |
@@ -40,7 +40,7 @@ Input is contiguous, zero-based numbered PNGs of identical dimensions. Put image
 The packer avoids resizing each frame independently. Independent **clips** still fit separately. To keep the hero's body size stable, prepare the actor at the same pixel height on all source plates. Check the largest extreme pose across the entire action list. Pack each take once, read its `scale` and use the smallest acceptable scale across equally staged takes. Repack all actions with that value. If canvas sizes differ, first normalize them or compensate for the ratio. Maintain a shared anchor landmark when choosing offsets. Fixed alignment does not recover a world coordinate that is missing from the source.
 
 ```sh
-python engines/animation/sheets.py pack docs/images/animation/input --scale 0.16 --loop --palette docs/images/animation/walk/palette.json --out out/example/small
+python engines/animation/sheets.py pack docs/images/animation/input --key magenta --parts largest --scale 0.16 --loop --palette docs/images/animation/walk/palette.json --out out/example/small
 ```
 
 The packer resamples premultiplied color, then thresholds alpha at 96/255 to produce a crisp binary silhouette. Use original high-resolution transparent render frames if the game needs translucent effects. Keep soft shadows, glow and particles in their own layer. For color variants, edit an approved copy of the palette deliberately or remap selected materials using a paint mask. Passing a different palette performs nearest-color reassignment, not an indexed color swap. Compare all silhouettes before shipping.
@@ -52,7 +52,7 @@ The packer resamples premultiplied color, then thresholds alpha at 96/255 to pro
 - `preview-1x.gif` and `preview-4x.gif` show timing against a dark field. They are review media. The transparent PNG is the runtime asset.
 - `palette.json` sits at the output root when colors are reduced or supplied.
 
-For the example, 8 columns × 3 rows gives 24 cells but **only 18 frames**. Reading the six empty slots makes the character blink out. The pivot is `[48,84]`. A game's preexisting atlas may use a different layout. Treat the generated JSON as authoritative.
+For the example, 8 columns × 3 rows gives 24 cells but **only 23 frames**. Reading the last empty slot makes the character blink out. The pivot is `[48,84]`. A game's preexisting atlas may use a different layout. Treat the generated JSON as authoritative.
 
 ```text
 tick = floor(elapsedSeconds * fps)
