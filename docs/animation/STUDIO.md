@@ -13,9 +13,9 @@ python engines/animation/forge.py concept --out out/knight/design
 
 The default is a silver knight with a scarlet plume, seed 8542. Review `000.png` before moving on. The folder includes `workflow.json` and `job.json`. Each render can vary across machines. The following are the actual selected masters.
 
-| Knight | Wizard | Goblin | Ent |
-| --- | --- | --- | --- |
-| ![Knight](../images/animation/knight.png) | ![Wizard](../images/animation/wizard.png) | ![Goblin](../images/animation/goblin.png) | ![Ent](../images/animation/ent.png) |
+| Knight | Wizard | Goblin | Ent | Lion |
+| --- | --- | --- | --- | --- |
+| ![Knight](../images/animation/knight.png) | ![Wizard](../images/animation/wizard.png) | ![Goblin](../images/animation/goblin.png) | ![Ent](../images/animation/ent.png) | ![Lion](../images/animation/lion.png) |
 
 The saturated pink is intentional. Magenta keying keeps the goblin's green skin and the Ent's amber leaves. The source can have slightly varying background shades. Use the preparation step below to normalize it. The general-purpose sheet tool defaults to green, so pass both magenta flags for this party.
 
@@ -27,9 +27,10 @@ Approve one silhouette first, then use it as a visual reference for the others. 
 python engines/animation/forge.py concept --character wizard --reference docs/images/animation/knight.png --out out/wizard/design
 python engines/animation/forge.py concept --character goblin --reference docs/images/animation/knight.png --out out/goblin/design
 python engines/animation/forge.py concept --character ent --reference docs/images/animation/knight.png --out out/ent/design
+python engines/animation/forge.py concept --character lion --reference docs/images/animation/knight.png --out out/lion/design
 ```
 
-The presets select wizard 8552, goblin 8561 and Ent 8571. To try alternate seeds add `--seed 8800 --count 3`. This creates subdirectories 8800, 8801 and 8802. Compare the candidates with the master at actual size and enlarged. Watch the number of hands, the helmet opening, the wizard's orb, ear shape and branches. Re-roll a flawed pose before animation.
+The presets select wizard 8552, goblin 8561, Ent 8571 and lion 8803. To try alternate seeds add `--seed 8800 --count 3`. This creates subdirectories 8800, 8801 and 8802. Compare the candidates with the master at actual size and enlarged. Watch the number of hands, the helmet opening, the wizard's orb, ear shape and branches. Re-roll a flawed pose before animation.
 
 ## Design your own hero
 

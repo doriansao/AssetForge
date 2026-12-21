@@ -1,66 +1,79 @@
 # AssetForge
 
-Create a character, direct its performance, and export transparent 2D sprite sheets. AssetForge runs locally and produces PNG + JSON for any game engine. You can test the packer with the included frames on a CPU.
+**Turn a character design into animated 2D sprites.** Run ComfyUI locally, direct the motion with Wan 2.2, and export transparent PNG sheets with frame coordinates, timing and pivots.
 
-![A knight, wizard, goblin and Ent march in side profile](docs/images/animation/lineup.gif)
+![Silver knight, blue wizard, goblin rogue, autumn Ent and golden lion walking in profile](docs/images/animation/fantasy-walk.gif)
 
-**[Install](docs/animation/INSTALL.md) Â· [Make your first sprite](docs/animation/STUDIO.md) Â· [Direct a performance](docs/animation/MOTION.md) Â· [Pack and integrate](docs/animation/EXPORT.md) Â· [Agent instructions](AGENTS.md)**
+[Install ComfyUI and models](docs/animation/INSTALL.md) | [Design a character](docs/animation/STUDIO.md) | [Animate](docs/animation/MOTION.md) | [Export](docs/animation/EXPORT.md) | [Agent guide](AGENTS.md)
 
-## How it works
+## Five ways to move
 
-| Stage | Default | What you approve |
+The knight sets the style for the party. FLUX.2 Klein 4B with the Minas2025 LoRA created each character on a separate canvas. A magenta background keeps the goblin's green skin intact when the exporter removes the background.
+
+The banner synchronizes five different strides for comparison. Open a name below to see that character's own timing at 16 fps.
+
+| Character | What to watch | Walk sheet and metadata |
 | --- | --- | --- |
-| Design | FLUX.2 Klein 4B + Minas2025 in ComfyUI | A single silhouette, colors, costume and pose |
-| Direct | Reference-guided variations or your own PNGs | Start and end poses on matching canvases |
-| Animate | Wan 2.2 I2V A14B, high and low noise experts with LightX2V | A whole-body take, contact timing and loop cut |
-| Finish | Python, Pillow, NumPy and OpenCV | Keying, registration, palette, transparent sheet, timing and pivot |
+| [Knight](docs/images/animation/stride-knight.gif) | The heavy boots alternate under a steady helmet. The cape follows the shoulder swing across a one-second loop. | [16 frames](docs/images/animation/walk/sheet.png) / [JSON](docs/images/animation/walk/sheet.json) |
+| [Wizard](docs/images/animation/stride-wizard.gif) | The beard moves with the stride while the orb stays in hand. A separate solo take keeps the orb steady across the loop. | [18 frames](docs/images/animation/walk/wizard/sheet.png) / [JSON](docs/images/animation/walk/wizard/sheet.json) |
+| [Goblin](docs/images/animation/stride-goblin.gif) | Short steps and a forward lean give the smallest fighter a quick gait. | [15 frames](docs/images/animation/walk/goblin/sheet.png) / [JSON](docs/images/animation/walk/goblin/sheet.json) |
+| [Ent](docs/images/animation/stride-ent.gif) | Broad steps shift the trunk's weight. Watch the branches follow the shoulders. | [15 frames](docs/images/animation/walk/ent/sheet.png) / [JSON](docs/images/animation/walk/ent/sheet.json) |
+| [Lion](docs/images/animation/stride-lion.gif) | Front and rear paws plant in sequence. The tail swings behind the hips without leaving the cell. | [18 frames](docs/images/animation/walk/lion/sheet.png) / [JSON](docs/images/animation/walk/lion/sheet.json) |
 
-**The interface between art and motion is a PNG.** Start from an illustration, another generator, a compatible LoRA, a hand-drawn pose or a 3D render. Wan sees the approved frames. Your game needs only the resulting assets.
+## Attacks
 
-## Try the exporter in two minutes
+![Knight punch, wizard orb thrust, goblin jab, Ent strike and lion paw swipe](docs/images/animation/fantasy-attack.gif)
 
-From the repository root with Python 3.11+ in a fresh environment, run the following. No GPU, model download, ComfyUI, game checkout or API key required for this example.
+The four fighters share a single 2-by-2 Wan take. The lion gets a separate canvas to leave room for its tail and reaching paw. Each attack plays once, including recovery. The preview repeats with a short pause.
+
+| Attacker | Suggested cue, counting from frame 0 | Attack sheet and metadata |
+| --- | --- | --- |
+| Knight | **7** - The armored fist reaches the impact flash. | [25 frames](docs/images/animation/attack/knight/sheet.png) / [JSON](docs/images/animation/attack/knight/sheet.json) |
+| Wizard | **6** - The orb flashes as the arm extends. Spawn a spell here. | [25 frames](docs/images/animation/attack/wizard/sheet.png) / [JSON](docs/images/animation/attack/wizard/sheet.json) |
+| Goblin | **6** - The jab reaches forward before the arm pulls back. | [25 frames](docs/images/animation/attack/goblin/sheet.png) / [JSON](docs/images/animation/attack/goblin/sheet.json) |
+| Ent | **8** - The wooden fist hits after a slower wind-up. | [25 frames](docs/images/animation/attack/ent/sheet.png) / [JSON](docs/images/animation/attack/ent/sheet.json) |
+| Lion | **15** - The raised paw sweeps forward during the roar. | [25 frames](docs/images/animation/attack/lion/sheet.png) / [JSON](docs/images/animation/attack/lion/sheet.json) |
+
+These cues are starting points for game logic. The JSON describes the artwork and timing. Define damage, projectile spawns and collision in your engine.
+
+[Reproduce the lion and attacks](docs/animation/MOTION.md#animate-a-lion-and-direct-attacks) | [Inspect all 13 motion recipes](engines/animation/actions.json)
+
+## Victory and defense
+
+![Four fighters celebrating in place](docs/images/animation/fantasy-victory.gif)
+
+**Victory.** One Wan take produces four independent 24-frame loops. Split the grid in reading order and play the celebration for the winning character.
+
+| Knight | Wizard | Goblin | Ent |
+| --- | --- | --- | --- |
+| [24 frames](docs/images/animation/victory/knight/sheet.png) / [JSON](docs/images/animation/victory/knight/sheet.json) | [24 frames](docs/images/animation/victory/wizard/sheet.png) / [JSON](docs/images/animation/victory/wizard/sheet.json) | [24 frames](docs/images/animation/victory/goblin/sheet.png) / [JSON](docs/images/animation/victory/goblin/sheet.json) | [24 frames](docs/images/animation/victory/ent/sheet.png) / [JSON](docs/images/animation/victory/ent/sheet.json) |
+
+**Knight guard.** Guide the character from a [ready stance](docs/images/animation/knight-start.png) into a [defensive pose](docs/images/animation/guard.png) using two images. Play the transition once and hold the last frame until the player releases guard.
+
+![Knight moving into guard](docs/images/animation/knight-guard.gif)
+
+[17 frames](docs/images/animation/guard/sheet.png) / [JSON](docs/images/animation/guard/sheet.json) | [Build a two-pose action](docs/animation/MOTION.md#direct-a-transition-between-poses)
+
+## Try the exporter on a CPU
+
+Start in the repository root with Python 3.11 or newer in a fresh virtual environment. The included knight frames are already trimmed to one complete stride. This example needs no GPU or model downloads.
 
 ```sh
 python -m pip install -r engines/animation/requirements.txt
 python engines/animation/sheets.py pack docs/images/animation/input --key magenta --parts largest --loop --colors 24 --out out/first-walk
 ```
 
-Open `out/first-walk/preview-4x.gif` and inspect the feet. The input is already trimmed to one stride. [Get the PNG](docs/images/animation/walk/sheet.png) Â· [Read the frame metadata](docs/images/animation/walk/sheet.json) Â· [View at 1Ã—](docs/images/animation/walk/preview-1x.gif)
+![Knight walk sheet with two rows of eight frames](docs/images/animation/walk/sheet.png)
 
-![A 23-frame transparent walk atlas, arranged in eight columns](docs/images/animation/walk/sheet.png)
+Open `out/first-walk/preview-4x.gif` to inspect the loop. Import `sheet.png` as eight columns of 96 by 88 pixels. Read the 16 rectangles in `sheet.json` in order, place the pivot at (48, 84), and play at 16 fps. The palette file lets you reuse those 24 colors for another action.
 
-## Meet the party
+## Make your own cast
 
-The **knight** sets the art direction. The wizard, goblin and Ent were generated individually using the knight as a visual reference. Their magenta backgrounds preserve the goblinâ€™s green skin. [Explore the prompts and seeds](engines/animation/cast.json) or [follow the full walkthrough](docs/animation/MOTION.md).
+1. **Set up the tools.** [Install the client and ComfyUI](docs/animation/INSTALL.md), then [check the model inventory](engines/animation/models.json). Download only the groups needed for your task.
+2. **Pick a design.** Start with the [five character presets](engines/animation/cast.json), use [another model or LoRA](docs/animation/STUDIO.md#change-the-style), or supply your own PNG.
+3. **Direct the motion.** Use the [loop workflow](engines/animation/workflows/wan-loop.json) for repeating strides or the [two-pose workflow](engines/animation/workflows/wan-action.json) for a controlled transition. [Review the poses](docs/animation/QA.md) before packing.
+4. **Ship the frames.** [Export the sheet and metadata](docs/animation/EXPORT.md). Keep the character's world movement in your game and check the pivot at gameplay scale.
 
-**Victory** Â· A single Wan take animates four heroes on a 2Ã—2 grid. Split them back into independent sheets for your game.
+For automation, start with [AGENTS.md](AGENTS.md). Separate guides cover [audio](docs/AUDIO.md), [3D meshes](docs/MESH.md) and [legacy tools](LEGACY.md).
 
-![The knight cheers, the wizard lifts a glowing orb, the goblin laughs and the Ent raises its branch fists](docs/images/animation/victory.gif)
-
-## Download the transparent sheets
-
-| Character | Walk | Victory |
-| --- | --- | --- |
-| Knight | [23 frames](docs/images/animation/walk/sheet.png) · [JSON](docs/images/animation/walk/sheet.json) | [24 frames](docs/images/animation/victory/knight/sheet.png) · [JSON](docs/images/animation/victory/knight/sheet.json) |
-| Wizard | [18 frames](docs/images/animation/walk/wizard/sheet.png) · [JSON](docs/images/animation/walk/wizard/sheet.json) | [24 frames](docs/images/animation/victory/wizard/sheet.png) · [JSON](docs/images/animation/victory/wizard/sheet.json) |
-| Goblin | [15 frames](docs/images/animation/walk/goblin/sheet.png) · [JSON](docs/images/animation/walk/goblin/sheet.json) | [24 frames](docs/images/animation/victory/goblin/sheet.png) · [JSON](docs/images/animation/victory/goblin/sheet.json) |
-| Ent | [15 frames](docs/images/animation/walk/ent/sheet.png) · [JSON](docs/images/animation/walk/ent/sheet.json) | [24 frames](docs/images/animation/victory/ent/sheet.png) · [JSON](docs/images/animation/victory/ent/sheet.json) |
-
-**Guard stance** Â· Different start and end poses direct a 17-frame move from idle to defense. [Starting pose](docs/images/animation/knight-start.png) Â· [Ending pose](docs/images/animation/guard.png) Â· [17 frames](docs/images/animation/guard/sheet.png) · [JSON](docs/images/animation/guard/sheet.json)
-
-![Knight transitioning into a guard stance](docs/images/animation/guard.gif)
-
-| Design and reference | Motion and delivery |
-| --- | --- |
-| [Klein image workflow](engines/animation/workflows/klein.json) | [Loop graph](engines/animation/workflows/wan-loop.json) Â· [Two-pose graph](engines/animation/workflows/wan-action.json) |
-| [Pinned model downloads](engines/animation/models.json) | [Ten action recipes](engines/animation/actions.json) |
-| [Change model, LoRA or style](docs/animation/STUDIO.md#change-the-style) | [Troubleshoot and verify](docs/animation/QA.md) |
-
-## Other tools
-
-This release keeps the AssetForge name. The default image and animation path is `engines/animation`. [Audio](docs/AUDIO.md), [3D meshes](docs/MESH.md) and [the original image tools and demos](LEGACY.md) remain available separately. They have independent dependencies. Skip their installers for the sprite workflow.
-
-## Credits and licensing
-
-Created by Dorian Butron. See the [repository license](LICENSE) and [existing credits](LEGACY.md#licences-and-attribution). Model weights have their own terms. Review the [source links](docs/animation/INSTALL.md#4-model-inventory) and your art rights before distributing a game. This repository contains recipes and examples, no model weights.
+Created by Dorian Butron. See the [license](LICENSE) and [credits](LEGACY.md#licences-and-attribution). Model weights have separate terms. Review the [model sources](docs/animation/INSTALL.md#4-model-inventory) before distributing a game.

@@ -28,7 +28,7 @@ class Pipeline(unittest.TestCase):
 
     def test_published_sheets(self):
         manifests = list(SAMPLES.rglob("sheet.json"))
-        self.assertEqual(len(manifests), 9)
+        self.assertEqual(len(manifests), 15)
         for path in manifests:
             with self.subTest(sheet=path.relative_to(SAMPLES)):
                 info = json.loads(path.read_text())
@@ -44,6 +44,33 @@ class Pipeline(unittest.TestCase):
                         bounds = alpha.crop((x, y, x + w, y + h)).getbbox()
                         self.assertIsNotNone(bounds)
                         self.assertEqual(list(bounds), frame["bounds"])
+
+    def test_gallery(self):
+        readme = (ENGINE.parents[1] / "README.md").read_text(encoding="utf-8")
+        for bad in ("\xc2\xb7", "\xc3\x97", "\xe2\u20ac", "\ufffd"):
+            self.assertNotIn(bad, readme)
+        for action, count in (("walk", 16), ("attack", 25), ("victory", 24)):
+            preview = SAMPLES / f"fantasy-{action}.gif"
+            self.assertIn(preview.name, readme)
+            with Image.open(preview) as gif:
+                self.assertEqual(gif.n_frames, count)
+        for character in forge.CAST:
+            with self.subTest(character=character):
+                folder = SAMPLES / "attack" / character
+                info = json.loads((folder / "sheet.json").read_text())
+                self.assertFalse(info["loop"])
+                self.assertEqual(info["frameCount"], 25)
+                walk = SAMPLES / "walk"
+                if character != "knight":
+                    walk /= character
+                data = json.loads((walk / "sheet.json").read_text())
+                self.assertTrue(data["loop"])
+                with Image.open(SAMPLES / f"stride-{character}.gif") as gif:
+                    self.assertEqual(gif.n_frames, data["frameCount"])
+                if character == "knight":
+                    self.assertEqual(
+                        [f["source"] for f in data["frames"]], list(range(10, 26))
+                    )
 
     def test_real_walk(self):
         out = self.root / "walk"
@@ -62,11 +89,11 @@ class Pipeline(unittest.TestCase):
             out,
         )
         with Image.open(out / "sheet.png") as s:
-            self.assertEqual(s.size, (768, 264))
+            self.assertEqual(s.size, (768, 176))
             self.assertEqual(s.mode, "RGBA")
             self.assertLessEqual(len(s.getcolors()), 25)
             info = json.loads((out / "sheet.json").read_text())
-            self.assertEqual(info["frameCount"], 23)
+            self.assertEqual(info["frameCount"], 16)
             self.assertTrue(info["loop"])
             for f in info["frames"]:
                 x, y, w, h = f["rect"]
@@ -74,7 +101,7 @@ class Pipeline(unittest.TestCase):
                 self.assertEqual(box[3], 84)
                 self.assertGreater(min(box[0], box[1], w - box[2]), 0)
             with Image.open(out / "preview-4x.gif") as gif:
-                self.assertEqual(gif.n_frames, 23)
+                self.assertEqual(gif.n_frames, 16)
         other = self.root / "other"
         self.run_cli(
             sheets,

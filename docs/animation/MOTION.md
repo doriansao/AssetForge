@@ -11,10 +11,10 @@ python engines/animation/forge.py doctor --group motion
 python engines/animation/forge.py animate docs/images/animation/knight-start.png --recipe walk --dry-run --out out/knight/plan
 python engines/animation/forge.py animate docs/images/animation/knight-start.png --recipe walk --out out/knight/take
 python engines/animation/sheets.py contact out/knight/take --out out/knight/contact.png
-python engines/animation/sheets.py pack out/knight/take --key magenta --parts largest --start 3 --stop 26 --loop --colors 24 --out out/knight/walk
+python engines/animation/sheets.py pack out/knight/take --key magenta --parts largest --start 10 --stop 26 --loop --colors 24 --out out/knight/walk
 ```
 
-Seed 610, 512×416, 37 frames. The same image enters both conditioning ports. Find two equivalent boot contacts and compare arm swing, cape and plume. The published walk keeps **3–25 inclusive**, one stride. Inspect your take before applying this cut. The CPU fixture `docs/images/animation/input` is this selection renumbered 0–22. Do not trim it again. The published sheet JSON records the original indices.
+Seed 714, 512×416, 33 frames. The same image enters both conditioning ports. Find two equivalent boot contacts and compare arm swing, cape and plume. The published walk keeps **10–25 inclusive**, one stride. Inspect your take before applying this cut. The CPU fixture `docs/images/animation/input` is this selection renumbered 0–15. Do not trim it again. The published sheet JSON records the original indices.
 
 ## Direct a transition between poses
 
@@ -64,13 +64,38 @@ python engines/animation/forge.py animate docs/images/animation/wizard-start.png
 python engines/animation/sheets.py pack out/wizard/walk --key magenta --parts largest --start 13 --stop 31 --loop --out out/wizard/stride
 ```
 
+## Animate a lion and direct attacks
+
+The lion uses the knight as a style reference. Its longer silhouette needs clearance at both the tail and the muzzle. Use the included lion-start.png to skip preparation, or rebuild it with the first command.
+
+```sh
+python engines/animation/sheets.py prepare docs/images/animation/lion.png --key magenta --background magenta --size 512x416 --fill 0.72 --out out/lion/start.png
+python engines/animation/forge.py animate docs/images/animation/lion-start.png --recipe prowl --out out/lion/walk
+python engines/animation/sheets.py pack out/lion/walk --key magenta --parts largest --start 10 --stop 28 --loop --out out/lion/stride
+python engines/animation/forge.py animate docs/images/animation/lion-start.png --recipe maul --out out/lion/attack
+python engines/animation/sheets.py pack out/lion/attack --key magenta --parts largest --out out/lion/strike
+```
+
+For the humanoids use the same four approved starting poses as the victory animation. Each quadrant is one independent fighter. Keep the sprites separate when you import the resulting sheets.
+
+```sh
+python engines/animation/forge.py animate docs/images/animation/party.png --recipe attack --out out/team/attack
+python engines/animation/sheets.py contact out/team/attack --out out/team/attack-review.png
+python engines/animation/sheets.py pack out/team/attack --grid 2x2 --key magenta --parts largest --out out/team/strikes
+```
+
+In reading order the export folders subject-0 through subject-3 contain the knight, wizard, goblin and Ent. Keep the recovery frame on one-shot attacks. Both endpoints show the ready pose. Play the animation once at 16 fps and return control to the character state machine. Scrub the exported frames to choose the moment of impact. Add projectiles, damage and collision in the game. A visible fist or orb alone does not trigger an event.
+
 ## Action library
 
-[actions.json](../../engines/animation/actions.json) contains prompts, seeds, endpoints, sizes and lengths. Endpoint names correspond to `docs/images/animation/<name>.png`. The positional argument supplies the start. Supply `--end` only when the second pose differs. The default recipe is `walk`. Only march and cheer use 768×672 grids. All other presets use one character at 512×416.
+[actions.json](../../engines/animation/actions.json) contains prompts, seeds, endpoints, sizes and lengths. Endpoint names correspond to `docs/images/animation/<name>.png`. The positional argument supplies the start. Supply `--end` only when the second pose differs. The default recipe is `walk`. Only march, attack and cheer use 768×672 grids. All other presets use one character at 512×416.
 
 | Recipe | Start → end | Seed | Frames | Suggested registration |
 | --- | --- | ---: | ---: | --- |
-| walk | knight-start → same | 610 | 37 | Feet, 3–25, loop |
+| walk | knight-start → same | 714 | 33 | Feet, 10–25, loop |
+| prowl | lion-start → same | 718 | 37 | Feet, 10–27, loop |
+| attack | party → same | 742 | 25 | Feet, split grid, play once |
+| maul | lion-start → same | 753 | 25 | Feet, play once |
 | wizard | wizard-start → same | 811 | 37 | Feet, 13–30, loop |
 | march | party → same | 610 | 37 | Feet, review each stride separately |
 | cheer | party → same | 501 | 25 | Feet, 0–23, victory |

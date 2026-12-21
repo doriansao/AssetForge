@@ -52,7 +52,7 @@ The packer resamples premultiplied color, then thresholds alpha at 96/255 to pro
 - `preview-1x.gif` and `preview-4x.gif` show timing against a dark field. They are review media. The transparent PNG is the runtime asset.
 - `palette.json` sits at the output root when colors are reduced or supplied.
 
-For the example, 8 columns × 3 rows gives 24 cells but **only 23 frames**. Reading the last empty slot makes the character blink out. The pivot is `[48,84]`. A game's preexisting atlas may use a different layout. Treat the generated JSON as authoritative.
+For the example, 8 columns × 2 rows gives **16 frames**. Other clips have empty trailing cells. Play exactly the number in `frameCount` to avoid a blank frame. The pivot is `[48,84]`. A game's preexisting atlas may use a different layout. Treat the generated JSON as authoritative.
 
 ```text
 tick = floor(elapsedSeconds * fps)

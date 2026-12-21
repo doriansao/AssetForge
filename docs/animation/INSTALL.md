@@ -44,7 +44,7 @@ python -m unittest discover -s engines/animation/tests -v
 python engines/animation/sheets.py pack docs/images/animation/input --key magenta --parts largest --loop --colors 24 --out out/first-walk
 ```
 
-Expect `sheet.png` at 768×264, `sheet.json` with 23 frames, `palette.json` and two GIFs. Never reuse the same output folder. On Windows replace `python` in the other guides with `& $py` if the virtual environment is not active. Stop here for offline packing. No FFmpeg, engine project, Blender, external service or model account is needed for this path.
+Expect `sheet.png` at 768×176, `sheet.json` with 16 frames, `palette.json` and two GIFs. Never reuse the same output folder. On Windows replace `python` in the other guides with `& $py` if the virtual environment is not active. Stop here for offline packing. No FFmpeg, engine project, Blender, external service or model account is needed for this path.
 
 ## 3. Reuse or install the ComfyUI server
 

@@ -26,7 +26,7 @@
         "text",
         0
       ],
-      "text": "Seamless video game walk cycle of this one little silver knight with red cape and helmet plume. Walking briskly to the right in place with two complete strides. Side view, locked camera, entire body visible, constant size and centered. Left leg and right leg alternate clearly, planted boot slides backward on a horizontal ground line, arms swing opposite legs, a slight weight shift in shoulders. Cape swishes behind and plume bounces. Keep exact armor colors, pixel art style, sharp dark outline. Uniform flat bright magenta background, no ground or shadow."
+      "text": "One silver knight marches briskly in place facing right in perfect side view. Two complete natural walking strides. Clearly alternating left boot and right boot, one knee lifts while opposite boot slides backward, swing foot passes and heel plants. Both legs continuously move. Arms swing in opposition. Helmet steady, red feather and cape flutter. Fixed camera, full body centered, constant proportions, pixel sprite animation, solid magenta background."
     }
   },
   "neg": {
@@ -60,7 +60,7 @@
       ],
       "width": 512,
       "height": 416,
-      "length": 37,
+      "length": 33,
       "batch_size": 1,
       "end_image": [
         "start",
@@ -126,7 +126,7 @@
         0
       ],
       "add_noise": "enable",
-      "noise_seed": 610,
+      "noise_seed": 714,
       "steps": 4,
       "cfg": 1.0,
       "sampler_name": "euler",
@@ -184,7 +184,7 @@
         0
       ],
       "add_noise": "disable",
-      "noise_seed": 610,
+      "noise_seed": 714,
       "steps": 4,
       "cfg": 1.0,
       "sampler_name": "euler",

@@ -3,9 +3,9 @@
     "start": "knight-start",
     "end": "knight-start",
     "size": "512x416",
-    "frames": 37,
-    "seed": 610,
-    "prompt": "Seamless video game walk cycle of this one little silver knight with red cape and helmet plume. Walking briskly to the right in place with two complete strides. Side view, locked camera, entire body visible, constant size and centered. Left leg and right leg alternate clearly, planted boot slides backward on a horizontal ground line, arms swing opposite legs, a slight weight shift in shoulders. Cape swishes behind and plume bounces. Keep exact armor colors, pixel art style, sharp dark outline. Uniform flat bright magenta background, no ground or shadow."
+    "frames": 33,
+    "seed": 714,
+    "prompt": "One silver knight marches briskly in place facing right in perfect side view. Two complete natural walking strides. Clearly alternating left boot and right boot, one knee lifts while opposite boot slides backward, swing foot passes and heel plants. Both legs continuously move. Arms swing in opposition. Helmet steady, red feather and cape flutter. Fixed camera, full body centered, constant proportions, pixel sprite animation, solid magenta background."
   },
   "march": {
     "start": "party",
@@ -78,5 +78,29 @@
     "frames": 25,
     "seed": 977,
     "prompt": "One right-facing old wizard in blue in strict side view. Raise the glowing gold orb overhead, open the mouth and cast a spell, then lower the hand as the long beard settles. Feet stay on the ground. Crisp 16-bit pixel art, constant scale and identity, locked camera. Uniform solid magenta background."
+  },
+  "prowl": {
+    "start": "lion-start",
+    "end": "lion-start",
+    "size": "512x416",
+    "frames": 37,
+    "seed": 718,
+    "prompt": "One majestic golden lion walks steadily to the right in place, seamless side scrolling quadruped walk cycle. All four legs take turns in a natural feline walking gait, front paws reach forward, hind paws follow, shoulders roll, head held high, tail curls and swings. Full lion stays centered, strict side view, fixed size, static camera, crisp arcade pixel art, flat magenta background."
+  },
+  "attack": {
+    "start": "party",
+    "end": "party",
+    "size": "768x672",
+    "frames": 25,
+    "seed": 742,
+    "prompt": "Four independent fantasy game sprites in a fixed two by two grid. All four perform one strong melee attack to the right then return to idle. Wind up, thrust forward hard and recoil. Upper left knight throws a powerful armored punch. Upper right wizard thrusts his golden orb forward. Lower left goblin lunges with a fast jab. Lower right tree monster smashes his huge wooden fist forward. Each stays in its own quadrant. Stationary feet, locked camera, side view, constant scale and designs, plain bright magenta backdrop."
+  },
+  "maul": {
+    "start": "lion-start",
+    "end": "lion-start",
+    "size": "512x416",
+    "frames": 25,
+    "seed": 753,
+    "prompt": "A golden lion attacks to the right in place. The lion crouches then roars with mouth wide open and swipes one front paw forcefully forward, settles back onto four paws. Full body side view, fixed camera, same size centered, no other characters, no shadows, flat magenta background, pixel art game sprite."
   }
 }
