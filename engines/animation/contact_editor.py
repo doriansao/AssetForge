@@ -32,7 +32,7 @@ def edit(data, frames, track, output):
     status = tk.StringVar()
     play = tk.BooleanVar()
     lock = tk.BooleanVar()
-    offsets = [0.0] * len(frames)
+    curve = {}
     point = [w // 2, h - 1]
     rows = tk.Listbox(sidebar, width=38, height=10, exportselection=False)
     rows.pack(fill="both", expand=True)
@@ -43,17 +43,20 @@ def edit(data, frames, track, output):
         for y in range(0, height, 24):
             canvas.create_line(0, y, width, y, fill="#253954")
         travel = i * track["stride"] * zoom / len(frames)
+        if lock.get():
+            travel = curve["distance"][i] * zoom
         for x in range(-round(travel % 24), width, 24):
             canvas.create_line(x, 0, x, height, fill="#253954")
         canvas.photo = ImageTk.PhotoImage(
             frames[i].resize((width, height), Image.Resampling.NEAREST)
         )
-        shift = offsets[i] * zoom if lock.get() else 0
-        canvas.create_image(shift, 0, anchor="nw", image=canvas.photo)
+        shift = curve["x"][i] * zoom if lock.get() else 0
+        rise = curve["y"][i] * zoom if lock.get() else 0
+        canvas.create_image(shift, rise, anchor="nw", image=canvas.photo)
         active = []
         for e in events:
             if e["frame"] <= i <= e["end"]:
-                x, y = e["x"] * zoom + shift, e["y"] * zoom
+                x, y = e["x"] * zoom + shift, e["y"] * zoom + rise
                 canvas.create_oval(
                     x - 6, y - 6, x + 6, y + 6, outline="#69ffc7", width=2
                 )
@@ -61,6 +64,7 @@ def edit(data, frames, track, output):
         canvas.create_text(8, 8, anchor="nw", text="  /  ".join(active), fill="#69ffc7")
         x, y = [v * zoom for v in point]
         x += shift
+        y += rise
         canvas.create_line(x - 8, y, x + 8, y, fill="#ffcb42", width=2)
         canvas.create_line(x, y - 8, x, y + 8, fill="#ffcb42", width=2)
         status.set(
@@ -69,15 +73,16 @@ def edit(data, frames, track, output):
 
     def click(e):
         play.set(False)
-        shift = offsets[position.get()] if lock.get() else 0
+        shift = curve["x"][position.get()] if lock.get() else 0
+        rise = curve["y"][position.get()] if lock.get() else 0
         point[:] = [
             min(w - 1, max(0, int(e.x / zoom - shift))),
-            min(h - 1, max(0, int(e.y / zoom))),
+            min(h - 1, max(0, int(e.y / zoom - rise))),
         ]
         draw()
 
     def refresh():
-        offsets[:] = analyze(data, frames, track)["offsetX"]
+        curve.update(analyze(data, frames, track)["gait"])
         rows.delete(0, "end")
         for e in events:
             rows.insert(
@@ -106,7 +111,7 @@ def edit(data, frames, track, output):
                 return
             if action == "qa":
                 review = analyze(data, frames, track)
-                offsets[:] = review["offsetX"]
+                curve.update(review["gait"])
                 issues = review["warnings"]
                 draw()
                 messagebox.showinfo(
@@ -151,7 +156,15 @@ def edit(data, frames, track, output):
             position.set((position.get() + 1) % len(frames))
             end.set(position.get())
             draw()
-        root.after(max(1, round(1000 / data["fps"])), tick)
+        duration = 1000 / data["fps"]
+        if lock.get() and curve["stride"] and play.get():
+            i = position.get()
+            centers = curve["distance"]
+            length = centers[(i + 1) % len(frames)] - centers[i]
+            if i + 1 == len(frames):
+                length += curve["stride"]
+            duration *= length * len(frames) / curve["stride"]
+        root.after(max(1, round(duration)), tick)
 
     def scrub(_):
         end.set(position.get())

@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import godot
 import guided
 import motion
+import stabilize
 
 
 class Motion(unittest.TestCase):
@@ -56,6 +57,52 @@ class Motion(unittest.TestCase):
             [(0, "missing_socket")],
         )
 
+    def test_stride_retimes_without_changing_contact(self):
+        self.frames[2] = self.frames[1].copy()
+        self.frames[3] = self.frames[3].crop((0, 2, 48, 50))
+        review = motion.analyze(self.data, self.frames, self.track)
+        curve = review["gait"]
+        self.assertEqual(curve["y"], [0, 0, 0, 2, 0])
+        centers = curve["distance"]
+        self.assertEqual(curve["planted"], [True] * 5)
+        for i in range(5):
+            interval = centers[(i + 1) % 5] - centers[i] + (20 if i == 4 else 0)
+            self.assertGreaterEqual(interval, 1.599)
+            self.assertLessEqual(interval, 6.401)
+            self.assertAlmostEqual(
+                centers[i] + curve["x"][i], 4 * i + review["offsetX"][i]
+            )
+        self.assertLess(max(map(abs, curve["x"])), max(map(abs, review["offsetX"])))
+
+    def test_shared_palette_and_idle_pin(self):
+        master = self.root / "master.png"
+        self.frames[0].save(master)
+        atlas = Image.new("RGBA", (240, 48))
+        for i, im in enumerate(self.frames):
+            atlas.paste(im, (48 * i, 0))
+        atlas.save(self.root / "sheet.png")
+        sheet = self.root / "sheet.json"
+        sheet.write_text(json.dumps(self.data))
+        out = self.root / "corrected"
+        stabilize.stabilize(sheet, master, out, colors=8, pin_below=34)
+        data, frames = motion.load_sheet(out / "sheet.json")
+        for i, im in enumerate(frames):
+            self.assertEqual(im.crop((0, 34, 48, 48)), frames[0].crop((0, 34, 48, 48)))
+            self.assertEqual(
+                im.crop((0, 0, 48, 34)), self.frames[i].crop((0, 0, 48, 34))
+            )
+            self.assertEqual(list(im.getbbox()), data["frames"][i]["bounds"])
+        with self.assertRaises(FileExistsError):
+            stabilize.stabilize(sheet, master, out)
+
+    def test_color_cast_and_alpha(self):
+        master = Image.new("RGBA", (16, 16), (240, 115, 30, 255))
+        shifted = Image.new("RGBA", (16, 16), (216, 107, 25, 127))
+        shifted.putpixel((0, 0), (0, 0, 0, 0))
+        result = stabilize.Palette(master, 8).apply(shifted)
+        self.assertEqual(result.getchannel("A"), shifted.getchannel("A"))
+        self.assertEqual(result.getpixel((5, 5)), (240, 115, 30, 127))
+
     def test_review(self):
         frames = [self.frames[0]] * 4 + [Image.new("RGBA", (48, 48))]
         ImageDraw.Draw(frames[-1]).rectangle((10, 12, 15, 26), fill="blue")
@@ -80,6 +127,8 @@ class Motion(unittest.TestCase):
         (self.root / "project.godot").touch()
         folder = godot.install(sheet, self.root, "Hero", track=path)
         self.assertIn("metadata/motion", (folder / "sprite.tscn").read_text())
+        self.assertIn("metadata/gait", (folder / "sprite.tscn").read_text())
+        self.assertTrue((folder / "gait.gd").is_file())
         for key, value in [("kind", "bad"), ("x", 48), ("end", 5), ("frame", -1)]:
             bad = dict(
                 self.track, events=[dict(self.track["events"][0], **{key: value})]

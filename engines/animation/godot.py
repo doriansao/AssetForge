@@ -11,9 +11,9 @@ from pathlib import Path
 from PIL import Image
 
 if __package__:
-    from .motion import read_track
+    from .motion import analyze, load_sheet, read_track
 else:
-    from motion import read_track
+    from motion import analyze, load_sheet, read_track
 
 
 def install(manifest, project, name, hit_radius=None, track=None):
@@ -101,6 +101,9 @@ def install(manifest, project, name, hit_radius=None, track=None):
     if track is not None:
         events = read_track(track, data)
         scene.append("metadata/motion = " + json.dumps(events, allow_nan=False))
+        if events["stride"] > 0:
+            curve = analyze(data, load_sheet(manifest)[1], events)["gait"]
+            scene.append("metadata/gait = " + json.dumps(curve, allow_nan=False))
     if hit_radius is not None:
         radius = float(hit_radius)
         if not math.isfinite(radius) or radius <= 0:
@@ -116,6 +119,8 @@ def install(manifest, project, name, hit_radius=None, track=None):
             ]
         )
     folder.mkdir(parents=True, exist_ok=False)
+    if track is not None and events["stride"] > 0:
+        shutil.copyfile(Path(__file__).with_name("gait.gd"), folder / "gait.gd")
     shutil.copyfile(source, folder / "atlas.png")
     (folder / "frames.tres").write_text("\n".join(lines) + "\n")
     (folder / "sprite.tscn").write_text("\n".join(scene) + "\n")

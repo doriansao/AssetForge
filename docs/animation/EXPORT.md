@@ -65,6 +65,17 @@ topLeft = worldAnchor - pivot * displayScale
 drawRegion(texture, source, topLeft, cell * displayScale)
 ```
 
+### Stabilize an actor across actions
+
+Use the same transparent master PNG and color count for each of an actor's packed sheets. The CPU pass groups visible pixels by hue, limits changes to lightness and color cast, then chooses the nearest master swatch in Lab space. It writes a new sheet, frame metadata and a reusable RGB palette. Keep deliberate flashes, glows and lighting in the game.
+
+```sh
+python engines/animation/stabilize.py out/hero/walk/sheet.json --reference out/hero/master.png --colors 64 --out out/hero/walk-final
+python engines/animation/stabilize.py out/hero/idle/sheet.json --reference out/hero/master.png --colors 64 --pin-below 70 --out out/hero/idle-final
+```
+
+For a planted idle, `--pin-below` copies rows from the given zero-based cell row through the bottom from frame zero. Choose a row through overlapping leg artwork. Verify every frame at the join and omit pinning for steps or jumps. Without pinning the alpha channel stays unchanged. Review each result on light and dark grounds, including rare colors the reference may lack. Use the [contact editor](QA.md#contact-editor-and-automated-review) on the resulting sheet.
+
 ### Engine handoff
 
 - **Godot** — Load the PNG as Texture2D. Use Sprite2D regions or create an AtlasTexture per exported rect. With a non-centered sprite set its offset to the negative pivot. Use nearest filtering for integer pixel scaling.

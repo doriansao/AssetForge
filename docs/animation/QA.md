@@ -31,6 +31,24 @@ Without a track, review still checks empty frames, near-frozen sequences, abrupt
 
 For equipment that must stay visible through a clip, add `--require-socket` to the headless check. It flags every frame without a socket marker. Verify the actual equipment artwork and draw order separately in the game.
 
+### Stabilize planted steps in Godot
+
+Use the `gait` curve in the review or the imported sprite's metadata for distance-driven playback. For a positive stride, `godot.py --track` installs a local `gait.gd` helper. It varies the distance between pose changes, keeps the frame order across the loop, and corrects the remaining horizontal and vertical contact error. The old `offsetX` field remains for equally spaced frames. Applying both doubles the correction.
+
+```gdscript
+const Gait = preload("res://assetforge/Runner/gait.gd")
+@onready var runner = $Runner
+@onready var rest_offset = runner.offset
+
+func update_run(travel_px: float):
+    runner.pause()
+    var sample = Gait.sample(runner.get_meta("gait"), travel_px / absf(runner.scale.x))
+    runner.frame = int(sample.x)
+    runner.offset = rest_offset + Vector2(sample.y, sample.z)
+```
+
+Use signed travel in the direction the character faces, in parent pixels before camera scrolling. Mirror the parent so the offset and sprite flip together. Run the floor-grid preview with **Preview foot correction** enabled. Verify both contacts and the transition from the last frame to the first. The review's warnings describe the input sprites. A faulty boot marker, a tail touching the floor, or a bad stride length can still move a planted foot.
+
 ## Diagnose a failure
 
 | Symptom | First useful check |

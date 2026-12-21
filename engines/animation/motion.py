@@ -92,6 +92,43 @@ def ground(mask):
     return [round(float(c.mean())) for c in groups if len(c)]
 
 
+def gait_curve(stride, offsets, contacts, masks):
+    """Move pose changes to measured distances, keeping the stride periodic."""
+    count = len(offsets)
+    step = stride / count
+    phase = np.asarray(offsets, dtype=float).copy()
+    # Limit the change in phase per interval, including the wrap. This keeps
+    # distinct poses in order even when the two boots momentarily merge.
+    if step:
+        limit = step * 0.60
+        for _ in range(count):
+            excess = np.roll(phase, -1) - phase
+            overflow = excess - np.clip(excess, -limit, limit)
+            if np.max(np.abs(overflow)) < 1e-6:
+                break
+            phase += (overflow - np.roll(overflow, 1)) * 0.25
+        # Enforce the bound even for very short clips or extreme outliers.
+        largest = np.max(np.abs(np.roll(phase, -1) - phase))
+        if largest > limit:
+            phase *= limit / largest
+    else:
+        phase.fill(0)
+    bottoms = [
+        int(rows[-1]) + 1 if len(rows := np.where(m.any(axis=1))[0]) else 0
+        for m in masks
+    ]
+    baseline = max((bottoms[i] for i in contacts), default=0)
+    return {
+        "stride": stride,
+        "distance": (np.arange(count) * step + phase).tolist(),
+        "x": (np.asarray(offsets) - phase).tolist(),
+        "y": [
+            baseline - b if i in contacts and b else 0 for i, b in enumerate(bottoms)
+        ],
+        "planted": [i in contacts for i in range(count)],
+    }
+
+
 def analyze(data, frames, track, require_socket=False):
     validate(track, data)
     previous = None
@@ -199,6 +236,7 @@ def analyze(data, frames, track, require_socket=False):
         "warnings": warnings,
         "locks": locks,
         "offsetX": corrections,
+        "gait": gait_curve(track["stride"], corrections, samples, masks),
         "meanChange": round(float(np.mean(diffs)), 3) if diffs else 0,
     }
 
