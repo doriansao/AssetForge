@@ -11,12 +11,16 @@ from pathlib import Path
 from PIL import Image
 
 if __package__:
-    from .motion import analyze, load_sheet, read_track
+    from .motion import analyze, blade_samples, load_sheet, read_track
 else:
-    from motion import analyze, load_sheet, read_track
+    from motion import analyze, blade_samples, load_sheet, read_track
 
 
-def install(manifest, project, name, hit_radius=None, track=None):
+def install(manifest, project, name, hit_radius=None, track=None, attack_fx=None):
+    if attack_fx not in (None, "impact", "blade"):
+        raise ValueError("Unknown attack effect")
+    if attack_fx and track is None:
+        raise ValueError("Attack effects require --track")
     if not re.fullmatch("[A-Za-z][A-Za-z0-9_]*", name):
         raise ValueError("Invalid resource name")
     if not (project / "project.godot").is_file():
@@ -104,12 +108,31 @@ def install(manifest, project, name, hit_radius=None, track=None):
         if events["stride"] > 0:
             curve = analyze(data, load_sheet(manifest)[1], events)["gait"]
             scene.append("metadata/gait = " + json.dumps(curve, allow_nan=False))
+    if attack_fx:
+        if attack_fx == "blade":
+            samples = blade_samples(events)
+        elif not any(e["kind"] == "impact" for e in events["events"]):
+            raise ValueError("Impact effects need an impact marker")
+        scene.insert(
+            2, f'[ext_resource type="Script" path="{root}/attack_fx.gd" id="2"]'
+        )
+        scene.extend(
+            [
+                '[node name="AttackFX" type="Node2D" parent="."]',
+                'script = ExtResource("2")',
+            ]
+        )
+        if attack_fx == "blade":
+            scene.extend(
+                ["show_behind_parent = true", "blade = " + json.dumps(samples)]
+            )
     if hit_radius is not None:
         radius = float(hit_radius)
         if not math.isfinite(radius) or radius <= 0:
             raise ValueError("Invalid radius")
         scene.insert(
-            2, '[sub_resource type="CircleShape2D" id="hit"]\nradius = ' + str(radius)
+            3 if attack_fx else 2,
+            '[sub_resource type="CircleShape2D" id="hit"]\nradius = ' + str(radius),
         )
         scene.extend(
             [
@@ -119,6 +142,10 @@ def install(manifest, project, name, hit_radius=None, track=None):
             ]
         )
     folder.mkdir(parents=True, exist_ok=False)
+    if attack_fx:
+        shutil.copyfile(
+            Path(__file__).with_name("attack_fx.gd"), folder / "attack_fx.gd"
+        )
     if track is not None and events["stride"] > 0:
         shutil.copyfile(Path(__file__).with_name("gait.gd"), folder / "gait.gd")
     shutil.copyfile(source, folder / "atlas.png")
@@ -135,10 +162,15 @@ def main():
     p.add_argument("--hit-radius", type=float)
     p.add_argument("--track", type=Path, help="Contact editor event JSON")
     p.add_argument(
+        "--attack-fx",
+        choices=("impact", "blade"),
+        help="Attach Godot hit effects or a tracked blade trail",
+    )
+    p.add_argument(
         "--godot", help="Godot executable to run the headless asset importer"
     )
     a = p.parse_args()
-    print(install(a.manifest, a.project, a.name, a.hit_radius, a.track))
+    print(install(a.manifest, a.project, a.name, a.hit_radius, a.track, a.attack_fx))
     if a.godot:
         subprocess.run(
             [a.godot, "--headless", "--path", a.project, "--import"], check=True

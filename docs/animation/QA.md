@@ -13,6 +13,8 @@
 
 ## Contact editor and automated review
 
+For [weapon trails](ATTACK_FX.md), mark `blade_base` at the guard and `blade_tip` at the point. Check the arrow against the blade in each frame. Run QA to find unpaired, duplicate, coincident or isolated endpoints. A gap separates swings. Scrub across every gap to catch accidentally omitted poses.
+
 Run from the repository root with the animation environment. The editor uses Python's optional Tk support. Headless review needs no GUI or model weights.
 
 ```sh

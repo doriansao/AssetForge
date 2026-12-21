@@ -122,6 +122,8 @@ The published loop plays source frames 14 through 31 at 16 fps. Check both sets 
 
 ## Combat poses
 
+Keep punches and kicks free of baked-in arcs and afterimages. For a sword, make the guard and tip visible through the moving frames so the [Godot attack effect](ATTACK_FX.md) can trace them. Give the wrist, blade and intended contact point enough room inside each cell.
+
 Each published attack is its own performance. The knight raises a longsword before the downswing on frame 11. The wizard channels a ring of light through the crystal. The goblin handles a large wrench. The Ent swings both arms down and the lion leans forward with its jaws open. Inspect the silhouette at full extension so the tool, arms and paws remain inside the frame. These weapons belong to the attack plates only.
 
 | Character | Starting plate | Recipe |

@@ -18,6 +18,8 @@ KINDS = (
     "recovery",
     "sound",
     "socket",
+    "blade_base",
+    "blade_tip",
 )
 
 
@@ -73,6 +75,39 @@ def validate(track, data):
 
 def read_track(file, data):
     return validate(json.loads(file.read_text(encoding="utf-8-sig")), data)
+
+
+class BladeError(ValueError):
+    def __init__(self, frame, message):
+        self.frame = frame
+        super().__init__(f"{message} at frame {frame}")
+
+
+def blade_samples(track):
+    """Compile inclusive cell markers into paired, frame-indexed blade endpoints."""
+    samples = {}
+    for event in track["events"]:
+        kind = event["kind"]
+        if kind not in ("blade_base", "blade_tip"):
+            continue
+        for i in range(event["frame"], event["end"] + 1):
+            pair = samples.setdefault(i, {})
+            if kind in pair:
+                raise BladeError(i, f"Duplicate {kind}")
+            pair[kind] = [event["x"], event["y"]]
+    for i, pair in samples.items():
+        if len(pair) != 2:
+            raise BladeError(i, "Mark both blade_base and blade_tip")
+        if pair["blade_tip"] == pair["blade_base"]:
+            raise BladeError(i, "Zero-length blade")
+        if i - 1 not in samples and i + 1 not in samples:
+            raise BladeError(i, "Blade trails need two consecutive marked frames")
+    if not samples:
+        raise ValueError("Blade trails need blade_base and blade_tip markers")
+    return {
+        str(i): pair["blade_tip"] + pair["blade_base"]
+        for i, pair in sorted(samples.items())
+    }
 
 
 def save_track(path, track, data):
@@ -185,6 +220,13 @@ def analyze(data, frames, track, require_socket=False):
         for i, present in enumerate(covered):
             if not present:
                 flag(i, "missing_socket", 1)
+    if any(e["kind"].startswith("blade_") for e in track["events"]):
+        try:
+            blade_samples(track)
+        except BladeError as exc:
+            warnings.append(
+                {"frame": exc.frame, "kind": "invalid_blade", "value": str(exc)}
+            )
     locks = []
     speed = track["stride"] / len(frames)
     for e in track["events"]:

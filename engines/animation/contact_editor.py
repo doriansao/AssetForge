@@ -54,13 +54,24 @@ def edit(data, frames, track, output):
         rise = curve["y"][i] * zoom if lock.get() else 0
         canvas.create_image(shift, rise, anchor="nw", image=canvas.photo)
         active = []
+        blade = {}
         for e in events:
             if e["frame"] <= i <= e["end"]:
                 x, y = e["x"] * zoom + shift, e["y"] * zoom + rise
-                canvas.create_oval(
-                    x - 6, y - 6, x + 6, y + 6, outline="#69ffc7", width=2
-                )
+                tint = "#69ffc7"
+                if e["kind"] in ("blade_base", "blade_tip"):
+                    blade[e["kind"]] = (x, y)
+                    tint = "#54daff" if e["kind"] == "blade_tip" else "#ff878d"
+                canvas.create_oval(x - 6, y - 6, x + 6, y + 6, outline=tint, width=2)
                 active.append(e["kind"])
+        if len(blade) == 2:
+            canvas.create_line(
+                *blade["blade_base"],
+                *blade["blade_tip"],
+                fill="#54daff",
+                width=2,
+                arrow="last",
+            )
         canvas.create_text(8, 8, anchor="nw", text="  /  ".join(active), fill="#69ffc7")
         x, y = [v * zoom for v in point]
         x += shift

@@ -15,6 +15,8 @@ This produces nine ordered roll views, the unchanged front view at index four, a
 
 ## Install sprites in Godot
 
+For combat clips, see [attack effects](ATTACK_FX.md) for the optional `--attack-fx impact` and `--attack-fx blade` modes, contact tracks and hit callbacks.
+
 ```powershell
 & $py engines/animation/godot.py out/flight/jet/bank/01/atlas/sheet.json out/flight/game jet --hit-radius 14 --godot godot
 ```

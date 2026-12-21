@@ -20,6 +20,8 @@ Play this loop while the character waits for input. The four heroes stay upright
 
 ## Attack
 
+[Add attack effects in Godot](docs/animation/ATTACK_FX.md) with a contact flash for punches and kicks or a sword trail that follows the animated blade. Try the included knight track without generating new art.
+
 ![Knight sword, wizard staff, goblin wrench, Ent and lion attacks](docs/images/animation/party-attack.gif)
 
 Each attack has its own pose and camera framing. The knight brings a longsword down, the wizard channels magic through a crystal staff, and the goblin swings a heavy wrench. The Ent swings both arms down and the lion snaps its jaws. [See how to direct each attack](docs/animation/MOTION.md#combat-poses).

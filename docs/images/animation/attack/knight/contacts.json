@@ -1,0 +1,12 @@
+{
+  "stride": 0,
+  "events": [
+    {"kind":"blade_base", "frame":9, "end":9, "x":45, "y":41},
+    {"kind":"blade_tip", "frame":9, "end":9, "x":16, "y":16},
+    {"kind":"blade_base", "frame":10, "end":10, "x":50, "y":45},
+    {"kind":"blade_tip", "frame":10, "end":10, "x":36, "y":8},
+    {"kind":"blade_base", "frame":11, "end":12, "x":57, "y":59},
+    {"kind":"blade_tip", "frame":11, "end":12, "x":85, "y":81},
+    {"kind":"impact", "frame":11, "end":11, "x":85, "y":81}
+  ]
+}
