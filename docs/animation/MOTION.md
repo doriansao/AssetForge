@@ -18,7 +18,9 @@ Seed 714, 512×416, 33 frames. The same image enters both conditioning ports. Fi
 
 ## Direct a transition between poses
 
-The knight leans forward into a guard. Use both endpoints for this one-shot clip.
+![The knight moving into guard](../images/animation/knight-guard.gif)
+
+The knight leans forward into a guard. [Download the guard sheet](../images/animation/guard/sheet.png) and [its frame data](../images/animation/guard/sheet.json). Use both endpoints for this one-shot clip.
 
 | Standing | Guard |
 | --- | --- |
@@ -64,38 +66,86 @@ python engines/animation/forge.py animate docs/images/animation/wizard-start.png
 python engines/animation/sheets.py pack out/wizard/walk --key magenta --parts largest --start 13 --stop 31 --loop --out out/wizard/stride
 ```
 
-## Animate a lion and direct attacks
+## A four-beat lion walk
 
-The lion uses the knight as a style reference. Its longer silhouette needs clearance at both the tail and the muzzle. Use the included lion-start.png to skip preparation, or rebuild it with the first command.
-
-```sh
-python engines/animation/sheets.py prepare docs/images/animation/lion.png --key magenta --background magenta --size 512x416 --fill 0.72 --out out/lion/start.png
-python engines/animation/forge.py animate docs/images/animation/lion-start.png --recipe prowl --out out/lion/walk
-python engines/animation/sheets.py pack out/lion/walk --key magenta --parts largest --start 10 --stop 28 --loop --out out/lion/stride
-python engines/animation/forge.py animate docs/images/animation/lion-start.png --recipe maul --out out/lion/attack
-python engines/animation/sheets.py pack out/lion/attack --key magenta --parts largest --out out/lion/strike
-```
-
-For the humanoids use the same four approved starting poses as the victory animation. Each quadrant is one independent fighter. Keep the sprites separate when you import the resulting sheets.
+The standing lion is useful for idle and damage. For locomotion use [the stride pose](../images/animation/lion-step.png). This separate reference stages the far legs in darker colors. Starting with the paws overlapping made it difficult to see the weight transfer in the earlier walk.
 
 ```sh
-python engines/animation/forge.py animate docs/images/animation/party.png --recipe attack --out out/team/attack
-python engines/animation/sheets.py contact out/team/attack --out out/team/attack-review.png
-python engines/animation/sheets.py pack out/team/attack --grid 2x2 --key magenta --parts largest --out out/team/strikes
+python engines/animation/forge.py animate docs/images/animation/lion-step.png --recipe prowl --out out/lion/walk
+python engines/animation/sheets.py pack out/lion/walk --key magenta --parts largest --start 0 --stop 16 --loop --out out/lion/stride
 ```
 
-In reading order the export folders subject-0 through subject-3 contain the knight, wizard, goblin and Ent. Keep the recovery frame on one-shot attacks. Both endpoints show the ready pose. Play the animation once at 16 fps and return control to the character state machine. Scrub the exported frames to choose the moment of impact. Add projectiles, damage and collision in the game. A visible fist or orb alone does not trigger an event.
+The 33-frame render contains two strides. The published cut uses the first 16 frames. Step through the rear contacts, then inspect the front paws and play the loop at 16 fps. Always recheck the cut after changing the seed or reference.
+
+## Combat poses
+
+Each published attack is its own performance. The knight raises a longsword before the downswing on frame 11. The wizard channels a ring of light through the crystal. The goblin handles a large wrench. The Ent swings both arms down and the lion leans forward with its jaws open. Inspect the silhouette at full extension so the tool, arms and paws remain inside the frame. These weapons belong to the attack plates only.
+
+| Character | Starting plate | Recipe |
+| --- | --- | --- |
+| knight | [knight-combat.png](../images/animation/knight-combat.png) | cleave |
+| wizard | [wizard-combat.png](../images/animation/wizard-combat.png) | invoke |
+| goblin | [goblin-combat.png](../images/animation/goblin-combat.png) | wrench |
+| ent | [ent-combat.png](../images/animation/ent-combat.png) | smash |
+| lion | [lion-combat.png](../images/animation/lion-combat.png) | maul |
+
+```sh
+python engines/animation/forge.py animate docs/images/animation/goblin-combat.png --recipe wrench --out out/goblin/attack
+python engines/animation/sheets.py contact out/goblin/attack --out out/goblin/review.png
+python engines/animation/sheets.py pack out/goblin/attack --key magenta --parts largest --out out/goblin/strike
+```
+
+Substitute each row's starting plate, recipe and output paths. Use all 25 frames and play once. The earlier `attack` grid recipe remains available for existing callers. Use the five solo recipes above to reproduce the gallery. Review the weapon arc before placing game events. An engine must spawn any projectile and manage hit detection separately.
+
+## Idle, damage, death and victory
+
+| State | Four heroes on party.png | Lion on lion-start.png | Export and playback |
+| --- | --- | --- | --- |
+| Idle | rest | breathe | Stop before frame 24 and loop |
+| Damage | hurt | flinch | Heroes 1–17 and lion 1–17, play once |
+| Death | fall with party-down.png | collapse with lion-down.png | Hold frame 24 |
+| Victory | cheer | roar | Stop before frame 24 and loop |
+
+The first four characters share a 768 by 672 plate. The lion needs a separate 512 by 416 plate for body length and tail clearance. Keep the two render outputs separate. Use `--grid 2x2` only for the heroes. Their folders are subject-0 knight, subject-1 wizard, subject-2 goblin and subject-3 Ent.
+
+```sh
+python engines/animation/forge.py animate docs/images/animation/party.png --recipe rest --out out/team/rest
+python engines/animation/sheets.py pack out/team/rest --key magenta --parts largest --grid 2x2 --stop 24 --loop --out out/team/idles
+python engines/animation/forge.py animate docs/images/animation/lion-start.png --recipe flinch --out out/lion/flinch
+python engines/animation/sheets.py pack out/lion/flinch --start 1 --stop 18 --key magenta --parts largest --out out/lion/damage
+```
+
+For death, the second plate gives each character a final resting position. Align its bottom to the same floor as the first plate. Keep the character order fixed across both grids. Hold the last frame instead of returning to idle.
+
+```sh
+python engines/animation/forge.py animate docs/images/animation/party.png --end docs/images/animation/party-down.png --recipe fall --out out/team/fall
+python engines/animation/sheets.py pack out/team/fall --key magenta --parts largest --grid 2x2 --out out/team/death
+python engines/animation/forge.py animate docs/images/animation/lion-start.png --end docs/images/animation/lion-down.png --recipe collapse --out out/lion/fall
+python engines/animation/sheets.py pack out/lion/fall --key magenta --parts largest --out out/lion/death
+```
+
 
 ## Action library
 
-[actions.json](../../engines/animation/actions.json) contains prompts, seeds, endpoints, sizes and lengths. Endpoint names correspond to `docs/images/animation/<name>.png`. The positional argument supplies the start. Supply `--end` only when the second pose differs. The default recipe is `walk`. Only march, attack and cheer use 768×672 grids. All other presets use one character at 512×416.
+[actions.json](../../engines/animation/actions.json) contains prompts, seeds, endpoints, sizes and lengths. Endpoint names correspond to `docs/images/animation/<name>.png`. The positional argument supplies the start. Supply `--end` only when the second pose differs. The default recipe is `walk`. Only march, rest, hurt, fall, attack and cheer use 768×672 grids. All other presets use one character at 512×416.
 
 | Recipe | Start → end | Seed | Frames | Suggested registration |
 | --- | --- | ---: | ---: | --- |
 | walk | knight-start → same | 714 | 33 | Feet, 10–25, loop |
-| prowl | lion-start → same | 718 | 37 | Feet, 10–27, loop |
+| cleave | knight-combat → same | 9071 | 25 | keep all, play once |
+| invoke | wizard-combat → same | 9072 | 25 | keep all, play once |
+| smash | ent-combat → same | 9074 | 25 | keep all, play once |
+| maul | lion-combat → same | 9075 | 25 | keep all, play once |
+| prowl | lion-step → same | 610 | 33 | 0–15, loop |
+| rest | party → same | 9155 | 25 | Split 2x2, 0–23, loop |
+| hurt | party → same | 9164 | 25 | Split 2x2, 1–17, play once |
+| fall | party → party-down | 9102 | 25 | Split 2x2, keep all, play once |
+| breathe | lion-start → same | 9103 | 25 | 0–23, loop |
+| flinch | lion-start → same | 9140 | 25 | 1–17, play once |
+| collapse | lion-start → lion-down | 9105 | 25 | keep all, play once |
+| roar | lion-start → same | 9106 | 25 | 0–23, loop |
+| wrench | goblin-combat → same | 9290 | 25 | keep all, play once |
 | attack | party → same | 742 | 25 | Feet, split grid, play once |
-| maul | lion-start → same | 753 | 25 | Feet, play once |
 | wizard | wizard-start → same | 811 | 37 | Feet, 13–30, loop |
 | march | party → same | 610 | 37 | Feet, review each stride separately |
 | cheer | party → same | 501 | 25 | Feet, 0–23, victory |

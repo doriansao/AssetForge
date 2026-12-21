@@ -28,7 +28,7 @@ class Pipeline(unittest.TestCase):
 
     def test_published_sheets(self):
         manifests = list(SAMPLES.rglob("sheet.json"))
-        self.assertEqual(len(manifests), 15)
+        self.assertEqual(len(manifests), 31)
         for path in manifests:
             with self.subTest(sheet=path.relative_to(SAMPLES)):
                 info = json.loads(path.read_text())
@@ -49,28 +49,64 @@ class Pipeline(unittest.TestCase):
         readme = (ENGINE.parents[1] / "README.md").read_text(encoding="utf-8")
         for bad in ("\xc2\xb7", "\xc3\x97", "\xe2\u20ac", "\ufffd"):
             self.assertNotIn(bad, readme)
-        for action, count in (("walk", 16), ("attack", 25), ("victory", 24)):
-            preview = SAMPLES / f"fantasy-{action}.gif"
+        clips = {
+            "walk": 16,
+            "idle": 24,
+            "attack": 25,
+            "damage": 17,
+            "death": 25,
+            "victory": 24,
+        }
+        for action, count in clips.items():
+            preview = SAMPLES / f"party-{action}.gif"
             self.assertIn(preview.name, readme)
             with Image.open(preview) as gif:
                 self.assertEqual(gif.n_frames, count)
-        for character in forge.CAST:
-            with self.subTest(character=character):
-                folder = SAMPLES / "attack" / character
-                info = json.loads((folder / "sheet.json").read_text())
-                self.assertFalse(info["loop"])
-                self.assertEqual(info["frameCount"], 25)
-                walk = SAMPLES / "walk"
-                if character != "knight":
-                    walk /= character
-                data = json.loads((walk / "sheet.json").read_text())
-                self.assertTrue(data["loop"])
-                with Image.open(SAMPLES / f"stride-{character}.gif") as gif:
-                    self.assertEqual(gif.n_frames, data["frameCount"])
-                if character == "knight":
+            for name in forge.CAST:
+                with self.subTest(action=action, character=name):
+                    folder = SAMPLES / action / name
+                    if action == "walk" and name == "knight":
+                        folder = SAMPLES / "walk"
+                    for file in ("sheet.json", "sheet.png"):
+                        self.assertIn(
+                            (folder / file).relative_to(ENGINE.parents[1]).as_posix(),
+                            readme,
+                        )
+                    info = json.loads((folder / "sheet.json").read_text())
                     self.assertEqual(
-                        [f["source"] for f in data["frames"]], list(range(10, 26))
+                        info["loop"], action in ("walk", "idle", "victory")
                     )
+                    self.assertEqual(info["fps"], 16)
+                    self.assertEqual(info["cell"], [96, 88])
+                    self.assertEqual(info["pivot"], [48, 84])
+                    if action == "walk":
+                        with Image.open(SAMPLES / f"stride-{name}.gif") as gif:
+                            self.assertEqual(gif.n_frames, info["frameCount"])
+                        if name == "knight":
+                            self.assertEqual(
+                                [f["source"] for f in info["frames"]],
+                                list(range(10, 26)),
+                            )
+                    else:
+                        self.assertEqual(info["frameCount"], count)
+
+    def test_lion_stride(self):
+        folder = SAMPLES / "walk/lion"
+        info = json.loads((folder / "sheet.json").read_text())
+        # The banner used to drop two frames from the lion's stride.
+        with Image.open(SAMPLES / "party-walk.gif") as banner:
+            self.assertEqual(info["frameCount"], banner.n_frames)
+        with Image.open(folder / "sheet.png") as sheet:
+            alpha = sheet.getchannel("A")
+            for i, frame in enumerate(info["frames"]):
+                x, y, w, _ = frame["rect"]
+                # This particular right-facing lion lost rear ground contact
+                # for three frames. Check the rear half at its paw baseline.
+                baseline = y + info["pivot"][1]
+                rear = alpha.crop((x, baseline - 3, x + w // 2 - 2, baseline))
+                self.assertGreaterEqual(
+                    rear.histogram()[255], 8, f"rear contact, frame {i}"
+                )
 
     def test_real_walk(self):
         out = self.root / "walk"

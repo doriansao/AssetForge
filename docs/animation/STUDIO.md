@@ -84,3 +84,21 @@ The [template](../../engines/animation/workflows/klein.json) is **API prompt JSO
 5. Feed noise, guider, sampler, sigmas and empty latent to `SamplerCustomAdvanced`. Decode output 0 with `VAEDecode` and use `PreviewImage` named `out`. Keep the node IDs expected by `forge.py` when modifying a template.
 
 Use `--dry-run` to write a concrete graph without contacting a server. Dry-run image fields contain local basenames. For manual submission put those PNGs under the server input directory or patch the fields with uploaded names. See [the API protocol](MOTION.md#api-protocol).
+
+
+## Recreate the action references
+
+The [pose manifest](../../engines/animation/poses.json) records the reference character, selected seeds and prompts for Klein. Each reference name is a PNG under `docs/images/animation`. Use the same concept workflow with `--reference`, `--seed` and `--prompt`. The supplied plates let you go directly to [Wan](MOTION.md) without recreating the artwork.
+
+For example, from PowerShell with the client Python in `$py`, generate the goblin with a wrench.
+
+```powershell
+$poses = Get-Content engines/animation/poses.json -Raw -Encoding UTF8 | ConvertFrom-Json
+$pose = $poses.'goblin-combat'
+& $py engines/animation/forge.py concept --reference docs/images/animation/goblin.png --seed $pose.seed --prompt $pose.prompt --out out/goblin/master
+& $py engines/animation/sheets.py prepare out/goblin/master/000.png --fill $pose.fill --size 512x416 --key magenta --background magenta --out out/goblin/start.png
+```
+
+For other combat poses and the lion stride, apply the same procedure with the matching reference and fill. The Ent and lion combat entries use the original masters directly. Check that the weapon clears the face and has room to swing.
+
+For fallen poses, key magenta, crop to alpha and scale proportionally inside a box of the recorded width and 240 pixels high. Center the result horizontally. Set its bottom edge at the recorded floor in pixels from the top of the cell. Combine the first four characters in reading order on magenta using 384 by 336 cells. Keep the lion on its own 512 by 416 canvas. Compare with [the fallen party](../images/animation/party-down.png) and [the resting lion](../images/animation/lion-down.png) before rendering.

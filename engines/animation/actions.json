@@ -80,12 +80,12 @@
     "prompt": "One right-facing old wizard in blue in strict side view. Raise the glowing gold orb overhead, open the mouth and cast a spell, then lower the hand as the long beard settles. Feet stay on the ground. Crisp 16-bit pixel art, constant scale and identity, locked camera. Uniform solid magenta background."
   },
   "prowl": {
-    "start": "lion-start",
-    "end": "lion-start",
+    "start": "lion-step",
+    "end": "lion-step",
     "size": "512x416",
-    "frames": 37,
-    "seed": 718,
-    "prompt": "One majestic golden lion walks steadily to the right in place, seamless side scrolling quadruped walk cycle. All four legs take turns in a natural feline walking gait, front paws reach forward, hind paws follow, shoulders roll, head held high, tail curls and swings. Full lion stays centered, strict side view, fixed size, static camera, crisp arcade pixel art, flat magenta background."
+    "seed": 610,
+    "frames": 33,
+    "prompt": "Seamless looping pixel art WALK CYCLE of this single golden lion walking steadily towards the right. Full side profile tracking shot keeps the body centered. Continuous purposeful walking from the first frame, four separate legs move in a natural staggered four beat gait. Near and far legs alternate clearly. Each paw lifts, bends forward and lands, then slides steadily backwards along the same invisible horizontal ground line while bearing weight. Two smooth even strides, gentle head nod, calm face. Crisp 16 bit arcade sprite animation. Entire animal visible with constant size and markings. Uniform flat chroma magenta background throughout, orthographic locked side view."
   },
   "attack": {
     "start": "party",
@@ -96,11 +96,99 @@
     "prompt": "Four independent fantasy game sprites in a fixed two by two grid. All four perform one strong melee attack to the right then return to idle. Wind up, thrust forward hard and recoil. Upper left knight throws a powerful armored punch. Upper right wizard thrusts his golden orb forward. Lower left goblin lunges with a fast jab. Lower right tree monster smashes his huge wooden fist forward. Each stays in its own quadrant. Stationary feet, locked camera, side view, constant scale and designs, plain bright magenta backdrop."
   },
   "maul": {
-    "start": "lion-start",
-    "end": "lion-start",
+    "start": "lion-combat",
+    "end": "lion-combat",
     "size": "512x416",
     "frames": 25,
-    "seed": 753,
-    "prompt": "A golden lion attacks to the right in place. The lion crouches then roars with mouth wide open and swipes one front paw forcefully forward, settles back onto four paws. Full body side view, fixed camera, same size centered, no other characters, no shadows, flat magenta background, pixel art game sprite."
+    "seed": 9075,
+    "prompt": "One fantasy game sprite in profile facing RIGHT. The lion crouches low on all four paws, then pounces forward snarling ferociously, baring fangs, snapping its jaws in a powerful bite, front paws landing on the ground, mane bouncing, tail lashing. Natural feline attack on all fours. Return to the starting pose. Single continuous movement, locked camera, entire character visible with margins, consistent 16 bit pixel art, solid bright magenta background throughout. No other objects or opponents."
+  },
+  "cleave": {
+    "start": "knight-combat",
+    "end": "knight-combat",
+    "size": "512x416",
+    "frames": 25,
+    "seed": 9071,
+    "prompt": "One fantasy game sprite in profile facing RIGHT. A powerful medieval sword attack. The armored knight bends both knees, lifts the long straight steel sword high overhead, then swings the blade down in a sweeping diagonal arc until the tip nearly touches the ground in front. Cape and red plume sweep backward. Keep the silver sword visibly attached to the hands throughout. Return to the starting pose. Single continuous movement, locked camera, entire character visible with margins, consistent 16 bit pixel art, solid bright magenta background throughout. No other objects or opponents."
+  },
+  "invoke": {
+    "start": "wizard-combat",
+    "end": "wizard-combat",
+    "size": "512x416",
+    "frames": 25,
+    "seed": 9072,
+    "prompt": "One fantasy game sprite in profile facing RIGHT. The blue wizard performs one grand magic spell. He raises the tall wooden staff high above him with a flourish, then strikes its base on the ground. The crystal on the end pulses with radiant swirling cyan magic and bright electric arcs circling the staff. His beard and robe flutter. Keep the entire staff visible. Return to the starting pose. Single continuous movement, locked camera, entire character visible with margins, consistent 16 bit pixel art, solid bright magenta background throughout. No other objects or opponents."
+  },
+  "smash": {
+    "start": "ent-combat",
+    "end": "ent-combat",
+    "size": "512x416",
+    "frames": 25,
+    "seed": 9074,
+    "prompt": "One fantasy game sprite in profile facing RIGHT. A heavy wooden tree giant swings BOTH enormous arms all the way up above his crown, then bends deeply forward slamming both huge wooden fists DOWN into the ground in front of him, branches shaking violently with the impact. His feet stay rooted in place. Exaggerated body movement, unarmed brute strength. Return to the starting pose. Single continuous movement, locked camera, entire character visible with margins, consistent 16 bit pixel art, solid bright magenta background throughout. No other objects or opponents."
+  },
+  "rest": {
+    "start": "party",
+    "end": "party",
+    "seed": 9155,
+    "frames": 25,
+    "size": "768x672",
+    "prompt": "Four separate expressive pixel art characters in fixed quadrants. Looping video game idle animations. All four bend their knees gently, dip their shoulders, breathe deeply and straighten up again. Top left knight's long red plume and cape flutter in a breeze. Top right wizard looks down at his floating golden orb and beard billows in wind. Bottom left goblin grins, blinks and wiggles his ears. Bottom right tree monster sways his upper body and shakes his leafy crown. Feet stay planted, characters never leave their quadrants. Fixed camera. Solid bright magenta background."
+  },
+  "hurt": {
+    "start": "party",
+    "end": "party",
+    "seed": 9164,
+    "frames": 25,
+    "size": "768x672",
+    "prompt": "Exaggerated arcade HIT reaction. FOUR characters in a 2x2 layout. All four suddenly throw their heads and shoulders way backwards to the left, eyes shut, mouths open in pain, arms flung up and legs kicking out to the right, then stagger forwards and regain their balance. Huge dramatic recoil. Knight leans far back, wizard drops his shoulders in pain, goblin reels and yells, tree bends back like a spring. Return to standing. One stationary side view camera. Stay in separate quadrants on plain hot magenta."
+  },
+  "fall": {
+    "start": "party",
+    "end": "party-down",
+    "seed": 9102,
+    "frames": 25,
+    "size": "768x672",
+    "prompt": "Four separate pixel art characters in a strict two by two grid. Each stays inside its quadrant. All four faint dramatically and collapse sideways to the floor. Knees give out, bodies topple, come to rest lying horizontally, remain still. Locked camera, preserve character designs and scale, full bodies visible, plain bright magenta background, no props, no flashes."
+  },
+  "breathe": {
+    "start": "lion-start",
+    "end": "lion-start",
+    "seed": 9103,
+    "frames": 25,
+    "size": "512x416",
+    "prompt": "One full body golden lion in right profile. Gentle breathing idle loop, standing still on four planted paws, blinking, chest rising and falling, tail curling and swishing slowly. Locked camera, preserve character designs and scale, full bodies visible, plain bright magenta background, no props, no flashes."
+  },
+  "flinch": {
+    "start": "lion-start",
+    "end": "lion-start",
+    "seed": 9140,
+    "frames": 25,
+    "size": "512x416",
+    "prompt": "Dramatic cartoon hurt reaction! The golden lion suddenly rears up backwards onto both hind legs in shock, both front paws raised high, eyes squeezed shut, jaws wide open with a painful yelp, mane thrown back, then drops back down to standing on four paws. Large exaggerated full-body movement. Single full body side view sprite, feet and mane visible, still camera, constant scale, flat hot magenta background, clean pixel art animation."
+  },
+  "collapse": {
+    "start": "lion-start",
+    "end": "lion-down",
+    "seed": 9105,
+    "frames": 25,
+    "size": "512x416",
+    "prompt": "One full body golden lion in right profile. The lion falls down onto its side. Front knees buckle, hindquarters drop, head and mane land on the ground, eyes shut. Lie flat and motionless. Locked camera, preserve character designs and scale, full bodies visible, plain bright magenta background, no props, no flashes."
+  },
+  "roar": {
+    "start": "lion-start",
+    "end": "lion-start",
+    "seed": 9106,
+    "frames": 25,
+    "size": "512x416",
+    "prompt": "One full body golden lion in right profile. Triumphant victory roar. The lion lifts its head proudly up to the sky and opens its mouth wide, roars triumphantly, chest lifted high, mane shaking, tail waving, returns to standing. Locked camera, preserve character designs and scale, full bodies visible, plain bright magenta background, no props, no flashes."
+  },
+  "wrench": {
+    "start": "goblin-combat",
+    "end": "goblin-combat",
+    "seed": 9290,
+    "frames": 25,
+    "size": "512x416",
+    "prompt": "The little goblin raises the giant steel wrench high above his head with both hands, then smashes it down forcefully on the ground to the right in a huge overhead hammer swing. Crouch on impact. He pulls the same big U shaped wrench back up to ready position. One continuous attack, keep the entire wrench with open jaws attached, side view pixel art animation, full body and tool always in frame, fixed camera, plain hot magenta background."
   }
 }

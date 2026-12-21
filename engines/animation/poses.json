@@ -1,0 +1,69 @@
+{
+  "knight-combat": {
+    "reference": "knight",
+    "prompt": "pxlrt, edit this pixel art sprite. The knight is wielding ONE large broad gleaming silver medieval longsword with a gold crossguard and brown leather grip. Gripping the hilt in front of the waist, the entire long sharp straight blade held diagonally upward to the right. Battle ready. Keep this exact same knight design, costume, colors, proportions, facing RIGHT in strict side profile. Single full body, all gear and feet visible inside the canvas with clear empty margin on every side. Bold dark pixel outline, crisp 16 bit arcade shading. Solid flat hot magenta #ff00ff background, no ground, shadow or lettering.",
+    "seed": 8920,
+    "fill": 0.65
+  },
+  "knight-fallen": {
+    "reference": "knight",
+    "prompt": "pxlrt, redraw this exact same knight as a defeated fallen RPG sprite LYING FLAT HORIZONTALLY ON ITS SIDE ON THE GROUND. Silver armored knight lying on his back, helmet on right, red plume flopped down, boots to left. Keep the same colors and proportions. Side profile. Entire fallen body visible with empty margins, clean 16 bit pixel art, flat saturated hot magenta background, no ground line, no shadow, no lettering.",
+    "seed": 9010,
+    "width": 270,
+    "floor": 297
+  },
+  "wizard-combat": {
+    "reference": "wizard",
+    "prompt": "pxlrt, edit this pixel art sprite. Remove the handheld orb. The wizard grips ONE tall vertical gnarled wooden wizard staff in front, capped with a luminous faceted cyan crystal in a golden crescent. Clearly visible long brown shaft from ground to above head. Ready to cast magic. Keep this exact same wizard design, costume, colors, proportions, facing RIGHT in strict side profile. Single full body, all gear and feet visible inside the canvas with clear empty margin on every side. Bold dark pixel outline, crisp 16 bit arcade shading. Solid flat hot magenta #ff00ff background, no ground, shadow or lettering.",
+    "seed": 8931,
+    "fill": 0.67
+  },
+  "wizard-fallen": {
+    "reference": "wizard",
+    "prompt": "pxlrt, redraw this exact same wizard as a defeated fallen RPG sprite LYING FLAT HORIZONTALLY ON ITS SIDE ON THE GROUND. Blue wizard lying unconscious face up with closed eyes, hat to right and boots to left. Keep the same colors and proportions. Side profile. Entire fallen body visible with empty margins, clean 16 bit pixel art, flat saturated hot magenta background, no ground line, no shadow, no lettering.",
+    "seed": 9013,
+    "width": 266,
+    "floor": 297
+  },
+  "goblin-combat": {
+    "reference": "goblin",
+    "prompt": "pxlrt, edit this exact goblin pixel art sprite. The green goblin mechanic is gripping ONE oversized heavy steel open-ended WRENCH with both hands. Big silver metallic spanner with giant clearly visible U shaped open jaws at top, dark gray long handle. Goblin carries the wrench diagonally up in front ready to swing it like a hammer. Same green face, scarf, leather outfit and boots, facing RIGHT in side profile. Single full body including entire wrench inside the image with empty margins, bold outline, crisp 16 bit pixel game art, flat hot magenta background, no ground or text.",
+    "seed": 9283,
+    "fill": 0.64
+  },
+  "goblin-fallen": {
+    "reference": "goblin",
+    "prompt": "pxlrt, redraw this exact same goblin as a defeated fallen RPG sprite LYING FLAT HORIZONTALLY ON ITS SIDE ON THE GROUND. Green goblin lying unconscious eyes closed, head on right and boots on left. Keep the same colors and proportions. Side profile. Entire fallen body visible with empty margins, clean 16 bit pixel art, flat saturated hot magenta background, no ground line, no shadow, no lettering.",
+    "seed": 9016,
+    "width": 233,
+    "floor": 281
+  },
+  "ent-combat": {
+    "reference": "ent",
+    "fill": 0.64
+  },
+  "ent-fallen": {
+    "reference": "ent",
+    "prompt": "pxlrt, redraw this exact same ent as a defeated fallen RPG sprite LYING FLAT HORIZONTALLY ON ITS SIDE ON THE GROUND. Tree creature lying sideways like a fallen log, eyes closed, branches to right, roots to left. Keep the same colors and proportions. Side profile. Entire fallen body visible with empty margins, clean 16 bit pixel art, flat saturated hot magenta background, no ground line, no shadow, no lettering.",
+    "seed": 9020,
+    "width": 276,
+    "floor": 304
+  },
+  "lion-combat": {
+    "reference": "lion",
+    "fill": 0.61
+  },
+  "lion-fallen": {
+    "reference": "lion",
+    "prompt": "pxlrt, redraw this exact same lion as a defeated fallen RPG sprite LYING FLAT HORIZONTALLY ON ITS SIDE ON THE GROUND. Lion lying limp on his side with mane and chin resting on ground and eyes closed, four paws outstretched. Keep the same colors and proportions. Side profile. Entire fallen body visible with empty margins, clean 16 bit pixel art, flat saturated hot magenta background, no ground line, no shadow, no lettering.",
+    "seed": 9022,
+    "width": 378,
+    "floor": 348
+  },
+  "lion-step": {
+    "reference": "lion",
+    "prompt": "pxlrt, edit this lion into a full side profile WALKING pose facing RIGHT. Change the legs into mid stride, long and lean feline body, one near foreleg reaches forward in front, the far front leg angled backward. Hind legs striding apart. Four separated legs, each with one paw. The two distant legs are shaded dark burnt sienna, both near legs golden yellow. Keep the same lion face mane and tail design, pixel scale and colors. Full body, all paws, tail visible inside canvas with clear margins. Solid flat hot magenta #ff00ff background, no ground or shadow.",
+    "seed": 8952,
+    "fill": 0.77
+  }
+}

@@ -1,58 +1,58 @@
 # AssetForge
 
-**Turn a character design into animated 2D sprites.** Run ComfyUI locally, direct the motion with Wan 2.2, and export transparent PNG sheets with frame coordinates, timing and pivots.
+**Make animated 2D characters with local ComfyUI workflows.** Design a sprite with FLUX.2 Klein 4B and Minas2025, direct its movement with Wan 2.2, then export transparent PNG sheets and JSON for your game.
 
-![Silver knight, blue wizard, goblin rogue, autumn Ent and golden lion walking in profile](docs/images/animation/fantasy-walk.gif)
+[Install](docs/animation/INSTALL.md) • [Design](docs/animation/STUDIO.md) • [Animate](docs/animation/MOTION.md) • [Export](docs/animation/EXPORT.md) • [Agent guide](AGENTS.md)
 
-[Install ComfyUI and models](docs/animation/INSTALL.md) | [Design a character](docs/animation/STUDIO.md) | [Animate](docs/animation/MOTION.md) | [Export](docs/animation/EXPORT.md) | [Agent guide](AGENTS.md)
+## Walk
 
-## Five ways to move
+![Knight, wizard, goblin, Ent and lion walking](docs/images/animation/party-walk.gif)
 
-The knight sets the style for the party. FLUX.2 Klein 4B with the Minas2025 LoRA created each character on a separate canvas. A magenta background keeps the goblin's green skin intact when the exporter removes the background.
+The knight marches under a bobbing plume, the wizard keeps his orb steady, the goblin takes quick steps and the Ent shifts its weight between roots. The lion starts mid-stride. Darker legs on the far side make its four paw contacts easier to follow.
 
-The banner synchronizes five different strides for comparison. Open a name below to see that character's own timing at 16 fps.
+## Idle
 
-| Character | What to watch | Walk sheet and metadata |
-| --- | --- | --- |
-| [Knight](docs/images/animation/stride-knight.gif) | The heavy boots alternate under a steady helmet. The cape follows the shoulder swing across a one-second loop. | [16 frames](docs/images/animation/walk/sheet.png) / [JSON](docs/images/animation/walk/sheet.json) |
-| [Wizard](docs/images/animation/stride-wizard.gif) | The beard moves with the stride while the orb stays in hand. A separate solo take keeps the orb steady across the loop. | [18 frames](docs/images/animation/walk/wizard/sheet.png) / [JSON](docs/images/animation/walk/wizard/sheet.json) |
-| [Goblin](docs/images/animation/stride-goblin.gif) | Short steps and a forward lean give the smallest fighter a quick gait. | [15 frames](docs/images/animation/walk/goblin/sheet.png) / [JSON](docs/images/animation/walk/goblin/sheet.json) |
-| [Ent](docs/images/animation/stride-ent.gif) | Broad steps shift the trunk's weight. Watch the branches follow the shoulders. | [15 frames](docs/images/animation/walk/ent/sheet.png) / [JSON](docs/images/animation/walk/ent/sheet.json) |
-| [Lion](docs/images/animation/stride-lion.gif) | Front and rear paws plant in sequence. The tail swings behind the hips without leaving the cell. | [18 frames](docs/images/animation/walk/lion/sheet.png) / [JSON](docs/images/animation/walk/lion/sheet.json) |
+![Five characters at rest](docs/images/animation/party-idle.gif)
 
-## Attacks
+Play this loop while the character waits for input. The knight shifts forward, the wizard studies his orb and the goblin blinks. Watch the Ent's crown dip and the lion's tail swish.
 
-![Knight punch, wizard orb thrust, goblin jab, Ent strike and lion paw swipe](docs/images/animation/fantasy-attack.gif)
+## Attack
 
-The four fighters share a single 2-by-2 Wan take. The lion gets a separate canvas to leave room for its tail and reaching paw. Each attack plays once, including recovery. The preview repeats with a short pause.
+![Knight sword, wizard staff, goblin wrench, Ent and lion attacks](docs/images/animation/party-attack.gif)
 
-| Attacker | Suggested cue, counting from frame 0 | Attack sheet and metadata |
-| --- | --- | --- |
-| Knight | **7** - The armored fist reaches the impact flash. | [25 frames](docs/images/animation/attack/knight/sheet.png) / [JSON](docs/images/animation/attack/knight/sheet.json) |
-| Wizard | **6** - The orb flashes as the arm extends. Spawn a spell here. | [25 frames](docs/images/animation/attack/wizard/sheet.png) / [JSON](docs/images/animation/attack/wizard/sheet.json) |
-| Goblin | **6** - The jab reaches forward before the arm pulls back. | [25 frames](docs/images/animation/attack/goblin/sheet.png) / [JSON](docs/images/animation/attack/goblin/sheet.json) |
-| Ent | **8** - The wooden fist hits after a slower wind-up. | [25 frames](docs/images/animation/attack/ent/sheet.png) / [JSON](docs/images/animation/attack/ent/sheet.json) |
-| Lion | **15** - The raised paw sweeps forward during the roar. | [25 frames](docs/images/animation/attack/lion/sheet.png) / [JSON](docs/images/animation/attack/lion/sheet.json) |
+Each attack has its own pose and camera framing. The knight brings a longsword down, the wizard channels magic through a crystal staff, and the goblin swings a heavy wrench. The Ent swings both arms down and the lion snaps its jaws. [See how to direct each attack](docs/animation/MOTION.md#combat-poses).
 
-These cues are starting points for game logic. The JSON describes the artwork and timing. Define damage, projectile spawns and collision in your engine.
+## Damage
 
-[Reproduce the lion and attacks](docs/animation/MOTION.md#animate-a-lion-and-direct-attacks) | [Inspect all 13 motion recipes](engines/animation/actions.json)
+![Five hit reactions and recoveries](docs/images/animation/party-damage.gif)
 
-## Victory and defense
+A short recoil returns each character to its starting pose. Play once when a hit lands, then let the game resume idle or movement.
 
-![Four fighters celebrating in place](docs/images/animation/fantasy-victory.gif)
+## Death
 
-**Victory.** One Wan take produces four independent 24-frame loops. Split the grid in reading order and play the celebration for the winning character.
+![Five characters collapsing into their final poses](docs/images/animation/party-death.gif)
 
-| Knight | Wizard | Goblin | Ent |
-| --- | --- | --- | --- |
-| [24 frames](docs/images/animation/victory/knight/sheet.png) / [JSON](docs/images/animation/victory/knight/sheet.json) | [24 frames](docs/images/animation/victory/wizard/sheet.png) / [JSON](docs/images/animation/victory/wizard/sheet.json) | [24 frames](docs/images/animation/victory/goblin/sheet.png) / [JSON](docs/images/animation/victory/goblin/sheet.json) | [24 frames](docs/images/animation/victory/ent/sheet.png) / [JSON](docs/images/animation/victory/ent/sheet.json) |
+Each character has a separate fallen pose. Wan connects the upright and fallen silhouettes. Hold frame 24 until the game removes or revives the character. The gallery pauses there and restarts for review.
 
-**Knight guard.** Guide the character from a [ready stance](docs/images/animation/knight-start.png) into a [defensive pose](docs/images/animation/guard.png) using two images. Play the transition once and hold the last frame until the player releases guard.
+## Victory
 
-![Knight moving into guard](docs/images/animation/knight-guard.gif)
+![A victory celebration for all five characters](docs/images/animation/party-victory.gif)
 
-[17 frames](docs/images/animation/guard/sheet.png) / [JSON](docs/images/animation/guard/sheet.json) | [Build a two-pose action](docs/animation/MOTION.md#direct-a-transition-between-poses)
+The four heroes celebrate together. The lion has its own victory roar. Each clip loops independently, so you can play the celebration for just the winner.
+
+## Download the sprite sheets
+
+Each cell links to the transparent atlas and its matching frame data. The gallery synchronizes different walk lengths for comparison. Click a character name for the original walk timing.
+
+| Character | Walk | Idle | Attack | Damage | Death | Victory |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Knight](docs/images/animation/stride-knight.gif) | [PNG](docs/images/animation/walk/sheet.png) [JSON](docs/images/animation/walk/sheet.json) | [PNG](docs/images/animation/idle/knight/sheet.png) [JSON](docs/images/animation/idle/knight/sheet.json) | [PNG](docs/images/animation/attack/knight/sheet.png) [JSON](docs/images/animation/attack/knight/sheet.json) | [PNG](docs/images/animation/damage/knight/sheet.png) [JSON](docs/images/animation/damage/knight/sheet.json) | [PNG](docs/images/animation/death/knight/sheet.png) [JSON](docs/images/animation/death/knight/sheet.json) | [PNG](docs/images/animation/victory/knight/sheet.png) [JSON](docs/images/animation/victory/knight/sheet.json) |
+| [Wizard](docs/images/animation/stride-wizard.gif) | [PNG](docs/images/animation/walk/wizard/sheet.png) [JSON](docs/images/animation/walk/wizard/sheet.json) | [PNG](docs/images/animation/idle/wizard/sheet.png) [JSON](docs/images/animation/idle/wizard/sheet.json) | [PNG](docs/images/animation/attack/wizard/sheet.png) [JSON](docs/images/animation/attack/wizard/sheet.json) | [PNG](docs/images/animation/damage/wizard/sheet.png) [JSON](docs/images/animation/damage/wizard/sheet.json) | [PNG](docs/images/animation/death/wizard/sheet.png) [JSON](docs/images/animation/death/wizard/sheet.json) | [PNG](docs/images/animation/victory/wizard/sheet.png) [JSON](docs/images/animation/victory/wizard/sheet.json) |
+| [Goblin](docs/images/animation/stride-goblin.gif) | [PNG](docs/images/animation/walk/goblin/sheet.png) [JSON](docs/images/animation/walk/goblin/sheet.json) | [PNG](docs/images/animation/idle/goblin/sheet.png) [JSON](docs/images/animation/idle/goblin/sheet.json) | [PNG](docs/images/animation/attack/goblin/sheet.png) [JSON](docs/images/animation/attack/goblin/sheet.json) | [PNG](docs/images/animation/damage/goblin/sheet.png) [JSON](docs/images/animation/damage/goblin/sheet.json) | [PNG](docs/images/animation/death/goblin/sheet.png) [JSON](docs/images/animation/death/goblin/sheet.json) | [PNG](docs/images/animation/victory/goblin/sheet.png) [JSON](docs/images/animation/victory/goblin/sheet.json) |
+| [Ent](docs/images/animation/stride-ent.gif) | [PNG](docs/images/animation/walk/ent/sheet.png) [JSON](docs/images/animation/walk/ent/sheet.json) | [PNG](docs/images/animation/idle/ent/sheet.png) [JSON](docs/images/animation/idle/ent/sheet.json) | [PNG](docs/images/animation/attack/ent/sheet.png) [JSON](docs/images/animation/attack/ent/sheet.json) | [PNG](docs/images/animation/damage/ent/sheet.png) [JSON](docs/images/animation/damage/ent/sheet.json) | [PNG](docs/images/animation/death/ent/sheet.png) [JSON](docs/images/animation/death/ent/sheet.json) | [PNG](docs/images/animation/victory/ent/sheet.png) [JSON](docs/images/animation/victory/ent/sheet.json) |
+| [Lion](docs/images/animation/stride-lion.gif) | [PNG](docs/images/animation/walk/lion/sheet.png) [JSON](docs/images/animation/walk/lion/sheet.json) | [PNG](docs/images/animation/idle/lion/sheet.png) [JSON](docs/images/animation/idle/lion/sheet.json) | [PNG](docs/images/animation/attack/lion/sheet.png) [JSON](docs/images/animation/attack/lion/sheet.json) | [PNG](docs/images/animation/damage/lion/sheet.png) [JSON](docs/images/animation/damage/lion/sheet.json) | [PNG](docs/images/animation/death/lion/sheet.png) [JSON](docs/images/animation/death/lion/sheet.json) | [PNG](docs/images/animation/victory/lion/sheet.png) [JSON](docs/images/animation/victory/lion/sheet.json) |
+
+All 30 sheets use 96 by 88 pixel cells at 16 fps with a bottom-center pivot at (48, 84). Walk, idle and victory loop. Attacks and deaths run for 25 frames, damage for 17. Use the JSON frame count to skip empty atlas cells. Time damage and projectiles separately in your game.
 
 ## Try the exporter on a CPU
 
